@@ -66,7 +66,13 @@ Settings are read from environment variables, or from `.env`.
 | `MODEL` | `claude-sonnet-5-5` | Model ID |
 | `MAX_TOKENS` | `16000` | Output cap per call. The model's thinking counts toward it. |
 | `EFFORT` | `low` | `low`, `medium`, `high`, `xhigh`, or `max`: how much the model thinks before answering |
-| `MAX_CALLS` | `3` | Model calls allowed per email |
+| `MAX_CALLS` | `3` | Model calls allowed per email, and per week 2 answer |
+| `OPENAI_API_KEY` | (none) | Week 2: used only to embed text for search |
+| `EMBEDDING_MODEL` | `text-embedding-3-small` | Week 2: embedding model (rebuild the index after changing it) |
+| `RERANK_MODEL` | `cross-encoder/ms-marco-MiniLM-L-6-v2` | Week 2: local reranker |
+| `MIN_SCORE_RERANK` | (none; this pilot uses `0.0002`) | Week 2: "missing" cut-off for reranked search, which answers use |
+| `MIN_SCORE_KEYWORD` | (none; this pilot uses `2.28`) | Week 2: "missing" cut-off for keyword search (eval only) |
+| `MIN_SCORE_DENSE` | (none; this pilot uses `0.30`) | Week 2: "missing" cut-off for dense search (eval only) |
 
 ## Design notes
 
@@ -79,9 +85,14 @@ Settings are read from environment variables, or from `.env`.
 
 Retrieval, tickets, a database, a web UI. `evals/cases.jsonl` is empty for now. `engagement/` is reserved for the project brief.
 
-## Week 2: retrieval with citations (in progress)
+## Week 2: retrieval with citations
 
 Week 2 adds search over a policy handbook and member notes, so answers can cite the clauses they rely on. Week 1 is unchanged. The spec and the locked decisions are in `docs/week-2-spec.md`.
+
+- **Design** (store, chunker, embedding model, reranker, options rejected): `docs/retrieval.md`
+- **Results** (the 10 questions in 4 modes, the access test, the answers and the misses): `docs/retrieval-report.md`
+
+The week 2 commands, in order: `python scripts/ingest.py`, `python scripts/eval_retrieval.py`, `python scripts/access_test.py`, `python scripts/run_answers.py`, and `pytest` for the offline tests. Each is explained below.
 
 `data/handbook.md` is a stand-in: no Harbourline handbook came with the assignment, so this one was written from the facts the course gives. `data/member-notes/` holds two made-up member notes, used for the access test.
 
