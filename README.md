@@ -115,3 +115,23 @@ How the chunks are made:
 - **Member notes:** one chunk per note line, with ids like `marcus-lee/note-1`. The `customer_id` comes from the file. The header's policy number and plan are not indexed.
 
 The tests for this run offline, with no keys, using a stand-in embedder and an in-memory index: `pytest`.
+
+### Search
+
+```bash
+python scripts/search.py "Is a dermatologist covered?" --customer priya --mode all
+```
+
+`--mode` is `keyword`, `dense`, `hybrid`, `hybrid_rerank` (the default) or `all`. For each mode the script prints the top 5 chunk ids with their scores and text. It also logs any superseded clause that was dropped. Claude is never called. In code, use `retrieve(query, customer_id, k=5, mode)` from `src/retrieval.py`. Here's how a search runs:
+
+1. **Customer filter first.** Only chunks marked `shared` or the asker's own `customer_id` are scored. Other customers' chunks are never scored by any method. A final check stops the search with an error if one ever gets through.
+2. **Ranking:**
+   - **keyword:** BM25 word matching
+   - **dense:** meaning similarity, using `text-embedding-3-small` vectors
+   - **hybrid:** Reciprocal Rank Fusion (k=60) of both top-20 lists
+   - **hybrid_rerank:** the local cross-encoder rescores the fused top 20 from 0 to 1
+
+   The first reranker run downloads its model, about 90 MB.
+3. **Superseded clauses** (4.2) are dropped after ranking, and each drop is logged with the rank the clause would have had. They're kept only when the question names the old clause ("clause 4.2") or says "old rule", "previous rule" or "superseded". The words "last year" don't count.
+
+Query embeddings are cached in `index/query_cache.json`, so repeating a question makes no OpenAI call. Keyword mode needs no OpenAI key at all.
