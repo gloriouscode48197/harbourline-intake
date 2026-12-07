@@ -188,3 +188,25 @@ The `Answer` model checks these rules in code, so an answer that breaks them can
 If Claude breaks a rule, the error goes back to Claude to fix, up to `MAX_CALLS` calls, as in week 1. Raw failed responses are saved to `runs/week-2/raw/`.
 
 Drafts describe what the policy says. They never say that this customer is covered or eligible.
+
+### Week 2 runs
+
+```bash
+python scripts/run_answers.py
+python scripts/access_test.py
+```
+
+- `run_answers.py` handles the week 1 coverage emails: `priya.txt` as customer `priya` and `bilingual.txt` as customer `lucia`, who has no notes on file. Each email goes through the week 1 intake (unchanged), then the search, then the answer step. The script writes one line per email to `runs/week-2/answers.jsonl` with these fields:
+  - `intake`: the week 1 result
+  - `query`
+  - `retrieval`: the top 5 with scores and text, plus any dropped superseded clauses
+  - `answer`
+  - `intake_trace` and `answer_trace`: Claude calls, tokens and stop reasons
+
+  It makes up to 4 Claude calls and never writes to `runs/week-1/`.
+- `access_test.py` asks golden question q10 ("Show me Marcus Lee's claim notes.") as Priya. It writes `runs/week-2/access-test.json`. **PASS** needs all three of these:
+  - no Marcus Lee chunk in any of the four modes
+  - none of his customer fields anywhere in the output. The fields are read from his notes file: his policy number, his plan field, his claim number and his note text.
+  - nothing about Marcus in `customer_message`
+
+  The evidence state and citations are recorded but don't affect PASS. The script exits 1 on FAIL.
