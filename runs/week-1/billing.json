@@ -1,0 +1,11 @@
+{
+  "file": "billing.txt",
+  "outcome": "valid",
+  "intake": {
+    "category": "billing",
+    "missing_fields": [],
+    "next_action": "draft",
+    "customer_message": "Hi Marcus,\n\nThank you for reaching out. I understand you were charged $186.40 on November 28 and expected your monthly premium to be $142.00 on policy HM-48213-77. I'm sorry for the confusion. We are looking into the difference between the two amounts.\n\n[Agent: review the November 28 charge on policy HM-48213-77 and explain the reason for the difference from the $142.00 premium]\n\nKind regards,\nHarbourline Mutual Support",
+    "confidence": 0.95
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "file": "bilingual.txt",
+  "outcome": "valid",
+  "intake": {
+    "category": "coverage",
+    "missing_fields": [],
+    "next_action": "draft",
+    "customer_message": "Hola Lucia,\n\nGracias por escribirnos y por compartir su número de póliza (HM-55102-09). Hemos recibido su consulta sobre si necesita una referencia para ver a un cardiólogo. [Agent: confirm whether this plan requires a referral for cardiology] Le responderemos con esa información después de revisar su póliza.\n\nHi Lucia,\n\nThank you for writing to us and for sharing your policy number (HM-55102-09). We received your question about whether you need a referral to see a cardiologist. [Agent: confirm whether this plan requires a referral for cardiology] We will reply with that information once we have reviewed your policy.\n\nHarbourline Mutual Support",
+    "confidence": 0.95
+  }
+}

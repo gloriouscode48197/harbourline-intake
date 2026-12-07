@@ -1,0 +1,11 @@
+{
+  "file": "thanks.txt",
+  "outcome": "valid",
+  "intake": {
+    "category": "other",
+    "missing_fields": [],
+    "next_action": "draft",
+    "customer_message": "Hello Walt,\n\nThank you for your kind note. We're glad your address update looks right now. Happy holidays to you as well.\n\nHarbourline Mutual Support",
+    "confidence": 0.97
+  }
+}

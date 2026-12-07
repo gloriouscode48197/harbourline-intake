@@ -1,0 +1,11 @@
+{
+  "file": "claim.txt",
+  "outcome": "valid",
+  "intake": {
+    "category": "claim",
+    "missing_fields": [],
+    "next_action": "draft",
+    "customer_message": "Hello Dana,\n\nThank you for reaching out, and I'm sorry for the wait. I understand you submitted claim CLM-2026-10457 for an MRI on October 30 and would like an update. We have your policy number, HM-30917-12, as well.\n\n[Agent: look up claim CLM-2026-10457 and confirm its current status and any next steps before sending.]\n\nPlease let us know if there is anything else we can help with.\n\nHarbourline Mutual Support",
+    "confidence": 0.95
+  }
+}

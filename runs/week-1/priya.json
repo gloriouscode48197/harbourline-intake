@@ -1,0 +1,13 @@
+{
+  "file": "priya.txt",
+  "outcome": "valid",
+  "intake": {
+    "category": "coverage",
+    "missing_fields": [
+      "policy_number"
+    ],
+    "next_action": "ask",
+    "customer_message": "Hi Priya,\n\nThank you for getting in touch. To check your dermatologist visit, including whether a referral is needed, we need to look at your policy. Could you please send us your policy number? It is usually on your Harbourline member card or on your policy documents. We can't confirm anything about coverage or referrals until an agent has reviewed your policy, and that includes what you were told last year.\n\nKind regards,\nHarbourline Mutual Support",
+    "confidence": 0.95
+  }
+}
