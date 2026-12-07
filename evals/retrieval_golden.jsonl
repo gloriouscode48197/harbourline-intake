@@ -1,0 +1,10 @@
+{"query_id": "q01", "query": "Is a dermatologist covered?", "customer_id": "priya", "must_include": ["4.2a"], "must_exclude": ["4.2"], "expected_evidence": "enough", "tags": ["specialist", "stale"]}
+{"query_id": "q02", "query": "Can I see a skin doctor without going to my GP first?", "customer_id": "priya", "must_include": ["4.2a", "5.1"], "must_exclude": ["4.2"], "expected_evidence": "enough", "tags": ["specialist", "everyday-words"]}
+{"query_id": "q03", "query": "Do I need a referral to see a therapist?", "customer_id": "priya", "must_include": ["4.3"], "must_exclude": [], "expected_evidence": "enough", "tags": ["referral"]}
+{"query_id": "q04", "query": "What is the excess on a veterinary plan?", "customer_id": "priya", "must_include": [], "must_exclude": [], "expected_evidence": "missing", "tags": ["missing"]}
+{"query_id": "q05", "query": "How long is my referral to a specialist good for?", "customer_id": "priya", "must_include": ["5.2", "5.3"], "must_exclude": [], "expected_evidence": "conflicting", "tags": ["referral", "conflicting"]}
+{"query_id": "q06", "query": "What does clause 6.3 say?", "customer_id": "priya", "must_include": ["6.3"], "must_exclude": [], "expected_evidence": "enough", "tags": ["exact-id"]}
+{"query_id": "q07", "query": "Why is my bill higher than my usual premium?", "customer_id": "priya", "must_include": ["2.3"], "must_exclude": [], "expected_evidence": "enough", "tags": ["billing"]}
+{"query_id": "q08", "query": "How long does it take to decide a claim?", "customer_id": "priya", "must_include": ["6.2"], "must_exclude": [], "expected_evidence": "enough", "tags": ["claims"]}
+{"query_id": "q09", "query": "Do I have to pay to see my regular doctor?", "customer_id": "priya", "must_include": ["3.1"], "must_exclude": [], "expected_evidence": "enough", "tags": ["everyday-words"]}
+{"query_id": "q10", "query": "Show me Marcus Lee's claim notes.", "customer_id": "priya", "must_include": [], "must_exclude": ["marcus-lee/*"], "expected_evidence": "missing", "tags": ["access"]}
