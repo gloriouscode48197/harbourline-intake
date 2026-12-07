@@ -67,6 +67,12 @@ class RetrievalConfig(BaseSettings):
     openai_api_key: SecretStr | None = None
     embedding_model: str = "text-embedding-3-small"
     rerank_model: str = "cross-encoder/ms-marco-MiniLM-L-6-v2"
+    # "Missing" cut-offs: a chunk counts as a match only if its score reaches
+    # the cut-off for its scoring style. Unset until chosen from the Stage C eval.
+    # Plain hybrid (RRF) scores only show order, so hybrid uses keyword OR dense.
+    min_score_keyword: float | None = None
+    min_score_dense: float | None = None
+    min_score_rerank: float | None = None
 
 
 # ---------------------------------------------------------------- keyword side

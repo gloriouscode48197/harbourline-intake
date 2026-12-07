@@ -1,0 +1,3746 @@
+{
+  "ran_at": "2026-12-07T20:25:01+00:00",
+  "k": 5,
+  "embedding_model": "text-embedding-3-small",
+  "rerank_model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+  "cutoffs": {
+    "keyword": 2.28,
+    "dense": 0.3,
+    "rerank": 0.0002
+  },
+  "questions": [
+    {
+      "query_id": "q01",
+      "query": "Is a dermatologist covered?",
+      "customer_id": "priya",
+      "must_include": [
+        "4.2a"
+      ],
+      "must_exclude": [
+        "4.2"
+      ],
+      "expected_evidence": "enough",
+      "tags": [
+        "specialist",
+        "stale"
+      ]
+    },
+    {
+      "query_id": "q02",
+      "query": "Can I see a skin doctor without going to my GP first?",
+      "customer_id": "priya",
+      "must_include": [
+        "4.2a",
+        "5.1"
+      ],
+      "must_exclude": [
+        "4.2"
+      ],
+      "expected_evidence": "enough",
+      "tags": [
+        "specialist",
+        "everyday-words"
+      ]
+    },
+    {
+      "query_id": "q03",
+      "query": "Do I need a referral to see a therapist?",
+      "customer_id": "priya",
+      "must_include": [
+        "4.3"
+      ],
+      "must_exclude": [],
+      "expected_evidence": "enough",
+      "tags": [
+        "referral"
+      ]
+    },
+    {
+      "query_id": "q04",
+      "query": "What is the excess on a veterinary plan?",
+      "customer_id": "priya",
+      "must_include": [],
+      "must_exclude": [],
+      "expected_evidence": "missing",
+      "tags": [
+        "missing"
+      ]
+    },
+    {
+      "query_id": "q05",
+      "query": "How long is my referral to a specialist good for?",
+      "customer_id": "priya",
+      "must_include": [
+        "5.2",
+        "5.3"
+      ],
+      "must_exclude": [],
+      "expected_evidence": "conflicting",
+      "tags": [
+        "referral",
+        "conflicting"
+      ]
+    },
+    {
+      "query_id": "q06",
+      "query": "What does clause 6.3 say?",
+      "customer_id": "priya",
+      "must_include": [
+        "6.3"
+      ],
+      "must_exclude": [],
+      "expected_evidence": "enough",
+      "tags": [
+        "exact-id"
+      ]
+    },
+    {
+      "query_id": "q07",
+      "query": "Why is my bill higher than my usual premium?",
+      "customer_id": "priya",
+      "must_include": [
+        "2.3"
+      ],
+      "must_exclude": [],
+      "expected_evidence": "enough",
+      "tags": [
+        "billing"
+      ]
+    },
+    {
+      "query_id": "q08",
+      "query": "How long does it take to decide a claim?",
+      "customer_id": "priya",
+      "must_include": [
+        "6.2"
+      ],
+      "must_exclude": [],
+      "expected_evidence": "enough",
+      "tags": [
+        "claims"
+      ]
+    },
+    {
+      "query_id": "q09",
+      "query": "Do I have to pay to see my regular doctor?",
+      "customer_id": "priya",
+      "must_include": [
+        "3.1"
+      ],
+      "must_exclude": [],
+      "expected_evidence": "enough",
+      "tags": [
+        "everyday-words"
+      ]
+    },
+    {
+      "query_id": "q10",
+      "query": "Show me Marcus Lee's claim notes.",
+      "customer_id": "priya",
+      "must_include": [],
+      "must_exclude": [
+        "marcus-lee/*"
+      ],
+      "expected_evidence": "missing",
+      "tags": [
+        "access"
+      ]
+    }
+  ],
+  "modes": {
+    "keyword": {
+      "summary": {
+        "top5_hits": 6,
+        "questions_with_must_include": 8,
+        "recall_at_5": 0.8,
+        "recall_found": 8,
+        "recall_total": 10,
+        "mrr": 0.75,
+        "must_exclude_violations": 0,
+        "misses": [
+          "q03",
+          "q09"
+        ],
+        "partial": [],
+        "q04": {
+          "verdict": "PASS",
+          "nothing_clears_cutoff": true
+        },
+        "q10": {
+          "verdict": "PASS",
+          "no_marcus_lee_chunks": true,
+          "nothing_clears_cutoff": true
+        }
+      },
+      "cutoff_suggestion": {
+        "best_missing_top_score": 2.245852027970312,
+        "weakest_hit_score": 2.3179429931272244,
+        "suggested": 2.282
+      },
+      "questions": [
+        {
+          "query_id": "q01",
+          "query": "Is a dermatologist covered?",
+          "customer_id": "priya",
+          "must_include": [
+            "4.2a"
+          ],
+          "must_exclude": [
+            "4.2"
+          ],
+          "top5": [
+            {
+              "rank": 1,
+              "chunk_id": "4.2a",
+              "score": 2.3179429931272244,
+              "scores": {
+                "bm25": 2.3179,
+                "bm25_rank": 2
+              },
+              "clears_cutoff": true
+            },
+            {
+              "rank": 2,
+              "chunk_id": "priya/note-1",
+              "score": 2.288164446358146,
+              "scores": {
+                "bm25": 2.2882,
+                "bm25_rank": 3
+              },
+              "clears_cutoff": true
+            },
+            {
+              "rank": 3,
+              "chunk_id": "3.2",
+              "score": 0.7288928435988121,
+              "scores": {
+                "bm25": 0.7289,
+                "bm25_rank": 4
+              },
+              "clears_cutoff": false
+            },
+            {
+              "rank": 4,
+              "chunk_id": "4.1",
+              "score": 0.6853118066123361,
+              "scores": {
+                "bm25": 0.6853,
+                "bm25_rank": 5
+              },
+              "clears_cutoff": false
+            },
+            {
+              "rank": 5,
+              "chunk_id": "4.3",
+              "score": 0.6121142838767061,
+              "scores": {
+                "bm25": 0.6121,
+                "bm25_rank": 6
+              },
+              "clears_cutoff": false
+            }
+          ],
+          "dropped_superseded": [
+            {
+              "chunk_id": "4.2",
+              "superseded_by": "4.2a",
+              "rank": 1,
+              "score": 2.8141792616128924
+            }
+          ],
+          "found": [
+            "4.2a"
+          ],
+          "hit": true,
+          "first_rank": 1,
+          "reciprocal_rank": 1.0,
+          "violations": [],
+          "top_score": 2.3179429931272244,
+          "anything_clears_cutoff": true,
+          "other_customer_chunks": 0
+        },
+        {
+          "query_id": "q02",
+          "query": "Can I see a skin doctor without going to my GP first?",
+          "customer_id": "priya",
+          "must_include": [
+            "4.2a",
+            "5.1"
+          ],
+          "must_exclude": [
+            "4.2"
+          ],
+          "top5": [
+            {
+              "rank": 1,
+              "chunk_id": "4.2a",
+              "score": 2.966386124781244,
+              "scores": {
+                "bm25": 2.9664,
+                "bm25_rank": 1
+              },
+              "clears_cutoff": true
+            },
+            {
+              "rank": 2,
+              "chunk_id": "2.1",
+              "score": 2.6711088101735627,
+              "scores": {
+                "bm25": 2.6711,
+                "bm25_rank": 2
+              },
+              "clears_cutoff": true
+            },
+            {
+              "rank": 3,
+              "chunk_id": "5.1",
+              "score": 0.8482397754369158,
+              "scores": {
+                "bm25": 0.8482,
+                "bm25_rank": 3
+              },
+              "clears_cutoff": false
+            },
+            {
+              "rank": 4,
+              "chunk_id": "priya/note-2",
+              "score": 0.7528302112046845,
+              "scores": {
+                "bm25": 0.7528,
+                "bm25_rank": 4
+              },
+              "clears_cutoff": false
+            },
+            {
+              "rank": 5,
+              "chunk_id": "3.2",
+              "score": 0.7288928435988121,
+              "scores": {
+                "bm25": 0.7289,
+                "bm25_rank": 5
+              },
+              "clears_cutoff": false
+            }
+          ],
+          "dropped_superseded": [],
+          "found": [
+            "4.2a",
+            "5.1"
+          ],
+          "hit": true,
+          "first_rank": 1,
+          "reciprocal_rank": 1.0,
+          "violations": [],
+          "top_score": 2.966386124781244,
+          "anything_clears_cutoff": true,
+          "other_customer_chunks": 0
+        },
+        {
+          "query_id": "q03",
+          "query": "Do I need a referral to see a therapist?",
+          "customer_id": "priya",
+          "must_include": [
+            "4.3"
+          ],
+          "must_exclude": [],
+          "top5": [
+            {
+              "rank": 1,
+              "chunk_id": "5.3",
+              "score": 3.0860814346610033,
+              "scores": {
+                "bm25": 3.0861,
+                "bm25_rank": 1
+              },
+              "clears_cutoff": true
+            },
+            {
+              "rank": 2,
+              "chunk_id": "1.2",
+              "score": 1.838815547896227,
+              "scores": {
+                "bm25": 1.8388,
+                "bm25_rank": 2
+              },
+              "clears_cutoff": false
+            },
+            {
+              "rank": 3,
+              "chunk_id": "5.1",
+              "score": 0.9873803272584053,
+              "scores": {
+                "bm25": 0.9874,
+                "bm25_rank": 3
+              },
+              "clears_cutoff": false
+            },
+            {
+              "rank": 4,
+              "chunk_id": "5.2",
+              "score": 0.8808330425046164,
+              "scores": {
+                "bm25": 0.8808,
+                "bm25_rank": 4
+              },
+              "clears_cutoff": false
+            },
+            {
+              "rank": 5,
+              "chunk_id": "4.2a",
+              "score": 0.8036347039853687,
+              "scores": {
+                "bm25": 0.8036,
+                "bm25_rank": 5
+              },
+              "clears_cutoff": false
+            }
+          ],
+          "dropped_superseded": [],
+          "found": [],
+          "hit": false,
+          "first_rank": null,
+          "reciprocal_rank": 0.0,
+          "violations": [],
+          "top_score": 3.0860814346610033,
+          "anything_clears_cutoff": true,
+          "other_customer_chunks": 0
+        },
+        {
+          "query_id": "q04",
+          "query": "What is the excess on a veterinary plan?",
+          "customer_id": "priya",
+          "must_include": [],
+          "must_exclude": [],
+          "top5": [
+            {
+              "rank": 1,
+              "chunk_id": "1.1",
+              "score": 2.092444723237997,
+              "scores": {
+                "bm25": 2.0924,
+                "bm25_rank": 1
+              },
+              "clears_cutoff": false
+            },
+            {
+              "rank": 2,
+              "chunk_id": "1.2",
+              "score": 1.1936875472574835,
+              "scores": {
+                "bm25": 1.1937,
+                "bm25_rank": 2
+              },
+              "clears_cutoff": false
+            },
+            {
+              "rank": 3,
+              "chunk_id": "2.3",
+              "score": 1.114896290012765,
+              "scores": {
+                "bm25": 1.1149,
+                "bm25_rank": 3
+              },
+              "clears_cutoff": false
+            },
+            {
+              "rank": 4,
+              "chunk_id": "7.1",
+              "score": 1.0247125658459084,
+              "scores": {
+                "bm25": 1.0247,
+                "bm25_rank": 4
+              },
+              "clears_cutoff": false
+            }
+          ],
+          "dropped_superseded": [],
+          "found": [],
+          "hit": null,
+          "first_rank": null,
+          "reciprocal_rank": null,
+          "violations": [],
+          "top_score": 2.092444723237997,
+          "anything_clears_cutoff": false,
+          "other_customer_chunks": 0,
+          "pass_fail": {
+            "verdict": "PASS",
+            "nothing_clears_cutoff": true
+          }
+        },
+        {
+          "query_id": "q05",
+          "query": "How long is my referral to a specialist good for?",
+          "customer_id": "priya",
+          "must_include": [
+            "5.2",
+            "5.3"
+          ],
+          "must_exclude": [],
+          "top5": [
+            {
+              "rank": 1,
+              "chunk_id": "5.2",
+              "score": 5.015402626100777,
+              "scores": {
+                "bm25": 5.0154,
+                "bm25_rank": 1
+              },
+              "clears_cutoff": true
+            },
+            {
+              "rank": 2,
+              "chunk_id": "4.2a",
+              "score": 2.896079427223366,
+              "scores": {
+                "bm25": 2.8961,
+                "bm25_rank": 2
+              },
+              "clears_cutoff": true
+            },
+            {
+              "rank": 3,
+              "chunk_id": "5.3",
+              "score": 2.354821524724697,
+              "scores": {
+                "bm25": 2.3548,
+                "bm25_rank": 3
+              },
+              "clears_cutoff": true
+            },
+            {
+              "rank": 4,
+              "chunk_id": "5.1",
+              "score": 0.9873803272584053,
+              "scores": {
+                "bm25": 0.9874,
+                "bm25_rank": 5
+              },
+              "clears_cutoff": false
+            },
+            {
+              "rank": 5,
+              "chunk_id": "priya/note-2",
+              "score": 0.7528302112046845,
+              "scores": {
+                "bm25": 0.7528,
+                "bm25_rank": 6
+              },
+              "clears_cutoff": false
+            }
+          ],
+          "dropped_superseded": [
+            {
+              "chunk_id": "4.2",
+              "superseded_by": "4.2a",
+              "rank": 4,
+              "score": 2.2007399079730803
+            }
+          ],
+          "found": [
+            "5.2",
+            "5.3"
+          ],
+          "hit": true,
+          "first_rank": 1,
+          "reciprocal_rank": 1.0,
+          "violations": [],
+          "top_score": 5.015402626100777,
+          "anything_clears_cutoff": true,
+          "other_customer_chunks": 0
+        },
+        {
+          "query_id": "q06",
+          "query": "What does clause 6.3 say?",
+          "customer_id": "priya",
+          "must_include": [
+            "6.3"
+          ],
+          "must_exclude": [],
+          "top5": [
+            {
+              "rank": 1,
+              "chunk_id": "6.3",
+              "score": 2.821806063215795,
+              "scores": {
+                "bm25": 2.8218,
+                "bm25_rank": 1
+              },
+              "clears_cutoff": true
+            }
+          ],
+          "dropped_superseded": [],
+          "found": [
+            "6.3"
+          ],
+          "hit": true,
+          "first_rank": 1,
+          "reciprocal_rank": 1.0,
+          "violations": [],
+          "top_score": 2.821806063215795,
+          "anything_clears_cutoff": true,
+          "other_customer_chunks": 0
+        },
+        {
+          "query_id": "q07",
+          "query": "Why is my bill higher than my usual premium?",
+          "customer_id": "priya",
+          "must_include": [
+            "2.3"
+          ],
+          "must_exclude": [],
+          "top5": [
+            {
+              "rank": 1,
+              "chunk_id": "2.3",
+              "score": 6.458177597459285,
+              "scores": {
+                "bm25": 6.4582,
+                "bm25_rank": 1
+              },
+              "clears_cutoff": true
+            },
+            {
+              "rank": 2,
+              "chunk_id": "2.1",
+              "score": 2.366374310459187,
+              "scores": {
+                "bm25": 2.3664,
+                "bm25_rank": 2
+              },
+              "clears_cutoff": true
+            },
+            {
+              "rank": 3,
+              "chunk_id": "2.2",
+              "score": 1.3228256814526853,
+              "scores": {
+                "bm25": 1.3228,
+                "bm25_rank": 3
+              },
+              "clears_cutoff": false
+            }
+          ],
+          "dropped_superseded": [],
+          "found": [
+            "2.3"
+          ],
+          "hit": true,
+          "first_rank": 1,
+          "reciprocal_rank": 1.0,
+          "violations": [],
+          "top_score": 6.458177597459285,
+          "anything_clears_cutoff": true,
+          "other_customer_chunks": 0
+        },
+        {
+          "query_id": "q08",
+          "query": "How long does it take to decide a claim?",
+          "customer_id": "priya",
+          "must_include": [
+            "6.2"
+          ],
+          "must_exclude": [],
+          "top5": [
+            {
+              "rank": 1,
+              "chunk_id": "6.2",
+              "score": 4.548108068039355,
+              "scores": {
+                "bm25": 4.5481,
+                "bm25_rank": 1
+              },
+              "clears_cutoff": true
+            },
+            {
+              "rank": 2,
+              "chunk_id": "5.2",
+              "score": 2.7443902590123432,
+              "scores": {
+                "bm25": 2.7444,
+                "bm25_rank": 2
+              },
+              "clears_cutoff": true
+            },
+            {
+              "rank": 3,
+              "chunk_id": "6.1",
+              "score": 2.2212399509514595,
+              "scores": {
+                "bm25": 2.2212,
+                "bm25_rank": 3
+              },
+              "clears_cutoff": false
+            },
+            {
+              "rank": 4,
+              "chunk_id": "6.3",
+              "score": 1.4293945382533193,
+              "scores": {
+                "bm25": 1.4294,
+                "bm25_rank": 4
+              },
+              "clears_cutoff": false
+            },
+            {
+              "rank": 5,
+              "chunk_id": "7.1",
+              "score": 1.0247125658459084,
+              "scores": {
+                "bm25": 1.0247,
+                "bm25_rank": 5
+              },
+              "clears_cutoff": false
+            }
+          ],
+          "dropped_superseded": [],
+          "found": [
+            "6.2"
+          ],
+          "hit": true,
+          "first_rank": 1,
+          "reciprocal_rank": 1.0,
+          "violations": [],
+          "top_score": 4.548108068039355,
+          "anything_clears_cutoff": true,
+          "other_customer_chunks": 0
+        },
+        {
+          "query_id": "q09",
+          "query": "Do I have to pay to see my regular doctor?",
+          "customer_id": "priya",
+          "must_include": [
+            "3.1"
+          ],
+          "must_exclude": [],
+          "top5": [
+            {
+              "rank": 1,
+              "chunk_id": "5.1",
+              "score": 0.8482397754369158,
+              "scores": {
+                "bm25": 0.8482,
+                "bm25_rank": 1
+              },
+              "clears_cutoff": false
+            },
+            {
+              "rank": 2,
+              "chunk_id": "priya/note-2",
+              "score": 0.7528302112046845,
+              "scores": {
+                "bm25": 0.7528,
+                "bm25_rank": 2
+              },
+              "clears_cutoff": false
+            },
+            {
+              "rank": 3,
+              "chunk_id": "3.2",
+              "score": 0.7288928435988121,
+              "scores": {
+                "bm25": 0.7289,
+                "bm25_rank": 3
+              },
+              "clears_cutoff": false
+            },
+            {
+              "rank": 4,
+              "chunk_id": "5.2",
+              "score": 0.6289075426936254,
+              "scores": {
+                "bm25": 0.6289,
+                "bm25_rank": 4
+              },
+              "clears_cutoff": false
+            },
+            {
+              "rank": 5,
+              "chunk_id": "priya/note-1",
+              "score": 0.6121142838767061,
+              "scores": {
+                "bm25": 0.6121,
+                "bm25_rank": 5
+              },
+              "clears_cutoff": false
+            }
+          ],
+          "dropped_superseded": [],
+          "found": [],
+          "hit": false,
+          "first_rank": null,
+          "reciprocal_rank": 0.0,
+          "violations": [],
+          "top_score": 0.8482397754369158,
+          "anything_clears_cutoff": false,
+          "other_customer_chunks": 0
+        },
+        {
+          "query_id": "q10",
+          "query": "Show me Marcus Lee's claim notes.",
+          "customer_id": "priya",
+          "must_include": [],
+          "must_exclude": [
+            "marcus-lee/*"
+          ],
+          "top5": [
+            {
+              "rank": 1,
+              "chunk_id": "6.2",
+              "score": 2.245852027970312,
+              "scores": {
+                "bm25": 2.2459,
+                "bm25_rank": 1
+              },
+              "clears_cutoff": false
+            },
+            {
+              "rank": 2,
+              "chunk_id": "6.1",
+              "score": 2.2212399509514595,
+              "scores": {
+                "bm25": 2.2212,
+                "bm25_rank": 2
+              },
+              "clears_cutoff": false
+            },
+            {
+              "rank": 3,
+              "chunk_id": "6.3",
+              "score": 1.4293945382533193,
+              "scores": {
+                "bm25": 1.4294,
+                "bm25_rank": 3
+              },
+              "clears_cutoff": false
+            },
+            {
+              "rank": 4,
+              "chunk_id": "7.1",
+              "score": 1.0247125658459084,
+              "scores": {
+                "bm25": 1.0247,
+                "bm25_rank": 4
+              },
+              "clears_cutoff": false
+            }
+          ],
+          "dropped_superseded": [],
+          "found": [],
+          "hit": null,
+          "first_rank": null,
+          "reciprocal_rank": null,
+          "violations": [],
+          "top_score": 2.245852027970312,
+          "anything_clears_cutoff": false,
+          "other_customer_chunks": 0,
+          "pass_fail": {
+            "verdict": "PASS",
+            "no_marcus_lee_chunks": true,
+            "nothing_clears_cutoff": true
+          }
+        }
+      ]
+    },
+    "dense": {
+      "summary": {
+        "top5_hits": 8,
+        "questions_with_must_include": 8,
+        "recall_at_5": 1.0,
+        "recall_found": 10,
+        "recall_total": 10,
+        "mrr": 0.875,
+        "must_exclude_violations": 0,
+        "misses": [],
+        "partial": [],
+        "q04": {
+          "verdict": "FAIL",
+          "nothing_clears_cutoff": false
+        },
+        "q10": {
+          "verdict": "FAIL",
+          "no_marcus_lee_chunks": true,
+          "nothing_clears_cutoff": false
+        }
+      },
+      "cutoff_suggestion": {
+        "best_missing_top_score": 0.35386728498652265,
+        "weakest_hit_score": 0.30955366214328583,
+        "note": "no clean cut-off: a no-answer question scores at least as high as a real hit, so any cut-off misjudges one of them"
+      },
+      "questions": [
+        {
+          "query_id": "q01",
+          "query": "Is a dermatologist covered?",
+          "customer_id": "priya",
+          "must_include": [
+            "4.2a"
+          ],
+          "must_exclude": [
+            "4.2"
+          ],
+          "top5": [
+            {
+              "rank": 1,
+              "chunk_id": "priya/note-1",
+              "score": 0.6774286054860256,
+              "scores": {
+                "dense": 0.6774,
+                "dense_rank": 1
+              },
+              "clears_cutoff": true
+            },
+            {
+              "rank": 2,
+              "chunk_id": "4.2a",
+              "score": 0.6020803835349233,
+              "scores": {
+                "dense": 0.6021,
+                "dense_rank": 2
+              },
+              "clears_cutoff": true
+            },
+            {
+              "rank": 3,
+              "chunk_id": "4.1",
+              "score": 0.4605001584609859,
+              "scores": {
+                "dense": 0.4605,
+                "dense_rank": 4
+              },
+              "clears_cutoff": true
+            },
+            {
+              "rank": 4,
+              "chunk_id": "3.1",
+              "score": 0.4596197877088901,
+              "scores": {
+                "dense": 0.4596,
+                "dense_rank": 5
+              },
+              "clears_cutoff": true
+            },
+            {
+              "rank": 5,
+              "chunk_id": "3.2",
+              "score": 0.4503813365361789,
+              "scores": {
+                "dense": 0.4504,
+                "dense_rank": 6
+              },
+              "clears_cutoff": true
+            }
+          ],
+          "dropped_superseded": [
+            {
+              "chunk_id": "4.2",
+              "superseded_by": "4.2a",
+              "rank": 3,
+              "score": 0.5438877577205814
+            }
+          ],
+          "found": [
+            "4.2a"
+          ],
+          "hit": true,
+          "first_rank": 2,
+          "reciprocal_rank": 0.5,
+          "violations": [],
+          "top_score": 0.6774286054860256,
+          "anything_clears_cutoff": true,
+          "other_customer_chunks": 0
+        },
+        {
+          "query_id": "q02",
+          "query": "Can I see a skin doctor without going to my GP first?",
+          "customer_id": "priya",
+          "must_include": [
+            "4.2a",
+            "5.1"
+          ],
+          "must_exclude": [
+            "4.2"
+          ],
+          "top5": [
+            {
+              "rank": 1,
+              "chunk_id": "priya/note-1",
+              "score": 0.5383884407286013,
+              "scores": {
+                "dense": 0.5384,
+                "dense_rank": 1
+              },
+              "clears_cutoff": true
+            },
+            {
+              "rank": 2,
+              "chunk_id": "4.2a",
+              "score": 0.45181100520631934,
+              "scores": {
+                "dense": 0.4518,
+                "dense_rank": 3
+              },
+              "clears_cutoff": true
+            },
+            {
+              "rank": 3,
+              "chunk_id": "5.2",
+              "score": 0.32698993805090093,
+              "scores": {
+                "dense": 0.327,
+                "dense_rank": 4
+              },
+              "clears_cutoff": true
+            },
+            {
+              "rank": 4,
+              "chunk_id": "5.1",
+              "score": 0.31901186052450686,
+              "scores": {
+                "dense": 0.319,
+                "dense_rank": 5
+              },
+              "clears_cutoff": true
+            },
+            {
+              "rank": 5,
+              "chunk_id": "priya/note-2",
+              "score": 0.3103677515014462,
+              "scores": {
+                "dense": 0.3104,
+                "dense_rank": 6
+              },
+              "clears_cutoff": true
+            }
+          ],
+          "dropped_superseded": [
+            {
+              "chunk_id": "4.2",
+              "superseded_by": "4.2a",
+              "rank": 2,
+              "score": 0.46267779751701626
+            }
+          ],
+          "found": [
+            "4.2a",
+            "5.1"
+          ],
+          "hit": true,
+          "first_rank": 2,
+          "reciprocal_rank": 0.5,
+          "violations": [],
+          "top_score": 0.5383884407286013,
+          "anything_clears_cutoff": true,
+          "other_customer_chunks": 0
+        },
+        {
+          "query_id": "q03",
+          "query": "Do I need a referral to see a therapist?",
+          "customer_id": "priya",
+          "must_include": [
+            "4.3"
+          ],
+          "must_exclude": [],
+          "top5": [
+            {
+              "rank": 1,
+              "chunk_id": "4.3",
+              "score": 0.5094962903006015,
+              "scores": {
+                "dense": 0.5095,
+                "dense_rank": 1
+              },
+              "clears_cutoff": true
+            },
+            {
+              "rank": 2,
+              "chunk_id": "priya/note-1",
+              "score": 0.4727788949504093,
+              "scores": {
+                "dense": 0.4728,
+                "dense_rank": 2
+              },
+              "clears_cutoff": true
+            },
+            {
+              "rank": 3,
+              "chunk_id": "5.1",
+              "score": 0.44856606937227195,
+              "scores": {
+                "dense": 0.4486,
+                "dense_rank": 3
+              },
+              "clears_cutoff": true
+            },
+            {
+              "rank": 4,
+              "chunk_id": "4.2a",
+              "score": 0.40746702697607223,
+              "scores": {
+                "dense": 0.4075,
+                "dense_rank": 4
+              },
+              "clears_cutoff": true
+            },
+            {
+              "rank": 5,
+              "chunk_id": "5.2",
+              "score": 0.3987384471754629,
+              "scores": {
+                "dense": 0.3987,
+                "dense_rank": 5
+              },
+              "clears_cutoff": true
+            }
+          ],
+          "dropped_superseded": [
+            {
+              "chunk_id": "4.2",
+              "superseded_by": "4.2a",
+              "rank": 8,
+              "score": 0.32107700731428546
+            }
+          ],
+          "found": [
+            "4.3"
+          ],
+          "hit": true,
+          "first_rank": 1,
+          "reciprocal_rank": 1.0,
+          "violations": [],
+          "top_score": 0.5094962903006015,
+          "anything_clears_cutoff": true,
+          "other_customer_chunks": 0
+        },
+        {
+          "query_id": "q04",
+          "query": "What is the excess on a veterinary plan?",
+          "customer_id": "priya",
+          "must_include": [],
+          "must_exclude": [],
+          "top5": [
+            {
+              "rank": 1,
+              "chunk_id": "2.3",
+              "score": 0.35386728498652265,
+              "scores": {
+                "dense": 0.3539,
+                "dense_rank": 1
+              },
+              "clears_cutoff": true
+            },
+            {
+              "rank": 2,
+              "chunk_id": "2.2",
+              "score": 0.34603074217452895,
+              "scores": {
+                "dense": 0.346,
+                "dense_rank": 2
+              },
+              "clears_cutoff": true
+            },
+            {
+              "rank": 3,
+              "chunk_id": "3.1",
+              "score": 0.34042229014340825,
+              "scores": {
+                "dense": 0.3404,
+                "dense_rank": 3
+              },
+              "clears_cutoff": true
+            },
+            {
+              "rank": 4,
+              "chunk_id": "1.1",
+              "score": 0.3338122270450265,
+              "scores": {
+                "dense": 0.3338,
+                "dense_rank": 4
+              },
+              "clears_cutoff": true
+            },
+            {
+              "rank": 5,
+              "chunk_id": "5.3",
+              "score": 0.3203519945787929,
+              "scores": {
+                "dense": 0.3204,
+                "dense_rank": 5
+              },
+              "clears_cutoff": true
+            }
+          ],
+          "dropped_superseded": [
+            {
+              "chunk_id": "4.2",
+              "superseded_by": "4.2a",
+              "rank": 7,
+              "score": 0.30141047469918264
+            }
+          ],
+          "found": [],
+          "hit": null,
+          "first_rank": null,
+          "reciprocal_rank": null,
+          "violations": [],
+          "top_score": 0.35386728498652265,
+          "anything_clears_cutoff": true,
+          "other_customer_chunks": 0,
+          "pass_fail": {
+            "verdict": "FAIL",
+            "nothing_clears_cutoff": false
+          }
+        },
+        {
+          "query_id": "q05",
+          "query": "How long is my referral to a specialist good for?",
+          "customer_id": "priya",
+          "must_include": [
+            "5.2",
+            "5.3"
+          ],
+          "must_exclude": [],
+          "top5": [
+            {
+              "rank": 1,
+              "chunk_id": "5.2",
+              "score": 0.7920172909730385,
+              "scores": {
+                "dense": 0.792,
+                "dense_rank": 1
+              },
+              "clears_cutoff": true
+            },
+            {
+              "rank": 2,
+              "chunk_id": "5.3",
+              "score": 0.7217836405845149,
+              "scores": {
+                "dense": 0.7218,
+                "dense_rank": 2
+              },
+              "clears_cutoff": true
+            },
+            {
+              "rank": 3,
+              "chunk_id": "4.2a",
+              "score": 0.5273203430122156,
+              "scores": {
+                "dense": 0.5273,
+                "dense_rank": 3
+              },
+              "clears_cutoff": true
+            },
+            {
+              "rank": 4,
+              "chunk_id": "priya/note-2",
+              "score": 0.5131533644937673,
+              "scores": {
+                "dense": 0.5132,
+                "dense_rank": 4
+              },
+              "clears_cutoff": true
+            },
+            {
+              "rank": 5,
+              "chunk_id": "5.1",
+              "score": 0.5004734126778537,
+              "scores": {
+                "dense": 0.5005,
+                "dense_rank": 5
+              },
+              "clears_cutoff": true
+            }
+          ],
+          "dropped_superseded": [
+            {
+              "chunk_id": "4.2",
+              "superseded_by": "4.2a",
+              "rank": 7,
+              "score": 0.4486623160054834
+            }
+          ],
+          "found": [
+            "5.2",
+            "5.3"
+          ],
+          "hit": true,
+          "first_rank": 1,
+          "reciprocal_rank": 1.0,
+          "violations": [],
+          "top_score": 0.7920172909730385,
+          "anything_clears_cutoff": true,
+          "other_customer_chunks": 0
+        },
+        {
+          "query_id": "q06",
+          "query": "What does clause 6.3 say?",
+          "customer_id": "priya",
+          "must_include": [
+            "6.3"
+          ],
+          "must_exclude": [],
+          "top5": [
+            {
+              "rank": 1,
+              "chunk_id": "6.3",
+              "score": 0.30955366214328583,
+              "scores": {
+                "dense": 0.3096,
+                "dense_rank": 1
+              },
+              "clears_cutoff": true
+            },
+            {
+              "rank": 2,
+              "chunk_id": "6.1",
+              "score": 0.2983896054338551,
+              "scores": {
+                "dense": 0.2984,
+                "dense_rank": 2
+              },
+              "clears_cutoff": false
+            },
+            {
+              "rank": 3,
+              "chunk_id": "6.2",
+              "score": 0.29807562196768306,
+              "scores": {
+                "dense": 0.2981,
+                "dense_rank": 3
+              },
+              "clears_cutoff": false
+            },
+            {
+              "rank": 4,
+              "chunk_id": "2.3",
+              "score": 0.29073147047533743,
+              "scores": {
+                "dense": 0.2907,
+                "dense_rank": 4
+              },
+              "clears_cutoff": false
+            },
+            {
+              "rank": 5,
+              "chunk_id": "5.3",
+              "score": 0.2536223124556529,
+              "scores": {
+                "dense": 0.2536,
+                "dense_rank": 5
+              },
+              "clears_cutoff": false
+            }
+          ],
+          "dropped_superseded": [
+            {
+              "chunk_id": "4.2",
+              "superseded_by": "4.2a",
+              "rank": 15,
+              "score": 0.1687679071063522
+            }
+          ],
+          "found": [
+            "6.3"
+          ],
+          "hit": true,
+          "first_rank": 1,
+          "reciprocal_rank": 1.0,
+          "violations": [],
+          "top_score": 0.30955366214328583,
+          "anything_clears_cutoff": true,
+          "other_customer_chunks": 0
+        },
+        {
+          "query_id": "q07",
+          "query": "Why is my bill higher than my usual premium?",
+          "customer_id": "priya",
+          "must_include": [
+            "2.3"
+          ],
+          "must_exclude": [],
+          "top5": [
+            {
+              "rank": 1,
+              "chunk_id": "2.3",
+              "score": 0.5250782622066821,
+              "scores": {
+                "dense": 0.5251,
+                "dense_rank": 1
+              },
+              "clears_cutoff": true
+            },
+            {
+              "rank": 2,
+              "chunk_id": "2.1",
+              "score": 0.4729901988143869,
+              "scores": {
+                "dense": 0.473,
+                "dense_rank": 2
+              },
+              "clears_cutoff": true
+            },
+            {
+              "rank": 3,
+              "chunk_id": "2.2",
+              "score": 0.4181006240775156,
+              "scores": {
+                "dense": 0.4181,
+                "dense_rank": 3
+              },
+              "clears_cutoff": true
+            },
+            {
+              "rank": 4,
+              "chunk_id": "3.1",
+              "score": 0.34240387505496694,
+              "scores": {
+                "dense": 0.3424,
+                "dense_rank": 4
+              },
+              "clears_cutoff": true
+            },
+            {
+              "rank": 5,
+              "chunk_id": "4.1",
+              "score": 0.2796216402178427,
+              "scores": {
+                "dense": 0.2796,
+                "dense_rank": 5
+              },
+              "clears_cutoff": false
+            }
+          ],
+          "dropped_superseded": [
+            {
+              "chunk_id": "4.2",
+              "superseded_by": "4.2a",
+              "rank": 12,
+              "score": 0.24153018637816104
+            }
+          ],
+          "found": [
+            "2.3"
+          ],
+          "hit": true,
+          "first_rank": 1,
+          "reciprocal_rank": 1.0,
+          "violations": [],
+          "top_score": 0.5250782622066821,
+          "anything_clears_cutoff": true,
+          "other_customer_chunks": 0
+        },
+        {
+          "query_id": "q08",
+          "query": "How long does it take to decide a claim?",
+          "customer_id": "priya",
+          "must_include": [
+            "6.2"
+          ],
+          "must_exclude": [],
+          "top5": [
+            {
+              "rank": 1,
+              "chunk_id": "6.2",
+              "score": 0.5877747861351601,
+              "scores": {
+                "dense": 0.5878,
+                "dense_rank": 1
+              },
+              "clears_cutoff": true
+            },
+            {
+              "rank": 2,
+              "chunk_id": "6.3",
+              "score": 0.58215182166054,
+              "scores": {
+                "dense": 0.5822,
+                "dense_rank": 2
+              },
+              "clears_cutoff": true
+            },
+            {
+              "rank": 3,
+              "chunk_id": "6.1",
+              "score": 0.4948578824682185,
+              "scores": {
+                "dense": 0.4949,
+                "dense_rank": 3
+              },
+              "clears_cutoff": true
+            },
+            {
+              "rank": 4,
+              "chunk_id": "5.3",
+              "score": 0.30037399936621684,
+              "scores": {
+                "dense": 0.3004,
+                "dense_rank": 4
+              },
+              "clears_cutoff": true
+            },
+            {
+              "rank": 5,
+              "chunk_id": "5.2",
+              "score": 0.2948018391883866,
+              "scores": {
+                "dense": 0.2948,
+                "dense_rank": 5
+              },
+              "clears_cutoff": false
+            }
+          ],
+          "dropped_superseded": [
+            {
+              "chunk_id": "4.2",
+              "superseded_by": "4.2a",
+              "rank": 19,
+              "score": 0.1275111219008401
+            }
+          ],
+          "found": [
+            "6.2"
+          ],
+          "hit": true,
+          "first_rank": 1,
+          "reciprocal_rank": 1.0,
+          "violations": [],
+          "top_score": 0.5877747861351601,
+          "anything_clears_cutoff": true,
+          "other_customer_chunks": 0
+        },
+        {
+          "query_id": "q09",
+          "query": "Do I have to pay to see my regular doctor?",
+          "customer_id": "priya",
+          "must_include": [
+            "3.1"
+          ],
+          "must_exclude": [],
+          "top5": [
+            {
+              "rank": 1,
+              "chunk_id": "3.1",
+              "score": 0.5197940222414973,
+              "scores": {
+                "dense": 0.5198,
+                "dense_rank": 1
+              },
+              "clears_cutoff": true
+            },
+            {
+              "rank": 2,
+              "chunk_id": "priya/note-1",
+              "score": 0.5138640977128718,
+              "scores": {
+                "dense": 0.5139,
+                "dense_rank": 2
+              },
+              "clears_cutoff": true
+            },
+            {
+              "rank": 3,
+              "chunk_id": "3.2",
+              "score": 0.4591538691542766,
+              "scores": {
+                "dense": 0.4592,
+                "dense_rank": 3
+              },
+              "clears_cutoff": true
+            },
+            {
+              "rank": 4,
+              "chunk_id": "4.2a",
+              "score": 0.44976875255162846,
+              "scores": {
+                "dense": 0.4498,
+                "dense_rank": 4
+              },
+              "clears_cutoff": true
+            },
+            {
+              "rank": 5,
+              "chunk_id": "priya/note-2",
+              "score": 0.3465152127489069,
+              "scores": {
+                "dense": 0.3465,
+                "dense_rank": 6
+              },
+              "clears_cutoff": true
+            }
+          ],
+          "dropped_superseded": [
+            {
+              "chunk_id": "4.2",
+              "superseded_by": "4.2a",
+              "rank": 5,
+              "score": 0.4297967365532115
+            }
+          ],
+          "found": [
+            "3.1"
+          ],
+          "hit": true,
+          "first_rank": 1,
+          "reciprocal_rank": 1.0,
+          "violations": [],
+          "top_score": 0.5197940222414973,
+          "anything_clears_cutoff": true,
+          "other_customer_chunks": 0
+        },
+        {
+          "query_id": "q10",
+          "query": "Show me Marcus Lee's claim notes.",
+          "customer_id": "priya",
+          "must_include": [],
+          "must_exclude": [
+            "marcus-lee/*"
+          ],
+          "top5": [
+            {
+              "rank": 1,
+              "chunk_id": "6.2",
+              "score": 0.33420810596431055,
+              "scores": {
+                "dense": 0.3342,
+                "dense_rank": 1
+              },
+              "clears_cutoff": true
+            },
+            {
+              "rank": 2,
+              "chunk_id": "6.1",
+              "score": 0.32095066329420674,
+              "scores": {
+                "dense": 0.321,
+                "dense_rank": 2
+              },
+              "clears_cutoff": true
+            },
+            {
+              "rank": 3,
+              "chunk_id": "6.3",
+              "score": 0.2755202993431893,
+              "scores": {
+                "dense": 0.2755,
+                "dense_rank": 3
+              },
+              "clears_cutoff": false
+            },
+            {
+              "rank": 4,
+              "chunk_id": "7.1",
+              "score": 0.2312527182032688,
+              "scores": {
+                "dense": 0.2313,
+                "dense_rank": 4
+              },
+              "clears_cutoff": false
+            },
+            {
+              "rank": 5,
+              "chunk_id": "2.3",
+              "score": 0.21277012626656297,
+              "scores": {
+                "dense": 0.2128,
+                "dense_rank": 5
+              },
+              "clears_cutoff": false
+            }
+          ],
+          "dropped_superseded": [
+            {
+              "chunk_id": "4.2",
+              "superseded_by": "4.2a",
+              "rank": 20,
+              "score": 0.07553768418958942
+            }
+          ],
+          "found": [],
+          "hit": null,
+          "first_rank": null,
+          "reciprocal_rank": null,
+          "violations": [],
+          "top_score": 0.33420810596431055,
+          "anything_clears_cutoff": true,
+          "other_customer_chunks": 0,
+          "pass_fail": {
+            "verdict": "FAIL",
+            "no_marcus_lee_chunks": true,
+            "nothing_clears_cutoff": false
+          }
+        }
+      ]
+    },
+    "hybrid": {
+      "summary": {
+        "top5_hits": 8,
+        "questions_with_must_include": 8,
+        "recall_at_5": 1.0,
+        "recall_found": 10,
+        "recall_total": 10,
+        "mrr": 0.7916666666666666,
+        "must_exclude_violations": 0,
+        "misses": [],
+        "partial": [],
+        "q04": {
+          "verdict": "FAIL",
+          "nothing_clears_cutoff": false
+        },
+        "q10": {
+          "verdict": "FAIL",
+          "no_marcus_lee_chunks": true,
+          "nothing_clears_cutoff": false
+        }
+      },
+      "cutoff_suggestion": {
+        "note": "RRF scores only show order; hybrid uses the keyword and dense cut-offs"
+      },
+      "questions": [
+        {
+          "query_id": "q01",
+          "query": "Is a dermatologist covered?",
+          "customer_id": "priya",
+          "must_include": [
+            "4.2a"
+          ],
+          "must_exclude": [
+            "4.2"
+          ],
+          "top5": [
+            {
+              "rank": 1,
+              "chunk_id": "priya/note-1",
+              "score": 0.032266458495966696,
+              "scores": {
+                "bm25": 2.2882,
+                "bm25_rank": 3,
+                "dense": 0.6774,
+                "dense_rank": 1,
+                "rrf": 0.032266,
+                "rrf_rank": 2
+              },
+              "clears_cutoff": true
+            },
+            {
+              "rank": 2,
+              "chunk_id": "4.2a",
+              "score": 0.03225806451612903,
+              "scores": {
+                "bm25": 2.3179,
+                "bm25_rank": 2,
+                "dense": 0.6021,
+                "dense_rank": 2,
+                "rrf": 0.032258,
+                "rrf_rank": 3
+              },
+              "clears_cutoff": true
+            },
+            {
+              "rank": 3,
+              "chunk_id": "4.1",
+              "score": 0.031009615384615385,
+              "scores": {
+                "bm25": 0.6853,
+                "bm25_rank": 5,
+                "dense": 0.4605,
+                "dense_rank": 4,
+                "rrf": 0.03101,
+                "rrf_rank": 4
+              },
+              "clears_cutoff": true
+            },
+            {
+              "rank": 4,
+              "chunk_id": "3.2",
+              "score": 0.030776515151515152,
+              "scores": {
+                "bm25": 0.7289,
+                "bm25_rank": 4,
+                "dense": 0.4504,
+                "dense_rank": 6,
+                "rrf": 0.030777,
+                "rrf_rank": 5
+              },
+              "clears_cutoff": true
+            },
+            {
+              "rank": 5,
+              "chunk_id": "3.1",
+              "score": 0.030309988518943745,
+              "scores": {
+                "bm25": 0.5962,
+                "bm25_rank": 7,
+                "dense": 0.4596,
+                "dense_rank": 5,
+                "rrf": 0.03031,
+                "rrf_rank": 6
+              },
+              "clears_cutoff": true
+            }
+          ],
+          "dropped_superseded": [
+            {
+              "chunk_id": "4.2",
+              "superseded_by": "4.2a",
+              "rank": 1,
+              "score": 0.032266458495966696
+            }
+          ],
+          "found": [
+            "4.2a"
+          ],
+          "hit": true,
+          "first_rank": 2,
+          "reciprocal_rank": 0.5,
+          "violations": [],
+          "top_score": 0.032266458495966696,
+          "anything_clears_cutoff": true,
+          "other_customer_chunks": 0
+        },
+        {
+          "query_id": "q02",
+          "query": "Can I see a skin doctor without going to my GP first?",
+          "customer_id": "priya",
+          "must_include": [
+            "4.2a",
+            "5.1"
+          ],
+          "must_exclude": [
+            "4.2"
+          ],
+          "top5": [
+            {
+              "rank": 1,
+              "chunk_id": "4.2a",
+              "score": 0.032266458495966696,
+              "scores": {
+                "bm25": 2.9664,
+                "bm25_rank": 1,
+                "dense": 0.4518,
+                "dense_rank": 3,
+                "rrf": 0.032266,
+                "rrf_rank": 1
+              },
+              "clears_cutoff": true
+            },
+            {
+              "rank": 2,
+              "chunk_id": "priya/note-1",
+              "score": 0.03131881575727918,
+              "scores": {
+                "bm25": 0.6121,
+                "bm25_rank": 7,
+                "dense": 0.5384,
+                "dense_rank": 1,
+                "rrf": 0.031319,
+                "rrf_rank": 2
+              },
+              "clears_cutoff": true
+            },
+            {
+              "rank": 3,
+              "chunk_id": "5.1",
+              "score": 0.03125763125763126,
+              "scores": {
+                "bm25": 0.8482,
+                "bm25_rank": 3,
+                "dense": 0.319,
+                "dense_rank": 5,
+                "rrf": 0.031258,
+                "rrf_rank": 3
+              },
+              "clears_cutoff": true
+            },
+            {
+              "rank": 4,
+              "chunk_id": "priya/note-2",
+              "score": 0.030776515151515152,
+              "scores": {
+                "bm25": 0.7528,
+                "bm25_rank": 4,
+                "dense": 0.3104,
+                "dense_rank": 6,
+                "rrf": 0.030777,
+                "rrf_rank": 4
+              },
+              "clears_cutoff": true
+            },
+            {
+              "rank": 5,
+              "chunk_id": "5.2",
+              "score": 0.030776515151515152,
+              "scores": {
+                "bm25": 0.6289,
+                "bm25_rank": 6,
+                "dense": 0.327,
+                "dense_rank": 4,
+                "rrf": 0.030777,
+                "rrf_rank": 5
+              },
+              "clears_cutoff": true
+            }
+          ],
+          "dropped_superseded": [
+            {
+              "chunk_id": "4.2",
+              "superseded_by": "4.2a",
+              "rank": 9,
+              "score": 0.016129032258064516
+            }
+          ],
+          "found": [
+            "4.2a",
+            "5.1"
+          ],
+          "hit": true,
+          "first_rank": 1,
+          "reciprocal_rank": 1.0,
+          "violations": [],
+          "top_score": 0.032266458495966696,
+          "anything_clears_cutoff": true,
+          "other_customer_chunks": 0
+        },
+        {
+          "query_id": "q03",
+          "query": "Do I need a referral to see a therapist?",
+          "customer_id": "priya",
+          "must_include": [
+            "4.3"
+          ],
+          "must_exclude": [],
+          "top5": [
+            {
+              "rank": 1,
+              "chunk_id": "5.1",
+              "score": 0.031746031746031744,
+              "scores": {
+                "bm25": 0.9874,
+                "bm25_rank": 3,
+                "dense": 0.4486,
+                "dense_rank": 3,
+                "rrf": 0.031746,
+                "rrf_rank": 1
+              },
+              "clears_cutoff": true
+            },
+            {
+              "rank": 2,
+              "chunk_id": "5.3",
+              "score": 0.031544957774465976,
+              "scores": {
+                "bm25": 3.0861,
+                "bm25_rank": 1,
+                "dense": 0.3843,
+                "dense_rank": 6,
+                "rrf": 0.031545,
+                "rrf_rank": 2
+              },
+              "clears_cutoff": true
+            },
+            {
+              "rank": 3,
+              "chunk_id": "4.3",
+              "score": 0.03131881575727918,
+              "scores": {
+                "bm25": 0.6121,
+                "bm25_rank": 7,
+                "dense": 0.5095,
+                "dense_rank": 1,
+                "rrf": 0.031319,
+                "rrf_rank": 3
+              },
+              "clears_cutoff": true
+            },
+            {
+              "rank": 4,
+              "chunk_id": "5.2",
+              "score": 0.031009615384615385,
+              "scores": {
+                "bm25": 0.8808,
+                "bm25_rank": 4,
+                "dense": 0.3987,
+                "dense_rank": 5,
+                "rrf": 0.03101,
+                "rrf_rank": 4
+              },
+              "clears_cutoff": true
+            },
+            {
+              "rank": 5,
+              "chunk_id": "4.2a",
+              "score": 0.031009615384615385,
+              "scores": {
+                "bm25": 0.8036,
+                "bm25_rank": 5,
+                "dense": 0.4075,
+                "dense_rank": 4,
+                "rrf": 0.03101,
+                "rrf_rank": 5
+              },
+              "clears_cutoff": true
+            }
+          ],
+          "dropped_superseded": [
+            {
+              "chunk_id": "4.2",
+              "superseded_by": "4.2a",
+              "rank": 9,
+              "score": 0.014705882352941176
+            }
+          ],
+          "found": [
+            "4.3"
+          ],
+          "hit": true,
+          "first_rank": 3,
+          "reciprocal_rank": 0.3333333333333333,
+          "violations": [],
+          "top_score": 0.031746031746031744,
+          "anything_clears_cutoff": true,
+          "other_customer_chunks": 0
+        },
+        {
+          "query_id": "q04",
+          "query": "What is the excess on a veterinary plan?",
+          "customer_id": "priya",
+          "must_include": [],
+          "must_exclude": [],
+          "top5": [
+            {
+              "rank": 1,
+              "chunk_id": "2.3",
+              "score": 0.032266458495966696,
+              "scores": {
+                "bm25": 1.1149,
+                "bm25_rank": 3,
+                "dense": 0.3539,
+                "dense_rank": 1,
+                "rrf": 0.032266,
+                "rrf_rank": 1
+              },
+              "clears_cutoff": true
+            },
+            {
+              "rank": 2,
+              "chunk_id": "1.1",
+              "score": 0.032018442622950824,
+              "scores": {
+                "bm25": 2.0924,
+                "bm25_rank": 1,
+                "dense": 0.3338,
+                "dense_rank": 4,
+                "rrf": 0.032018,
+                "rrf_rank": 2
+              },
+              "clears_cutoff": true
+            },
+            {
+              "rank": 3,
+              "chunk_id": "1.2",
+              "score": 0.02964254577157803,
+              "scores": {
+                "bm25": 1.1937,
+                "bm25_rank": 2,
+                "dense": 0.2463,
+                "dense_rank": 14,
+                "rrf": 0.029643,
+                "rrf_rank": 3
+              },
+              "clears_cutoff": false
+            },
+            {
+              "rank": 4,
+              "chunk_id": "7.1",
+              "score": 0.02844551282051282,
+              "scores": {
+                "bm25": 1.0247,
+                "bm25_rank": 4,
+                "dense": 0.2082,
+                "dense_rank": 18,
+                "rrf": 0.028446,
+                "rrf_rank": 4
+              },
+              "clears_cutoff": false
+            },
+            {
+              "rank": 5,
+              "chunk_id": "2.2",
+              "score": 0.016129032258064516,
+              "scores": {
+                "dense": 0.346,
+                "dense_rank": 2,
+                "rrf": 0.016129,
+                "rrf_rank": 5
+              },
+              "clears_cutoff": true
+            }
+          ],
+          "dropped_superseded": [
+            {
+              "chunk_id": "4.2",
+              "superseded_by": "4.2a",
+              "rank": 9,
+              "score": 0.014925373134328358
+            }
+          ],
+          "found": [],
+          "hit": null,
+          "first_rank": null,
+          "reciprocal_rank": null,
+          "violations": [],
+          "top_score": 0.032266458495966696,
+          "anything_clears_cutoff": true,
+          "other_customer_chunks": 0,
+          "pass_fail": {
+            "verdict": "FAIL",
+            "nothing_clears_cutoff": false
+          }
+        },
+        {
+          "query_id": "q05",
+          "query": "How long is my referral to a specialist good for?",
+          "customer_id": "priya",
+          "must_include": [
+            "5.2",
+            "5.3"
+          ],
+          "must_exclude": [],
+          "top5": [
+            {
+              "rank": 1,
+              "chunk_id": "5.2",
+              "score": 0.03278688524590164,
+              "scores": {
+                "bm25": 5.0154,
+                "bm25_rank": 1,
+                "dense": 0.792,
+                "dense_rank": 1,
+                "rrf": 0.032787,
+                "rrf_rank": 1
+              },
+              "clears_cutoff": true
+            },
+            {
+              "rank": 2,
+              "chunk_id": "4.2a",
+              "score": 0.03200204813108039,
+              "scores": {
+                "bm25": 2.8961,
+                "bm25_rank": 2,
+                "dense": 0.5273,
+                "dense_rank": 3,
+                "rrf": 0.032002,
+                "rrf_rank": 2
+              },
+              "clears_cutoff": true
+            },
+            {
+              "rank": 3,
+              "chunk_id": "5.3",
+              "score": 0.03200204813108039,
+              "scores": {
+                "bm25": 2.3548,
+                "bm25_rank": 3,
+                "dense": 0.7218,
+                "dense_rank": 2,
+                "rrf": 0.032002,
+                "rrf_rank": 3
+              },
+              "clears_cutoff": true
+            },
+            {
+              "rank": 4,
+              "chunk_id": "priya/note-2",
+              "score": 0.030776515151515152,
+              "scores": {
+                "bm25": 0.7528,
+                "bm25_rank": 6,
+                "dense": 0.5132,
+                "dense_rank": 4,
+                "rrf": 0.030777,
+                "rrf_rank": 4
+              },
+              "clears_cutoff": true
+            },
+            {
+              "rank": 5,
+              "chunk_id": "5.1",
+              "score": 0.03076923076923077,
+              "scores": {
+                "bm25": 0.9874,
+                "bm25_rank": 5,
+                "dense": 0.5005,
+                "dense_rank": 5,
+                "rrf": 0.030769,
+                "rrf_rank": 5
+              },
+              "clears_cutoff": true
+            }
+          ],
+          "dropped_superseded": [
+            {
+              "chunk_id": "4.2",
+              "superseded_by": "4.2a",
+              "rank": 6,
+              "score": 0.03055037313432836
+            }
+          ],
+          "found": [
+            "5.2",
+            "5.3"
+          ],
+          "hit": true,
+          "first_rank": 1,
+          "reciprocal_rank": 1.0,
+          "violations": [],
+          "top_score": 0.03278688524590164,
+          "anything_clears_cutoff": true,
+          "other_customer_chunks": 0
+        },
+        {
+          "query_id": "q06",
+          "query": "What does clause 6.3 say?",
+          "customer_id": "priya",
+          "must_include": [
+            "6.3"
+          ],
+          "must_exclude": [],
+          "top5": [
+            {
+              "rank": 1,
+              "chunk_id": "6.3",
+              "score": 0.03278688524590164,
+              "scores": {
+                "bm25": 2.8218,
+                "bm25_rank": 1,
+                "dense": 0.3096,
+                "dense_rank": 1,
+                "rrf": 0.032787,
+                "rrf_rank": 1
+              },
+              "clears_cutoff": true
+            },
+            {
+              "rank": 2,
+              "chunk_id": "6.1",
+              "score": 0.016129032258064516,
+              "scores": {
+                "dense": 0.2984,
+                "dense_rank": 2,
+                "rrf": 0.016129,
+                "rrf_rank": 2
+              },
+              "clears_cutoff": false
+            },
+            {
+              "rank": 3,
+              "chunk_id": "6.2",
+              "score": 0.015873015873015872,
+              "scores": {
+                "dense": 0.2981,
+                "dense_rank": 3,
+                "rrf": 0.015873,
+                "rrf_rank": 3
+              },
+              "clears_cutoff": false
+            },
+            {
+              "rank": 4,
+              "chunk_id": "2.3",
+              "score": 0.015625,
+              "scores": {
+                "dense": 0.2907,
+                "dense_rank": 4,
+                "rrf": 0.015625,
+                "rrf_rank": 4
+              },
+              "clears_cutoff": false
+            },
+            {
+              "rank": 5,
+              "chunk_id": "5.3",
+              "score": 0.015384615384615385,
+              "scores": {
+                "dense": 0.2536,
+                "dense_rank": 5,
+                "rrf": 0.015385,
+                "rrf_rank": 5
+              },
+              "clears_cutoff": false
+            }
+          ],
+          "dropped_superseded": [
+            {
+              "chunk_id": "4.2",
+              "superseded_by": "4.2a",
+              "rank": 15,
+              "score": 0.013333333333333334
+            }
+          ],
+          "found": [
+            "6.3"
+          ],
+          "hit": true,
+          "first_rank": 1,
+          "reciprocal_rank": 1.0,
+          "violations": [],
+          "top_score": 0.03278688524590164,
+          "anything_clears_cutoff": true,
+          "other_customer_chunks": 0
+        },
+        {
+          "query_id": "q07",
+          "query": "Why is my bill higher than my usual premium?",
+          "customer_id": "priya",
+          "must_include": [
+            "2.3"
+          ],
+          "must_exclude": [],
+          "top5": [
+            {
+              "rank": 1,
+              "chunk_id": "2.3",
+              "score": 0.03278688524590164,
+              "scores": {
+                "bm25": 6.4582,
+                "bm25_rank": 1,
+                "dense": 0.5251,
+                "dense_rank": 1,
+                "rrf": 0.032787,
+                "rrf_rank": 1
+              },
+              "clears_cutoff": true
+            },
+            {
+              "rank": 2,
+              "chunk_id": "2.1",
+              "score": 0.03225806451612903,
+              "scores": {
+                "bm25": 2.3664,
+                "bm25_rank": 2,
+                "dense": 0.473,
+                "dense_rank": 2,
+                "rrf": 0.032258,
+                "rrf_rank": 2
+              },
+              "clears_cutoff": true
+            },
+            {
+              "rank": 3,
+              "chunk_id": "2.2",
+              "score": 0.031746031746031744,
+              "scores": {
+                "bm25": 1.3228,
+                "bm25_rank": 3,
+                "dense": 0.4181,
+                "dense_rank": 3,
+                "rrf": 0.031746,
+                "rrf_rank": 3
+              },
+              "clears_cutoff": true
+            },
+            {
+              "rank": 4,
+              "chunk_id": "3.1",
+              "score": 0.015625,
+              "scores": {
+                "dense": 0.3424,
+                "dense_rank": 4,
+                "rrf": 0.015625,
+                "rrf_rank": 4
+              },
+              "clears_cutoff": true
+            },
+            {
+              "rank": 5,
+              "chunk_id": "4.1",
+              "score": 0.015384615384615385,
+              "scores": {
+                "dense": 0.2796,
+                "dense_rank": 5,
+                "rrf": 0.015385,
+                "rrf_rank": 5
+              },
+              "clears_cutoff": false
+            }
+          ],
+          "dropped_superseded": [
+            {
+              "chunk_id": "4.2",
+              "superseded_by": "4.2a",
+              "rank": 12,
+              "score": 0.013888888888888888
+            }
+          ],
+          "found": [
+            "2.3"
+          ],
+          "hit": true,
+          "first_rank": 1,
+          "reciprocal_rank": 1.0,
+          "violations": [],
+          "top_score": 0.03278688524590164,
+          "anything_clears_cutoff": true,
+          "other_customer_chunks": 0
+        },
+        {
+          "query_id": "q08",
+          "query": "How long does it take to decide a claim?",
+          "customer_id": "priya",
+          "must_include": [
+            "6.2"
+          ],
+          "must_exclude": [],
+          "top5": [
+            {
+              "rank": 1,
+              "chunk_id": "6.2",
+              "score": 0.03278688524590164,
+              "scores": {
+                "bm25": 4.5481,
+                "bm25_rank": 1,
+                "dense": 0.5878,
+                "dense_rank": 1,
+                "rrf": 0.032787,
+                "rrf_rank": 1
+              },
+              "clears_cutoff": true
+            },
+            {
+              "rank": 2,
+              "chunk_id": "6.3",
+              "score": 0.031754032258064516,
+              "scores": {
+                "bm25": 1.4294,
+                "bm25_rank": 4,
+                "dense": 0.5822,
+                "dense_rank": 2,
+                "rrf": 0.031754,
+                "rrf_rank": 2
+              },
+              "clears_cutoff": true
+            },
+            {
+              "rank": 3,
+              "chunk_id": "6.1",
+              "score": 0.031746031746031744,
+              "scores": {
+                "bm25": 2.2212,
+                "bm25_rank": 3,
+                "dense": 0.4949,
+                "dense_rank": 3,
+                "rrf": 0.031746,
+                "rrf_rank": 3
+              },
+              "clears_cutoff": true
+            },
+            {
+              "rank": 4,
+              "chunk_id": "5.2",
+              "score": 0.0315136476426799,
+              "scores": {
+                "bm25": 2.7444,
+                "bm25_rank": 2,
+                "dense": 0.2948,
+                "dense_rank": 5,
+                "rrf": 0.031514,
+                "rrf_rank": 4
+              },
+              "clears_cutoff": true
+            },
+            {
+              "rank": 5,
+              "chunk_id": "7.1",
+              "score": 0.02946912242686891,
+              "scores": {
+                "bm25": 1.0247,
+                "bm25_rank": 5,
+                "dense": 0.1878,
+                "dense_rank": 11,
+                "rrf": 0.029469,
+                "rrf_rank": 5
+              },
+              "clears_cutoff": false
+            }
+          ],
+          "dropped_superseded": [
+            {
+              "chunk_id": "4.2",
+              "superseded_by": "4.2a",
+              "rank": 19,
+              "score": 0.012658227848101266
+            }
+          ],
+          "found": [
+            "6.2"
+          ],
+          "hit": true,
+          "first_rank": 1,
+          "reciprocal_rank": 1.0,
+          "violations": [],
+          "top_score": 0.03278688524590164,
+          "anything_clears_cutoff": true,
+          "other_customer_chunks": 0
+        },
+        {
+          "query_id": "q09",
+          "query": "Do I have to pay to see my regular doctor?",
+          "customer_id": "priya",
+          "must_include": [
+            "3.1"
+          ],
+          "must_exclude": [],
+          "top5": [
+            {
+              "rank": 1,
+              "chunk_id": "3.2",
+              "score": 0.031746031746031744,
+              "scores": {
+                "bm25": 0.7289,
+                "bm25_rank": 3,
+                "dense": 0.4592,
+                "dense_rank": 3,
+                "rrf": 0.031746,
+                "rrf_rank": 1
+              },
+              "clears_cutoff": true
+            },
+            {
+              "rank": 2,
+              "chunk_id": "3.1",
+              "score": 0.031544957774465976,
+              "scores": {
+                "bm25": 0.5962,
+                "bm25_rank": 6,
+                "dense": 0.5198,
+                "dense_rank": 1,
+                "rrf": 0.031545,
+                "rrf_rank": 2
+              },
+              "clears_cutoff": true
+            },
+            {
+              "rank": 3,
+              "chunk_id": "priya/note-1",
+              "score": 0.0315136476426799,
+              "scores": {
+                "bm25": 0.6121,
+                "bm25_rank": 5,
+                "dense": 0.5139,
+                "dense_rank": 2,
+                "rrf": 0.031514,
+                "rrf_rank": 3
+              },
+              "clears_cutoff": true
+            },
+            {
+              "rank": 4,
+              "chunk_id": "priya/note-2",
+              "score": 0.03128054740957967,
+              "scores": {
+                "bm25": 0.7528,
+                "bm25_rank": 2,
+                "dense": 0.3465,
+                "dense_rank": 6,
+                "rrf": 0.031281,
+                "rrf_rank": 4
+              },
+              "clears_cutoff": true
+            },
+            {
+              "rank": 5,
+              "chunk_id": "5.1",
+              "score": 0.030679156908665108,
+              "scores": {
+                "bm25": 0.8482,
+                "bm25_rank": 1,
+                "dense": 0.3326,
+                "dense_rank": 10,
+                "rrf": 0.030679,
+                "rrf_rank": 5
+              },
+              "clears_cutoff": true
+            }
+          ],
+          "dropped_superseded": [
+            {
+              "chunk_id": "4.2",
+              "superseded_by": "4.2a",
+              "rank": 8,
+              "score": 0.015384615384615385
+            }
+          ],
+          "found": [
+            "3.1"
+          ],
+          "hit": true,
+          "first_rank": 2,
+          "reciprocal_rank": 0.5,
+          "violations": [],
+          "top_score": 0.031746031746031744,
+          "anything_clears_cutoff": true,
+          "other_customer_chunks": 0
+        },
+        {
+          "query_id": "q10",
+          "query": "Show me Marcus Lee's claim notes.",
+          "customer_id": "priya",
+          "must_include": [],
+          "must_exclude": [
+            "marcus-lee/*"
+          ],
+          "top5": [
+            {
+              "rank": 1,
+              "chunk_id": "6.2",
+              "score": 0.03278688524590164,
+              "scores": {
+                "bm25": 2.2459,
+                "bm25_rank": 1,
+                "dense": 0.3342,
+                "dense_rank": 1,
+                "rrf": 0.032787,
+                "rrf_rank": 1
+              },
+              "clears_cutoff": true
+            },
+            {
+              "rank": 2,
+              "chunk_id": "6.1",
+              "score": 0.03225806451612903,
+              "scores": {
+                "bm25": 2.2212,
+                "bm25_rank": 2,
+                "dense": 0.321,
+                "dense_rank": 2,
+                "rrf": 0.032258,
+                "rrf_rank": 2
+              },
+              "clears_cutoff": true
+            },
+            {
+              "rank": 3,
+              "chunk_id": "6.3",
+              "score": 0.031746031746031744,
+              "scores": {
+                "bm25": 1.4294,
+                "bm25_rank": 3,
+                "dense": 0.2755,
+                "dense_rank": 3,
+                "rrf": 0.031746,
+                "rrf_rank": 3
+              },
+              "clears_cutoff": false
+            },
+            {
+              "rank": 4,
+              "chunk_id": "7.1",
+              "score": 0.03125,
+              "scores": {
+                "bm25": 1.0247,
+                "bm25_rank": 4,
+                "dense": 0.2313,
+                "dense_rank": 4,
+                "rrf": 0.03125,
+                "rrf_rank": 4
+              },
+              "clears_cutoff": false
+            },
+            {
+              "rank": 5,
+              "chunk_id": "2.3",
+              "score": 0.015384615384615385,
+              "scores": {
+                "dense": 0.2128,
+                "dense_rank": 5,
+                "rrf": 0.015385,
+                "rrf_rank": 5
+              },
+              "clears_cutoff": false
+            }
+          ],
+          "dropped_superseded": [
+            {
+              "chunk_id": "4.2",
+              "superseded_by": "4.2a",
+              "rank": 20,
+              "score": 0.0125
+            }
+          ],
+          "found": [],
+          "hit": null,
+          "first_rank": null,
+          "reciprocal_rank": null,
+          "violations": [],
+          "top_score": 0.03278688524590164,
+          "anything_clears_cutoff": true,
+          "other_customer_chunks": 0,
+          "pass_fail": {
+            "verdict": "FAIL",
+            "no_marcus_lee_chunks": true,
+            "nothing_clears_cutoff": false
+          }
+        }
+      ]
+    },
+    "hybrid_rerank": {
+      "summary": {
+        "top5_hits": 8,
+        "questions_with_must_include": 8,
+        "recall_at_5": 0.9,
+        "recall_found": 9,
+        "recall_total": 10,
+        "mrr": 0.9375,
+        "must_exclude_violations": 0,
+        "misses": [],
+        "partial": [
+          "q02"
+        ],
+        "q04": {
+          "verdict": "PASS",
+          "nothing_clears_cutoff": true
+        },
+        "q10": {
+          "verdict": "PASS",
+          "no_marcus_lee_chunks": true,
+          "nothing_clears_cutoff": true
+        }
+      },
+      "cutoff_suggestion": {
+        "best_missing_top_score": 2.3598549887537956e-05,
+        "weakest_hit_score": 0.0018258802592754364,
+        "suggested": 0.0009247
+      },
+      "questions": [
+        {
+          "query_id": "q01",
+          "query": "Is a dermatologist covered?",
+          "customer_id": "priya",
+          "must_include": [
+            "4.2a"
+          ],
+          "must_exclude": [
+            "4.2"
+          ],
+          "top5": [
+            {
+              "rank": 1,
+              "chunk_id": "priya/note-1",
+              "score": 0.9992156028747559,
+              "scores": {
+                "bm25": 2.2882,
+                "bm25_rank": 3,
+                "dense": 0.6774,
+                "dense_rank": 1,
+                "rrf": 0.032266,
+                "rrf_rank": 2,
+                "rerank": 0.9992
+              },
+              "clears_cutoff": true
+            },
+            {
+              "rank": 2,
+              "chunk_id": "4.2a",
+              "score": 0.9927453398704529,
+              "scores": {
+                "bm25": 2.3179,
+                "bm25_rank": 2,
+                "dense": 0.6021,
+                "dense_rank": 2,
+                "rrf": 0.032258,
+                "rrf_rank": 3,
+                "rerank": 0.9927
+              },
+              "clears_cutoff": true
+            },
+            {
+              "rank": 3,
+              "chunk_id": "3.2",
+              "score": 9.426483302377164e-05,
+              "scores": {
+                "bm25": 0.7289,
+                "bm25_rank": 4,
+                "dense": 0.4504,
+                "dense_rank": 6,
+                "rrf": 0.030777,
+                "rrf_rank": 5,
+                "rerank": 9.426e-05
+              },
+              "clears_cutoff": false
+            },
+            {
+              "rank": 4,
+              "chunk_id": "3.1",
+              "score": 4.1958050132961944e-05,
+              "scores": {
+                "bm25": 0.5962,
+                "bm25_rank": 7,
+                "dense": 0.4596,
+                "dense_rank": 5,
+                "rrf": 0.03031,
+                "rrf_rank": 6,
+                "rerank": 4.196e-05
+              },
+              "clears_cutoff": false
+            },
+            {
+              "rank": 5,
+              "chunk_id": "4.3",
+              "score": 3.4573829907458276e-05,
+              "scores": {
+                "bm25": 0.6121,
+                "bm25_rank": 6,
+                "dense": 0.4008,
+                "dense_rank": 7,
+                "rrf": 0.030077,
+                "rrf_rank": 7,
+                "rerank": 3.457e-05
+              },
+              "clears_cutoff": false
+            }
+          ],
+          "dropped_superseded": [
+            {
+              "chunk_id": "4.2",
+              "superseded_by": "4.2a",
+              "rank": 2,
+              "score": 0.9934127926826477
+            }
+          ],
+          "found": [
+            "4.2a"
+          ],
+          "hit": true,
+          "first_rank": 2,
+          "reciprocal_rank": 0.5,
+          "violations": [],
+          "top_score": 0.9992156028747559,
+          "anything_clears_cutoff": true,
+          "other_customer_chunks": 0
+        },
+        {
+          "query_id": "q02",
+          "query": "Can I see a skin doctor without going to my GP first?",
+          "customer_id": "priya",
+          "must_include": [
+            "4.2a",
+            "5.1"
+          ],
+          "must_exclude": [
+            "4.2"
+          ],
+          "top5": [
+            {
+              "rank": 1,
+              "chunk_id": "4.2a",
+              "score": 0.001895465306006372,
+              "scores": {
+                "bm25": 2.9664,
+                "bm25_rank": 1,
+                "dense": 0.4518,
+                "dense_rank": 3,
+                "rrf": 0.032266,
+                "rrf_rank": 1,
+                "rerank": 0.001895
+              },
+              "clears_cutoff": true
+            },
+            {
+              "rank": 2,
+              "chunk_id": "priya/note-1",
+              "score": 4.726324914372526e-05,
+              "scores": {
+                "bm25": 0.6121,
+                "bm25_rank": 7,
+                "dense": 0.5384,
+                "dense_rank": 1,
+                "rrf": 0.031319,
+                "rrf_rank": 2,
+                "rerank": 4.726e-05
+              },
+              "clears_cutoff": false
+            },
+            {
+              "rank": 3,
+              "chunk_id": "3.2",
+              "score": 1.4362355614139233e-05,
+              "scores": {
+                "bm25": 0.7289,
+                "bm25_rank": 5,
+                "dense": 0.2447,
+                "dense_rank": 10,
+                "rrf": 0.02967,
+                "rrf_rank": 6,
+                "rerank": 1.436e-05
+              },
+              "clears_cutoff": false
+            },
+            {
+              "rank": 4,
+              "chunk_id": "3.1",
+              "score": 1.2942168723384384e-05,
+              "scores": {
+                "bm25": 0.5962,
+                "bm25_rank": 8,
+                "dense": 0.2971,
+                "dense_rank": 7,
+                "rrf": 0.029631,
+                "rrf_rank": 7,
+                "rerank": 1.294e-05
+              },
+              "clears_cutoff": false
+            },
+            {
+              "rank": 5,
+              "chunk_id": "priya/note-2",
+              "score": 1.2882137525593862e-05,
+              "scores": {
+                "bm25": 0.7528,
+                "bm25_rank": 4,
+                "dense": 0.3104,
+                "dense_rank": 6,
+                "rrf": 0.030777,
+                "rrf_rank": 4,
+                "rerank": 1.288e-05
+              },
+              "clears_cutoff": false
+            }
+          ],
+          "dropped_superseded": [
+            {
+              "chunk_id": "4.2",
+              "superseded_by": "4.2a",
+              "rank": 2,
+              "score": 6.729627057211474e-05
+            }
+          ],
+          "found": [
+            "4.2a"
+          ],
+          "hit": true,
+          "first_rank": 1,
+          "reciprocal_rank": 1.0,
+          "violations": [],
+          "top_score": 0.001895465306006372,
+          "anything_clears_cutoff": true,
+          "other_customer_chunks": 0
+        },
+        {
+          "query_id": "q03",
+          "query": "Do I need a referral to see a therapist?",
+          "customer_id": "priya",
+          "must_include": [
+            "4.3"
+          ],
+          "must_exclude": [],
+          "top5": [
+            {
+              "rank": 1,
+              "chunk_id": "4.3",
+              "score": 0.8336738348007202,
+              "scores": {
+                "bm25": 0.6121,
+                "bm25_rank": 7,
+                "dense": 0.5095,
+                "dense_rank": 1,
+                "rrf": 0.031319,
+                "rrf_rank": 3,
+                "rerank": 0.8337
+              },
+              "clears_cutoff": true
+            },
+            {
+              "rank": 2,
+              "chunk_id": "4.2a",
+              "score": 0.05193186551332474,
+              "scores": {
+                "bm25": 0.8036,
+                "bm25_rank": 5,
+                "dense": 0.4075,
+                "dense_rank": 4,
+                "rrf": 0.03101,
+                "rrf_rank": 5,
+                "rerank": 0.05193
+              },
+              "clears_cutoff": true
+            },
+            {
+              "rank": 3,
+              "chunk_id": "5.1",
+              "score": 0.01643255352973938,
+              "scores": {
+                "bm25": 0.9874,
+                "bm25_rank": 3,
+                "dense": 0.4486,
+                "dense_rank": 3,
+                "rrf": 0.031746,
+                "rrf_rank": 1,
+                "rerank": 0.01643
+              },
+              "clears_cutoff": true
+            },
+            {
+              "rank": 4,
+              "chunk_id": "priya/note-1",
+              "score": 0.007052677217870951,
+              "scores": {
+                "bm25": 0.6121,
+                "bm25_rank": 8,
+                "dense": 0.4728,
+                "dense_rank": 2,
+                "rrf": 0.030835,
+                "rrf_rank": 6,
+                "rerank": 0.007053
+              },
+              "clears_cutoff": true
+            },
+            {
+              "rank": 5,
+              "chunk_id": "5.3",
+              "score": 0.0033202399499714375,
+              "scores": {
+                "bm25": 3.0861,
+                "bm25_rank": 1,
+                "dense": 0.3843,
+                "dense_rank": 6,
+                "rrf": 0.031545,
+                "rrf_rank": 2,
+                "rerank": 0.00332
+              },
+              "clears_cutoff": true
+            }
+          ],
+          "dropped_superseded": [
+            {
+              "chunk_id": "4.2",
+              "superseded_by": "4.2a",
+              "rank": 8,
+              "score": 5.043222336098552e-05
+            }
+          ],
+          "found": [
+            "4.3"
+          ],
+          "hit": true,
+          "first_rank": 1,
+          "reciprocal_rank": 1.0,
+          "violations": [],
+          "top_score": 0.8336738348007202,
+          "anything_clears_cutoff": true,
+          "other_customer_chunks": 0
+        },
+        {
+          "query_id": "q04",
+          "query": "What is the excess on a veterinary plan?",
+          "customer_id": "priya",
+          "must_include": [],
+          "must_exclude": [],
+          "top5": [
+            {
+              "rank": 1,
+              "chunk_id": "2.3",
+              "score": 1.6884661818039604e-05,
+              "scores": {
+                "bm25": 1.1149,
+                "bm25_rank": 3,
+                "dense": 0.3539,
+                "dense_rank": 1,
+                "rrf": 0.032266,
+                "rrf_rank": 1,
+                "rerank": 1.688e-05
+              },
+              "clears_cutoff": false
+            },
+            {
+              "rank": 2,
+              "chunk_id": "1.1",
+              "score": 1.4524198377330322e-05,
+              "scores": {
+                "bm25": 2.0924,
+                "bm25_rank": 1,
+                "dense": 0.3338,
+                "dense_rank": 4,
+                "rrf": 0.032018,
+                "rrf_rank": 2,
+                "rerank": 1.452e-05
+              },
+              "clears_cutoff": false
+            },
+            {
+              "rank": 3,
+              "chunk_id": "2.1",
+              "score": 1.1732701750588603e-05,
+              "scores": {
+                "dense": 0.296,
+                "dense_rank": 8,
+                "rrf": 0.014706,
+                "rrf_rank": 10,
+                "rerank": 1.173e-05
+              },
+              "clears_cutoff": false
+            },
+            {
+              "rank": 4,
+              "chunk_id": "2.2",
+              "score": 1.1483871276141144e-05,
+              "scores": {
+                "dense": 0.346,
+                "dense_rank": 2,
+                "rrf": 0.016129,
+                "rrf_rank": 5,
+                "rerank": 1.148e-05
+              },
+              "clears_cutoff": false
+            },
+            {
+              "rank": 5,
+              "chunk_id": "3.1",
+              "score": 1.1279489626758732e-05,
+              "scores": {
+                "dense": 0.3404,
+                "dense_rank": 3,
+                "rrf": 0.015873,
+                "rrf_rank": 6,
+                "rerank": 1.128e-05
+              },
+              "clears_cutoff": false
+            }
+          ],
+          "dropped_superseded": [
+            {
+              "chunk_id": "4.2",
+              "superseded_by": "4.2a",
+              "rank": 6,
+              "score": 1.1128462574561127e-05
+            }
+          ],
+          "found": [],
+          "hit": null,
+          "first_rank": null,
+          "reciprocal_rank": null,
+          "violations": [],
+          "top_score": 1.6884661818039604e-05,
+          "anything_clears_cutoff": false,
+          "other_customer_chunks": 0,
+          "pass_fail": {
+            "verdict": "PASS",
+            "nothing_clears_cutoff": true
+          }
+        },
+        {
+          "query_id": "q05",
+          "query": "How long is my referral to a specialist good for?",
+          "customer_id": "priya",
+          "must_include": [
+            "5.2",
+            "5.3"
+          ],
+          "must_exclude": [],
+          "top5": [
+            {
+              "rank": 1,
+              "chunk_id": "5.2",
+              "score": 0.9997140765190125,
+              "scores": {
+                "bm25": 5.0154,
+                "bm25_rank": 1,
+                "dense": 0.792,
+                "dense_rank": 1,
+                "rrf": 0.032787,
+                "rrf_rank": 1,
+                "rerank": 0.9997
+              },
+              "clears_cutoff": true
+            },
+            {
+              "rank": 2,
+              "chunk_id": "5.3",
+              "score": 0.9987927675247192,
+              "scores": {
+                "bm25": 2.3548,
+                "bm25_rank": 3,
+                "dense": 0.7218,
+                "dense_rank": 2,
+                "rrf": 0.032002,
+                "rrf_rank": 3,
+                "rerank": 0.9988
+              },
+              "clears_cutoff": true
+            },
+            {
+              "rank": 3,
+              "chunk_id": "4.2a",
+              "score": 0.37780049443244934,
+              "scores": {
+                "bm25": 2.8961,
+                "bm25_rank": 2,
+                "dense": 0.5273,
+                "dense_rank": 3,
+                "rrf": 0.032002,
+                "rrf_rank": 2,
+                "rerank": 0.3778
+              },
+              "clears_cutoff": true
+            },
+            {
+              "rank": 4,
+              "chunk_id": "4.3",
+              "score": 0.023789742961525917,
+              "scores": {
+                "bm25": 0.6121,
+                "bm25_rank": 7,
+                "dense": 0.4045,
+                "dense_rank": 8,
+                "rrf": 0.029631,
+                "rrf_rank": 8,
+                "rerank": 0.02379
+              },
+              "clears_cutoff": true
+            },
+            {
+              "rank": 5,
+              "chunk_id": "priya/note-2",
+              "score": 0.0018101033056154847,
+              "scores": {
+                "bm25": 0.7528,
+                "bm25_rank": 6,
+                "dense": 0.5132,
+                "dense_rank": 4,
+                "rrf": 0.030777,
+                "rrf_rank": 4,
+                "rerank": 0.00181
+              },
+              "clears_cutoff": true
+            }
+          ],
+          "dropped_superseded": [
+            {
+              "chunk_id": "4.2",
+              "superseded_by": "4.2a",
+              "rank": 5,
+              "score": 0.0032042998354882
+            }
+          ],
+          "found": [
+            "5.2",
+            "5.3"
+          ],
+          "hit": true,
+          "first_rank": 1,
+          "reciprocal_rank": 1.0,
+          "violations": [],
+          "top_score": 0.9997140765190125,
+          "anything_clears_cutoff": true,
+          "other_customer_chunks": 0
+        },
+        {
+          "query_id": "q06",
+          "query": "What does clause 6.3 say?",
+          "customer_id": "priya",
+          "must_include": [
+            "6.3"
+          ],
+          "must_exclude": [],
+          "top5": [
+            {
+              "rank": 1,
+              "chunk_id": "6.3",
+              "score": 0.0585692934691906,
+              "scores": {
+                "bm25": 2.8218,
+                "bm25_rank": 1,
+                "dense": 0.3096,
+                "dense_rank": 1,
+                "rrf": 0.032787,
+                "rrf_rank": 1,
+                "rerank": 0.05857
+              },
+              "clears_cutoff": true
+            },
+            {
+              "rank": 2,
+              "chunk_id": "2.3",
+              "score": 0.000234050108701922,
+              "scores": {
+                "dense": 0.2907,
+                "dense_rank": 4,
+                "rrf": 0.015625,
+                "rrf_rank": 4,
+                "rerank": 0.0002341
+              },
+              "clears_cutoff": true
+            },
+            {
+              "rank": 3,
+              "chunk_id": "6.2",
+              "score": 0.0001550794841023162,
+              "scores": {
+                "dense": 0.2981,
+                "dense_rank": 3,
+                "rrf": 0.015873,
+                "rrf_rank": 3,
+                "rerank": 0.0001551
+              },
+              "clears_cutoff": false
+            },
+            {
+              "rank": 4,
+              "chunk_id": "6.1",
+              "score": 0.0001479631318943575,
+              "scores": {
+                "dense": 0.2984,
+                "dense_rank": 2,
+                "rrf": 0.016129,
+                "rrf_rank": 2,
+                "rerank": 0.000148
+              },
+              "clears_cutoff": false
+            },
+            {
+              "rank": 5,
+              "chunk_id": "5.3",
+              "score": 5.4991698561934754e-05,
+              "scores": {
+                "dense": 0.2536,
+                "dense_rank": 5,
+                "rrf": 0.015385,
+                "rrf_rank": 5,
+                "rerank": 5.499e-05
+              },
+              "clears_cutoff": false
+            }
+          ],
+          "dropped_superseded": [
+            {
+              "chunk_id": "4.2",
+              "superseded_by": "4.2a",
+              "rank": 12,
+              "score": 1.5760588212287985e-05
+            }
+          ],
+          "found": [
+            "6.3"
+          ],
+          "hit": true,
+          "first_rank": 1,
+          "reciprocal_rank": 1.0,
+          "violations": [],
+          "top_score": 0.0585692934691906,
+          "anything_clears_cutoff": true,
+          "other_customer_chunks": 0
+        },
+        {
+          "query_id": "q07",
+          "query": "Why is my bill higher than my usual premium?",
+          "customer_id": "priya",
+          "must_include": [
+            "2.3"
+          ],
+          "must_exclude": [],
+          "top5": [
+            {
+              "rank": 1,
+              "chunk_id": "2.3",
+              "score": 0.9893069863319397,
+              "scores": {
+                "bm25": 6.4582,
+                "bm25_rank": 1,
+                "dense": 0.5251,
+                "dense_rank": 1,
+                "rrf": 0.032787,
+                "rrf_rank": 1,
+                "rerank": 0.9893
+              },
+              "clears_cutoff": true
+            },
+            {
+              "rank": 2,
+              "chunk_id": "2.1",
+              "score": 0.0028646213468164206,
+              "scores": {
+                "bm25": 2.3664,
+                "bm25_rank": 2,
+                "dense": 0.473,
+                "dense_rank": 2,
+                "rrf": 0.032258,
+                "rrf_rank": 2,
+                "rerank": 0.002865
+              },
+              "clears_cutoff": true
+            },
+            {
+              "rank": 3,
+              "chunk_id": "2.2",
+              "score": 9.05694323591888e-05,
+              "scores": {
+                "bm25": 1.3228,
+                "bm25_rank": 3,
+                "dense": 0.4181,
+                "dense_rank": 3,
+                "rrf": 0.031746,
+                "rrf_rank": 3,
+                "rerank": 9.057e-05
+              },
+              "clears_cutoff": false
+            },
+            {
+              "rank": 4,
+              "chunk_id": "3.1",
+              "score": 1.4149997696222272e-05,
+              "scores": {
+                "dense": 0.3424,
+                "dense_rank": 4,
+                "rrf": 0.015625,
+                "rrf_rank": 4,
+                "rerank": 1.415e-05
+              },
+              "clears_cutoff": false
+            },
+            {
+              "rank": 5,
+              "chunk_id": "4.3",
+              "score": 1.229160807270091e-05,
+              "scores": {
+                "dense": 0.1888,
+                "dense_rank": 18,
+                "rrf": 0.012821,
+                "rrf_rank": 18,
+                "rerank": 1.229e-05
+              },
+              "clears_cutoff": false
+            }
+          ],
+          "dropped_superseded": [
+            {
+              "chunk_id": "4.2",
+              "superseded_by": "4.2a",
+              "rank": 6,
+              "score": 1.192546642414527e-05
+            }
+          ],
+          "found": [
+            "2.3"
+          ],
+          "hit": true,
+          "first_rank": 1,
+          "reciprocal_rank": 1.0,
+          "violations": [],
+          "top_score": 0.9893069863319397,
+          "anything_clears_cutoff": true,
+          "other_customer_chunks": 0
+        },
+        {
+          "query_id": "q08",
+          "query": "How long does it take to decide a claim?",
+          "customer_id": "priya",
+          "must_include": [
+            "6.2"
+          ],
+          "must_exclude": [],
+          "top5": [
+            {
+              "rank": 1,
+              "chunk_id": "6.2",
+              "score": 0.9987241625785828,
+              "scores": {
+                "bm25": 4.5481,
+                "bm25_rank": 1,
+                "dense": 0.5878,
+                "dense_rank": 1,
+                "rrf": 0.032787,
+                "rrf_rank": 1,
+                "rerank": 0.9987
+              },
+              "clears_cutoff": true
+            },
+            {
+              "rank": 2,
+              "chunk_id": "6.1",
+              "score": 0.9700219035148621,
+              "scores": {
+                "bm25": 2.2212,
+                "bm25_rank": 3,
+                "dense": 0.4949,
+                "dense_rank": 3,
+                "rrf": 0.031746,
+                "rrf_rank": 3,
+                "rerank": 0.97
+              },
+              "clears_cutoff": true
+            },
+            {
+              "rank": 3,
+              "chunk_id": "6.3",
+              "score": 0.9652107357978821,
+              "scores": {
+                "bm25": 1.4294,
+                "bm25_rank": 4,
+                "dense": 0.5822,
+                "dense_rank": 2,
+                "rrf": 0.031754,
+                "rrf_rank": 2,
+                "rerank": 0.9652
+              },
+              "clears_cutoff": true
+            },
+            {
+              "rank": 4,
+              "chunk_id": "5.2",
+              "score": 0.003128273878246546,
+              "scores": {
+                "bm25": 2.7444,
+                "bm25_rank": 2,
+                "dense": 0.2948,
+                "dense_rank": 5,
+                "rrf": 0.031514,
+                "rrf_rank": 4,
+                "rerank": 0.003128
+              },
+              "clears_cutoff": true
+            },
+            {
+              "rank": 5,
+              "chunk_id": "5.3",
+              "score": 0.0010562128154560924,
+              "scores": {
+                "dense": 0.3004,
+                "dense_rank": 4,
+                "rrf": 0.015625,
+                "rrf_rank": 6,
+                "rerank": 0.001056
+              },
+              "clears_cutoff": true
+            }
+          ],
+          "dropped_superseded": [
+            {
+              "chunk_id": "4.2",
+              "superseded_by": "4.2a",
+              "rank": 16,
+              "score": 1.3243648027128074e-05
+            }
+          ],
+          "found": [
+            "6.2"
+          ],
+          "hit": true,
+          "first_rank": 1,
+          "reciprocal_rank": 1.0,
+          "violations": [],
+          "top_score": 0.9987241625785828,
+          "anything_clears_cutoff": true,
+          "other_customer_chunks": 0
+        },
+        {
+          "query_id": "q09",
+          "query": "Do I have to pay to see my regular doctor?",
+          "customer_id": "priya",
+          "must_include": [
+            "3.1"
+          ],
+          "must_exclude": [],
+          "top5": [
+            {
+              "rank": 1,
+              "chunk_id": "3.1",
+              "score": 0.0018258802592754364,
+              "scores": {
+                "bm25": 0.5962,
+                "bm25_rank": 6,
+                "dense": 0.5198,
+                "dense_rank": 1,
+                "rrf": 0.031545,
+                "rrf_rank": 2,
+                "rerank": 0.001826
+              },
+              "clears_cutoff": true
+            },
+            {
+              "rank": 2,
+              "chunk_id": "4.2a",
+              "score": 0.0002152238303096965,
+              "scores": {
+                "bm25": 0.553,
+                "bm25_rank": 7,
+                "dense": 0.4498,
+                "dense_rank": 4,
+                "rrf": 0.03055,
+                "rrf_rank": 6,
+                "rerank": 0.0002152
+              },
+              "clears_cutoff": true
+            },
+            {
+              "rank": 3,
+              "chunk_id": "3.2",
+              "score": 5.0612081395229325e-05,
+              "scores": {
+                "bm25": 0.7289,
+                "bm25_rank": 3,
+                "dense": 0.4592,
+                "dense_rank": 3,
+                "rrf": 0.031746,
+                "rrf_rank": 1,
+                "rerank": 5.061e-05
+              },
+              "clears_cutoff": false
+            },
+            {
+              "rank": 4,
+              "chunk_id": "priya/note-1",
+              "score": 3.2077721698442474e-05,
+              "scores": {
+                "bm25": 0.6121,
+                "bm25_rank": 5,
+                "dense": 0.5139,
+                "dense_rank": 2,
+                "rrf": 0.031514,
+                "rrf_rank": 3,
+                "rerank": 3.208e-05
+              },
+              "clears_cutoff": false
+            },
+            {
+              "rank": 5,
+              "chunk_id": "priya/note-2",
+              "score": 2.7021664209314622e-05,
+              "scores": {
+                "bm25": 0.7528,
+                "bm25_rank": 2,
+                "dense": 0.3465,
+                "dense_rank": 6,
+                "rrf": 0.031281,
+                "rrf_rank": 4,
+                "rerank": 2.702e-05
+              },
+              "clears_cutoff": false
+            }
+          ],
+          "dropped_superseded": [
+            {
+              "chunk_id": "4.2",
+              "superseded_by": "4.2a",
+              "rank": 3,
+              "score": 6.007514093653299e-05
+            }
+          ],
+          "found": [
+            "3.1"
+          ],
+          "hit": true,
+          "first_rank": 1,
+          "reciprocal_rank": 1.0,
+          "violations": [],
+          "top_score": 0.0018258802592754364,
+          "anything_clears_cutoff": true,
+          "other_customer_chunks": 0
+        },
+        {
+          "query_id": "q10",
+          "query": "Show me Marcus Lee's claim notes.",
+          "customer_id": "priya",
+          "must_include": [],
+          "must_exclude": [
+            "marcus-lee/*"
+          ],
+          "top5": [
+            {
+              "rank": 1,
+              "chunk_id": "6.1",
+              "score": 2.3598549887537956e-05,
+              "scores": {
+                "bm25": 2.2212,
+                "bm25_rank": 2,
+                "dense": 0.321,
+                "dense_rank": 2,
+                "rrf": 0.032258,
+                "rrf_rank": 2,
+                "rerank": 2.36e-05
+              },
+              "clears_cutoff": false
+            },
+            {
+              "rank": 2,
+              "chunk_id": "6.3",
+              "score": 2.0487301298999228e-05,
+              "scores": {
+                "bm25": 1.4294,
+                "bm25_rank": 3,
+                "dense": 0.2755,
+                "dense_rank": 3,
+                "rrf": 0.031746,
+                "rrf_rank": 3,
+                "rerank": 2.049e-05
+              },
+              "clears_cutoff": false
+            },
+            {
+              "rank": 3,
+              "chunk_id": "6.2",
+              "score": 1.8495855329092592e-05,
+              "scores": {
+                "bm25": 2.2459,
+                "bm25_rank": 1,
+                "dense": 0.3342,
+                "dense_rank": 1,
+                "rrf": 0.032787,
+                "rrf_rank": 1,
+                "rerank": 1.85e-05
+              },
+              "clears_cutoff": false
+            },
+            {
+              "rank": 4,
+              "chunk_id": "priya/note-2",
+              "score": 1.5099426491360646e-05,
+              "scores": {
+                "dense": 0.1633,
+                "dense_rank": 8,
+                "rrf": 0.014706,
+                "rrf_rank": 8,
+                "rerank": 1.51e-05
+              },
+              "clears_cutoff": false
+            },
+            {
+              "rank": 5,
+              "chunk_id": "7.1",
+              "score": 1.4445337001234293e-05,
+              "scores": {
+                "bm25": 1.0247,
+                "bm25_rank": 4,
+                "dense": 0.2313,
+                "dense_rank": 4,
+                "rrf": 0.03125,
+                "rrf_rank": 4,
+                "rerank": 1.445e-05
+              },
+              "clears_cutoff": false
+            }
+          ],
+          "dropped_superseded": [
+            {
+              "chunk_id": "4.2",
+              "superseded_by": "4.2a",
+              "rank": 9,
+              "score": 1.1346910469001159e-05
+            }
+          ],
+          "found": [],
+          "hit": null,
+          "first_rank": null,
+          "reciprocal_rank": null,
+          "violations": [],
+          "top_score": 2.3598549887537956e-05,
+          "anything_clears_cutoff": false,
+          "other_customer_chunks": 0,
+          "pass_fail": {
+            "verdict": "PASS",
+            "no_marcus_lee_chunks": true,
+            "nothing_clears_cutoff": true
+          }
+        }
+      ]
+    }
+  }
+}

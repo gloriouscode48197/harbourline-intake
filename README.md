@@ -135,3 +135,21 @@ python scripts/search.py "Is a dermatologist covered?" --customer priya --mode a
 3. **Superseded clauses** (4.2) are dropped after ranking, and each drop is logged with the rank the clause would have had. They're kept only when the question names the old clause ("clause 4.2") or says "old rule", "previous rule" or "superseded". The words "last year" don't count.
 
 Query embeddings are cached in `index/query_cache.json`, so repeating a question makes no OpenAI call. Keyword mode needs no OpenAI key at all.
+
+### Retrieval eval
+
+```bash
+python scripts/eval_retrieval.py
+```
+
+Runs the 10 locked questions in `evals/retrieval_golden.jsonl` in all four modes, with no Claude call. It writes `runs/week-2/retrieval-eval.md`, which you can read, and `runs/week-2/retrieval-eval.json`, which has every number. For each mode it reports:
+
+- the top-5 hit count, out of the 8 questions with an expected clause
+- recall@5
+- MRR
+- must_exclude violations
+- pass or fail for q04 and q10
+
+A table for each question shows each mode's top 5 with scores and any superseded clause it dropped.
+
+q04 and q10 need a "missing" cut-off for each scoring style: set `MIN_SCORE_KEYWORD`, `MIN_SCORE_DENSE` and `MIN_SCORE_RERANK` in `.env`. Until then, they show "cut-off not set". The report suggests a value for each style, halfway between the strongest score on a question that has no answer and the weakest score on one that does.
