@@ -153,3 +153,38 @@ Runs the 10 locked questions in `evals/retrieval_golden.jsonl` in all four modes
 A table for each question shows each mode's top 5 with scores and any superseded clause it dropped.
 
 q04 and q10 need a "missing" cut-off for each scoring style: set `MIN_SCORE_KEYWORD`, `MIN_SCORE_DENSE` and `MIN_SCORE_RERANK` in `.env`. Until then, they show "cut-off not set". The report suggests a value for each style, halfway between the strongest score on a question that has no answer and the weakest score on one that does.
+
+### Answers
+
+```bash
+python scripts/search.py "Is a dermatologist covered?" --customer priya --answer
+```
+
+`answer(question, customer_id)` in `src/answer.py` runs a search and returns an `Answer`. It has these fields:
+
+| Field | What it holds |
+|---|---|
+| `evidence` | `enough`, `missing`, `conflicting` or `stale` |
+| `citations` | The handbook clause ids the answer relies on |
+| `customer_message` | The draft reply |
+| `retrieved_chunk_ids` | Every chunk the search returned |
+| `cited_chunks` | The text and score of each cited clause |
+| `customer_record` | Always `"not wired"`: the record lookup is a stub |
+
+Which part decides the evidence state:
+
+- **missing** (decided in code, no Claude call): no handbook clause reaches `MIN_SCORE_RERANK`. A member note on its own doesn't count as evidence.
+- **stale** (decided in code, no Claude call): a superseded clause reached the cut-off, no current clause did, and the replacement wasn't retrieved. The old rule is never quoted.
+- **enough, conflicting or missing** (Claude decides): in every other case, Claude reads the clauses that reached the cut-off and chooses one of the three. It answers through one tool, `submit_answer`, using the rules in `prompts/answer_v1.md`. For conflicting, it writes a holding reply and names both clauses for a person to decide.
+
+The `Answer` model checks these rules in code, so an answer that breaks them can't be built:
+
+- citations are a subset of `retrieved_chunk_ids`
+- citations are handbook clause ids, never member notes
+- missing and stale have no citations
+- enough has at least one citation
+- conflicting has at least two current clauses
+
+If Claude breaks a rule, the error goes back to Claude to fix, up to `MAX_CALLS` calls, as in week 1. Raw failed responses are saved to `runs/week-2/raw/`.
+
+Drafts describe what the policy says. They never say that this customer is covered or eligible.

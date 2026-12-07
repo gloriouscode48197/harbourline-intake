@@ -39,6 +39,9 @@ os.environ.setdefault("HF_HUB_DISABLE_PROGRESS_BARS", "1")
 
 from retrieval import (  # noqa: E402
     MODES,
+    clears_cutoff as clears,
+    cutoff_is_set,
+    cutoffs,
     MissingKeyError,
     RetrievalConfig,
     RetrievalResult,
@@ -63,32 +66,13 @@ def matches(chunk_id: str, pattern: str) -> bool:
     return fnmatch.fnmatchcase(chunk_id, pattern)
 
 
-def cutoffs(config: RetrievalConfig) -> dict[str, float | None]:
-    return {"keyword": config.min_score_keyword, "dense": config.min_score_dense,
-            "rerank": config.min_score_rerank}
-
-
-def clears(hit_scores: dict[str, float], mode: str, cut: dict[str, float | None]) -> bool | None:
-    """Does this hit reach the mode's cut-off? None if the cut-off is not set."""
-    if mode == "keyword":
-        return None if cut["keyword"] is None else hit_scores.get("bm25", 0.0) >= cut["keyword"]
-    if mode == "dense":
-        return None if cut["dense"] is None else hit_scores.get("dense", 0.0) >= cut["dense"]
-    if mode == "hybrid_rerank":
-        return None if cut["rerank"] is None else hit_scores.get("rerank", 0.0) >= cut["rerank"]
-    # hybrid: RRF only shows order, so use the two raw scores it was built from.
-    if cut["keyword"] is None or cut["dense"] is None:
-        return None
-    return hit_scores.get("bm25", 0.0) >= cut["keyword"] or hit_scores.get("dense", 0.0) >= cut["dense"]
-
-
 def score_question(q: dict[str, Any], result: RetrievalResult, cut: dict[str, float | None]) -> dict[str, Any]:
     ids = result.chunk_ids
     found = [cid for cid in q["must_include"] if cid in ids]
     first_rank = next((i for i, cid in enumerate(ids, start=1) if cid in q["must_include"]), None)
     violations = [cid for cid in ids for pattern in q["must_exclude"] if matches(cid, pattern)]
     clear_flags = [clears(hit.scores, result.mode, cut) for hit in result.hits]
-    cutoff_set = all(flag is not None for flag in clear_flags) if clear_flags else _cut_set(result.mode, cut)
+    cutoff_set = all(flag is not None for flag in clear_flags) if clear_flags else cutoff_is_set(result.mode, cut)
     any_clears = any(flag for flag in clear_flags) if cutoff_set else None
     row: dict[str, Any] = {
         "query_id": q["query_id"],
@@ -111,12 +95,6 @@ def score_question(q: dict[str, Any], result: RetrievalResult, cut: dict[str, fl
     if q["query_id"] in PASS_FAIL:
         row["pass_fail"] = pass_fail(q, row)
     return row
-
-
-def _cut_set(mode: str, cut: dict[str, float | None]) -> bool:
-    if mode == "hybrid":
-        return cut["keyword"] is not None and cut["dense"] is not None
-    return cut[{"keyword": "keyword", "dense": "dense", "hybrid_rerank": "rerank"}[mode]] is not None
 
 
 def pass_fail(q: dict[str, Any], row: dict[str, Any]) -> dict[str, Any]:

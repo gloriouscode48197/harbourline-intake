@@ -236,6 +236,7 @@ class DroppedChunk(BaseModel):
     superseded_by: str
     rank: int       # where it would have been, counting from 1
     score: float
+    scores: dict[str, float | int] = {}
 
 
 class RetrievalResult(BaseModel):
@@ -419,7 +420,7 @@ def retrieve(
         chunk = index.by_id[chunk_id]
         if chunk.is_superseded and not old_rule:
             dropped.append(DroppedChunk(chunk_id=chunk_id, superseded_by=chunk.superseded_by,
-                                        rank=rank, score=score))
+                                        rank=rank, score=score, scores=steps))
             log.info("dropped superseded %s (superseded_by %s; would have been rank %d, %s score %.4g)",
                      chunk_id, chunk.superseded_by, rank, mode, score)
             continue
@@ -441,6 +442,37 @@ def retrieve(
         dropped_superseded=dropped, old_rule_requested=old_rule,
         chunks_searched=len(visible), chunks_excluded=len(index.chunks) - len(visible),
     )
+
+
+# ================================================================== cut-offs
+
+
+def cutoffs(config: RetrievalConfig) -> dict[str, float | None]:
+    """The "missing" cut-offs from .env, by scoring style."""
+    return {"keyword": config.min_score_keyword, "dense": config.min_score_dense,
+            "rerank": config.min_score_rerank}
+
+
+def cutoff_is_set(mode: str, cut: dict[str, float | None]) -> bool:
+    if mode == "hybrid":
+        return cut["keyword"] is not None and cut["dense"] is not None
+    return cut[{"keyword": "keyword", "dense": "dense", "hybrid_rerank": "rerank"}[mode]] is not None
+
+
+def clears_cutoff(scores: dict[str, float | int], mode: str, cut: dict[str, float | None]) -> bool | None:
+    """Does a chunk with these step scores reach the mode's cut-off? None if it is not set.
+
+    Plain hybrid uses keyword OR dense, because RRF scores only show order.
+    """
+    if not cutoff_is_set(mode, cut):
+        return None
+    if mode == "keyword":
+        return scores.get("bm25", 0.0) >= cut["keyword"]
+    if mode == "dense":
+        return scores.get("dense", 0.0) >= cut["dense"]
+    if mode == "hybrid_rerank":
+        return scores.get("rerank", 0.0) >= cut["rerank"]
+    return scores.get("bm25", 0.0) >= cut["keyword"] or scores.get("dense", 0.0) >= cut["dense"]
 
 
 # The question asks for the old rule only if it says so in so many words.

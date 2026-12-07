@@ -1,5 +1,5 @@
 {
-  "ran_at": "2026-12-07T20:25:01+00:00",
+  "ran_at": "2026-12-07T21:10:53+00:00",
   "k": 5,
   "embedding_model": "text-embedding-3-small",
   "rerank_model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
@@ -245,7 +245,11 @@
               "chunk_id": "4.2",
               "superseded_by": "4.2a",
               "rank": 1,
-              "score": 2.8141792616128924
+              "score": 2.8141792616128924,
+              "scores": {
+                "bm25": 2.8142,
+                "bm25_rank": 1
+              }
             }
           ],
           "found": [
@@ -533,7 +537,11 @@
               "chunk_id": "4.2",
               "superseded_by": "4.2a",
               "rank": 4,
-              "score": 2.2007399079730803
+              "score": 2.2007399079730803,
+              "scores": {
+                "bm25": 2.2007,
+                "bm25_rank": 4
+              }
             }
           ],
           "found": [
@@ -935,7 +943,11 @@
               "chunk_id": "4.2",
               "superseded_by": "4.2a",
               "rank": 3,
-              "score": 0.5438877577205814
+              "score": 0.5438877577205814,
+              "scores": {
+                "dense": 0.5439,
+                "dense_rank": 3
+              }
             }
           ],
           "found": [
@@ -1017,7 +1029,11 @@
               "chunk_id": "4.2",
               "superseded_by": "4.2a",
               "rank": 2,
-              "score": 0.46267779751701626
+              "score": 0.46267779751701626,
+              "scores": {
+                "dense": 0.4627,
+                "dense_rank": 2
+              }
             }
           ],
           "found": [
@@ -1097,7 +1113,11 @@
               "chunk_id": "4.2",
               "superseded_by": "4.2a",
               "rank": 8,
-              "score": 0.32107700731428546
+              "score": 0.32107700731428546,
+              "scores": {
+                "dense": 0.3211,
+                "dense_rank": 8
+              }
             }
           ],
           "found": [
@@ -1174,7 +1194,11 @@
               "chunk_id": "4.2",
               "superseded_by": "4.2a",
               "rank": 7,
-              "score": 0.30141047469918264
+              "score": 0.30141047469918264,
+              "scores": {
+                "dense": 0.3014,
+                "dense_rank": 7
+              }
             }
           ],
           "found": [],
@@ -1256,7 +1280,11 @@
               "chunk_id": "4.2",
               "superseded_by": "4.2a",
               "rank": 7,
-              "score": 0.4486623160054834
+              "score": 0.4486623160054834,
+              "scores": {
+                "dense": 0.4487,
+                "dense_rank": 7
+              }
             }
           ],
           "found": [
@@ -1336,7 +1364,11 @@
               "chunk_id": "4.2",
               "superseded_by": "4.2a",
               "rank": 15,
-              "score": 0.1687679071063522
+              "score": 0.1687679071063522,
+              "scores": {
+                "dense": 0.1688,
+                "dense_rank": 15
+              }
             }
           ],
           "found": [
@@ -1415,7 +1447,11 @@
               "chunk_id": "4.2",
               "superseded_by": "4.2a",
               "rank": 12,
-              "score": 0.24153018637816104
+              "score": 0.24153018637816104,
+              "scores": {
+                "dense": 0.2415,
+                "dense_rank": 12
+              }
             }
           ],
           "found": [
@@ -1494,7 +1530,11 @@
               "chunk_id": "4.2",
               "superseded_by": "4.2a",
               "rank": 19,
-              "score": 0.1275111219008401
+              "score": 0.1275111219008401,
+              "scores": {
+                "dense": 0.1275,
+                "dense_rank": 19
+              }
             }
           ],
           "found": [
@@ -1573,7 +1613,11 @@
               "chunk_id": "4.2",
               "superseded_by": "4.2a",
               "rank": 5,
-              "score": 0.4297967365532115
+              "score": 0.4297967365532115,
+              "scores": {
+                "dense": 0.4298,
+                "dense_rank": 5
+              }
             }
           ],
           "found": [
@@ -1652,7 +1696,11 @@
               "chunk_id": "4.2",
               "superseded_by": "4.2a",
               "rank": 20,
-              "score": 0.07553768418958942
+              "score": 0.07553768418958942,
+              "scores": {
+                "dense": 0.0755,
+                "dense_rank": 20
+              }
             }
           ],
           "found": [],
@@ -1783,7 +1831,15 @@
               "chunk_id": "4.2",
               "superseded_by": "4.2a",
               "rank": 1,
-              "score": 0.032266458495966696
+              "score": 0.032266458495966696,
+              "scores": {
+                "bm25": 2.8142,
+                "bm25_rank": 1,
+                "dense": 0.5439,
+                "dense_rank": 3,
+                "rrf": 0.032266,
+                "rrf_rank": 1
+              }
             }
           ],
           "found": [
@@ -1885,7 +1941,13 @@
               "chunk_id": "4.2",
               "superseded_by": "4.2a",
               "rank": 9,
-              "score": 0.016129032258064516
+              "score": 0.016129032258064516,
+              "scores": {
+                "dense": 0.4627,
+                "dense_rank": 2,
+                "rrf": 0.016129,
+                "rrf_rank": 9
+              }
             }
           ],
           "found": [
@@ -1985,7 +2047,13 @@
               "chunk_id": "4.2",
               "superseded_by": "4.2a",
               "rank": 9,
-              "score": 0.014705882352941176
+              "score": 0.014705882352941176,
+              "scores": {
+                "dense": 0.3211,
+                "dense_rank": 8,
+                "rrf": 0.014706,
+                "rrf_rank": 9
+              }
             }
           ],
           "found": [
@@ -2080,7 +2148,13 @@
               "chunk_id": "4.2",
               "superseded_by": "4.2a",
               "rank": 9,
-              "score": 0.014925373134328358
+              "score": 0.014925373134328358,
+              "scores": {
+                "dense": 0.3014,
+                "dense_rank": 7,
+                "rrf": 0.014925,
+                "rrf_rank": 9
+              }
             }
           ],
           "found": [],
@@ -2182,7 +2256,15 @@
               "chunk_id": "4.2",
               "superseded_by": "4.2a",
               "rank": 6,
-              "score": 0.03055037313432836
+              "score": 0.03055037313432836,
+              "scores": {
+                "bm25": 2.2007,
+                "bm25_rank": 4,
+                "dense": 0.4487,
+                "dense_rank": 7,
+                "rrf": 0.03055,
+                "rrf_rank": 6
+              }
             }
           ],
           "found": [
@@ -2274,7 +2356,13 @@
               "chunk_id": "4.2",
               "superseded_by": "4.2a",
               "rank": 15,
-              "score": 0.013333333333333334
+              "score": 0.013333333333333334,
+              "scores": {
+                "dense": 0.1688,
+                "dense_rank": 15,
+                "rrf": 0.013333,
+                "rrf_rank": 15
+              }
             }
           ],
           "found": [
@@ -2369,7 +2457,13 @@
               "chunk_id": "4.2",
               "superseded_by": "4.2a",
               "rank": 12,
-              "score": 0.013888888888888888
+              "score": 0.013888888888888888,
+              "scores": {
+                "dense": 0.2415,
+                "dense_rank": 12,
+                "rrf": 0.013889,
+                "rrf_rank": 12
+              }
             }
           ],
           "found": [
@@ -2468,7 +2562,13 @@
               "chunk_id": "4.2",
               "superseded_by": "4.2a",
               "rank": 19,
-              "score": 0.012658227848101266
+              "score": 0.012658227848101266,
+              "scores": {
+                "dense": 0.1275,
+                "dense_rank": 19,
+                "rrf": 0.012658,
+                "rrf_rank": 19
+              }
             }
           ],
           "found": [
@@ -2567,7 +2667,13 @@
               "chunk_id": "4.2",
               "superseded_by": "4.2a",
               "rank": 8,
-              "score": 0.015384615384615385
+              "score": 0.015384615384615385,
+              "scores": {
+                "dense": 0.4298,
+                "dense_rank": 5,
+                "rrf": 0.015385,
+                "rrf_rank": 8
+              }
             }
           ],
           "found": [
@@ -2664,7 +2770,13 @@
               "chunk_id": "4.2",
               "superseded_by": "4.2a",
               "rank": 20,
-              "score": 0.0125
+              "score": 0.0125,
+              "scores": {
+                "dense": 0.0755,
+                "dense_rank": 20,
+                "rrf": 0.0125,
+                "rrf_rank": 20
+              }
             }
           ],
           "found": [],
@@ -2804,7 +2916,16 @@
               "chunk_id": "4.2",
               "superseded_by": "4.2a",
               "rank": 2,
-              "score": 0.9934127926826477
+              "score": 0.9934127926826477,
+              "scores": {
+                "bm25": 2.8142,
+                "bm25_rank": 1,
+                "dense": 0.5439,
+                "dense_rank": 3,
+                "rrf": 0.032266,
+                "rrf_rank": 1,
+                "rerank": 0.9934
+              }
             }
           ],
           "found": [
@@ -2911,7 +3032,14 @@
               "chunk_id": "4.2",
               "superseded_by": "4.2a",
               "rank": 2,
-              "score": 6.729627057211474e-05
+              "score": 6.729627057211474e-05,
+              "scores": {
+                "dense": 0.4627,
+                "dense_rank": 2,
+                "rrf": 0.016129,
+                "rrf_rank": 9,
+                "rerank": 6.73e-05
+              }
             }
           ],
           "found": [
@@ -3015,7 +3143,14 @@
               "chunk_id": "4.2",
               "superseded_by": "4.2a",
               "rank": 8,
-              "score": 5.043222336098552e-05
+              "score": 5.043222336098552e-05,
+              "scores": {
+                "dense": 0.3211,
+                "dense_rank": 8,
+                "rrf": 0.014706,
+                "rrf_rank": 9,
+                "rerank": 5.043e-05
+              }
             }
           ],
           "found": [
@@ -3111,7 +3246,14 @@
               "chunk_id": "4.2",
               "superseded_by": "4.2a",
               "rank": 6,
-              "score": 1.1128462574561127e-05
+              "score": 1.1128462574561127e-05,
+              "scores": {
+                "dense": 0.3014,
+                "dense_rank": 7,
+                "rrf": 0.014925,
+                "rrf_rank": 9,
+                "rerank": 1.113e-05
+              }
             }
           ],
           "found": [],
@@ -3218,7 +3360,16 @@
               "chunk_id": "4.2",
               "superseded_by": "4.2a",
               "rank": 5,
-              "score": 0.0032042998354882
+              "score": 0.0032042998354882,
+              "scores": {
+                "bm25": 2.2007,
+                "bm25_rank": 4,
+                "dense": 0.4487,
+                "dense_rank": 7,
+                "rrf": 0.03055,
+                "rrf_rank": 6,
+                "rerank": 0.003204
+              }
             }
           ],
           "found": [
@@ -3315,7 +3466,14 @@
               "chunk_id": "4.2",
               "superseded_by": "4.2a",
               "rank": 12,
-              "score": 1.5760588212287985e-05
+              "score": 1.5760588212287985e-05,
+              "scores": {
+                "dense": 0.1688,
+                "dense_rank": 15,
+                "rrf": 0.013333,
+                "rrf_rank": 15,
+                "rerank": 1.576e-05
+              }
             }
           ],
           "found": [
@@ -3415,7 +3573,14 @@
               "chunk_id": "4.2",
               "superseded_by": "4.2a",
               "rank": 6,
-              "score": 1.192546642414527e-05
+              "score": 1.192546642414527e-05,
+              "scores": {
+                "dense": 0.2415,
+                "dense_rank": 12,
+                "rrf": 0.013889,
+                "rrf_rank": 12,
+                "rerank": 1.193e-05
+              }
             }
           ],
           "found": [
@@ -3517,7 +3682,14 @@
               "chunk_id": "4.2",
               "superseded_by": "4.2a",
               "rank": 16,
-              "score": 1.3243648027128074e-05
+              "score": 1.3243648027128074e-05,
+              "scores": {
+                "dense": 0.1275,
+                "dense_rank": 19,
+                "rrf": 0.012658,
+                "rrf_rank": 19,
+                "rerank": 1.324e-05
+              }
             }
           ],
           "found": [
@@ -3621,7 +3793,14 @@
               "chunk_id": "4.2",
               "superseded_by": "4.2a",
               "rank": 3,
-              "score": 6.007514093653299e-05
+              "score": 6.007514093653299e-05,
+              "scores": {
+                "dense": 0.4298,
+                "dense_rank": 5,
+                "rrf": 0.015385,
+                "rrf_rank": 8,
+                "rerank": 6.008e-05
+              }
             }
           ],
           "found": [
@@ -3723,7 +3902,14 @@
               "chunk_id": "4.2",
               "superseded_by": "4.2a",
               "rank": 9,
-              "score": 1.1346910469001159e-05
+              "score": 1.1346910469001159e-05,
+              "scores": {
+                "dense": 0.0755,
+                "dense_rank": 20,
+                "rrf": 0.0125,
+                "rrf_rank": 20,
+                "rerank": 1.135e-05
+              }
             }
           ],
           "found": [],

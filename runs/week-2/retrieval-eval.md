@@ -1,6 +1,6 @@
 # Week 2 retrieval eval
 
-Run 2026-12-07T20:25:01+00:00. 10 locked questions from `evals/retrieval_golden.jsonl`, top 5, all 4 modes. No Claude call anywhere in this run.
+Run 2026-12-07T21:10:53+00:00. 10 locked questions from `evals/retrieval_golden.jsonl`, top 5, all 4 modes. No Claude call anywhere in this run.
 Embedding model: text-embedding-3-small. Reranker: cross-encoder/ms-marco-MiniLM-L-6-v2.
 
 Cut-offs for "missing" (from `.env`): keyword = 2.28, dense = 0.3, rerank = 0.0002.

@@ -40,10 +40,14 @@ def main() -> int:
     parser.add_argument("--customer", required=True, help="the customer asking, e.g. priya")
     parser.add_argument("--mode", default="hybrid_rerank", choices=[*MODES, "all"])
     parser.add_argument("-k", type=int, default=5)
+    parser.add_argument("--answer", action="store_true",
+                        help="also draft the answer from the last mode's results (calls Claude "
+                             "unless the evidence is missing or stale)")
     args = parser.parse_args()
 
     logging.basicConfig(level=logging.WARNING, stream=sys.stderr, format="  log: %(message)s")
     logging.getLogger("harbourline.retrieval").setLevel(logging.INFO)
+    logging.getLogger("harbourline.answer").setLevel(logging.INFO)
 
     try:
         return _search(args)
@@ -73,6 +77,31 @@ def _search(args: argparse.Namespace) -> int:
             steps = "  ".join(f"{name}={hit.scores[name]}" for name in _STEPS[mode] if name in hit.scores)
             print(f"  {hit.rank}. {hit.chunk_id:<18} {steps}")
             print(textwrap.indent(textwrap.shorten(hit.text, 100), "       "))
+    if args.answer:
+        return _answer(args, result)
+    return 0
+
+
+def _answer(args: argparse.Namespace, result) -> int:
+    import json
+
+    import anthropic
+
+    from answer import AnswerFailed, AnswerTrace, answer
+
+    print("\n== answer ==", flush=True)
+    trace = AnswerTrace()
+    try:
+        out = answer(args.query, args.customer, result=result, trace=trace)
+    except AnswerFailed as exc:
+        print(f"no valid answer: {exc}", file=sys.stderr)
+        return 1
+    except anthropic.APIError as exc:
+        print(f"API error: {exc}", file=sys.stderr)
+        return 1
+    sys.stderr.flush()
+    print(json.dumps(out.model_dump(), indent=2, ensure_ascii=False))
+    print(f"(Claude calls: {trace.model_calls}; stop: {trace.stop_reason})")
     return 0
 
 
