@@ -78,3 +78,40 @@ Settings are read from environment variables, or from `.env`.
 ## Out of scope for week 1
 
 Retrieval, tickets, a database, a web UI. `evals/cases.jsonl` is empty for now. `engagement/` is reserved for the project brief.
+
+## Week 2: retrieval with citations (in progress)
+
+Week 2 adds search over a policy handbook and member notes, so answers can cite the clauses they rely on. Week 1 is unchanged. The spec and the locked decisions are in `docs/week-2-spec.md`.
+
+`data/handbook.md` is a stand-in: no Harbourline handbook came with the assignment, so this one was written from the facts the course gives. `data/member-notes/` holds two made-up member notes, used for the access test.
+
+### Setup
+
+In addition to the week 1 setup:
+
+```bash
+pip install -r requirements.txt
+```
+
+Then set `OPENAI_API_KEY=` in `.env`. It is used only to turn text into vectors for search; Claude is never called during search. The install includes PyTorch, a large download, for the local reranker.
+
+### Build the index
+
+```bash
+python scripts/ingest.py
+```
+
+This reads `data/handbook.md` and `data/member-notes/*.md` and prints the chunk count (22: 18 handbook clauses and 4 member notes). It writes `index/`, which git ignores. Rerun it any time to rebuild from scratch.
+
+| Path | What it holds |
+|---|---|
+| `index/chunks.jsonl` | One line per chunk: `chunk_id`, `customer_id`, `text`, `source`, the clause fields (`clause_id`, `title`, `effective`, `superseded_by`) and the words the keyword (BM25) index uses |
+| `index/qdrant/` | The vector index: Qdrant in local mode (a folder on disk, no server or Docker) |
+| `index/manifest.json` | When it was built, with which embedding model, and the chunk counts |
+
+How the chunks are made:
+
+- **Handbook:** one chunk per `## <clause id> <title>` section, with `customer_id` set to `shared`. Clause 4.2 stays in the index, marked `superseded_by: 4.2a`. Search decides whether to drop it.
+- **Member notes:** one chunk per note line, with ids like `marcus-lee/note-1`. The `customer_id` comes from the file. The header's policy number and plan are not indexed.
+
+The tests for this run offline, with no keys, using a stand-in embedder and an in-memory index: `pytest`.

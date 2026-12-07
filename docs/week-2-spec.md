@@ -47,6 +47,7 @@ Answer fields: evidence (enough | missing | conflicting | stale), citations (cla
 7. Question 6 ("What does clause 6.3 say?") is the exact-id test. Course example: vector-only search fails on an identifier; keyword search pins it.
 8. Question 1 expected evidence is "enough" (4.2a retrieved, 4.2 dropped). "stale" is only for when the replacement is not retrieved. No locked question needs to return stale; Maven doesn't require one.
 9. Member-note policy numbers match week 1: Marcus Lee is HM-48213-77 (from the week 1 billing email). Priya's number is made up (HM-31907-04); in week 1 she had lost it.
+10. Store option rejected, for docs/retrieval.md: Pinecone (used in the live session demo). Reason: hosted service, needs another account and key, sends data off the machine, and built for millions of chunks when this pilot has 22. The course's own default is Qdrant when the client doesn't run Postgres.
 
 Recommended tech (in the action plan's step 1 prompt): OpenAI text-embedding-3-small; rank_bm25; Qdrant local mode (no Docker); local cross encoder cross-encoder/ms-marco-MiniLM-L-6-v2 (backup: Cohere Rerank). The score threshold for "missing" is picked after the retrieval eval, from real scores.
 
