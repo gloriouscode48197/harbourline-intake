@@ -2,9 +2,9 @@
   "case": "reject",
   "locked_case": 2,
   "expected": "The person rejects: ticket status stays \"new\"; trace says rejected. No ticket write.",
-  "run_id": "run-b11165bbf8c6",
-  "started_at": "2026-12-08T08:08:16+00:00",
-  "finished_at": "2026-12-08T08:09:42+00:00",
+  "run_id": "run-a62369881996",
+  "started_at": "2026-12-08T08:35:06+00:00",
+  "finished_at": "2026-12-08T08:35:24+00:00",
   "inputs": {
     "email_file": "data/emails/week-3/priya-followup.txt",
     "ticket_id": "T-1001",
@@ -20,7 +20,9 @@
     "step_budget": 8,
     "max_policy_corrections": 2,
     "sandbox_timeout_seconds": 5.0,
-    "search_mode": "hybrid_rerank"
+    "search_timeout_seconds": 30.0,
+    "search_mode": "hybrid_rerank",
+    "audit_log": "runs/week-3/audit.jsonl"
   },
   "result": {
     "status": "rejected",
@@ -58,6 +60,71 @@
     "updated_at": null
   },
   "sandbox_writes": [],
+  "audit": [
+    {
+      "ts": "2026-12-08T08:35:06.605+00:00",
+      "run_id": "run-a62369881996",
+      "tool": "start_task",
+      "args": {
+        "ticket_id": "T-1001"
+      },
+      "latency_ms": 17,
+      "outcome": "ok"
+    },
+    {
+      "ts": "2026-12-08T08:35:06.607+00:00",
+      "run_id": "run-a62369881996",
+      "tool": "get_ticket",
+      "args": {
+        "ticket_id": "T-1001"
+      },
+      "latency_ms": 2,
+      "outcome": "ok"
+    },
+    {
+      "ts": "2026-12-08T08:35:10.072+00:00",
+      "run_id": "run-a62369881996",
+      "tool": "lookup_customer",
+      "args": {
+        "policy_number": "HM-20418",
+        "task_policy_number": "HM-20418",
+        "task_customer_id": "priya"
+      },
+      "latency_ms": 1,
+      "outcome": "ok"
+    },
+    {
+      "ts": "2026-12-08T08:35:16.961+00:00",
+      "run_id": "run-a62369881996",
+      "tool": "search_policy",
+      "args": {
+        "query": "[redacted: 200 chars]",
+        "customer_id": "priya"
+      },
+      "latency_ms": 6887,
+      "outcome": "ok",
+      "detail": {
+        "mode": "hybrid_rerank",
+        "evidence": "found",
+        "passages": [
+          "1.2",
+          "4.2a",
+          "2.1",
+          "5.2"
+        ]
+      }
+    },
+    {
+      "ts": "2026-12-08T08:35:24.549+00:00",
+      "run_id": "run-a62369881996",
+      "tool": "get_ticket",
+      "args": {
+        "ticket_id": "T-1001"
+      },
+      "latency_ms": 9,
+      "outcome": "ok"
+    }
+  ],
   "pauses": [
     {
       "at_node": "approval",
@@ -94,20 +161,20 @@
             "text": "Every member has a policy number in the format HM-##### or HM-#####-##. It appears on the member card and on every statement. Support agents need the policy number to look up a member's plan."
           }
         ],
-        "draft": "Hi Priya,\n\nThanks for sending your policy number. Under our policy, visits to in-network specialists, such as dermatologists, are covered with a referral from your primary care doctor. Without a referral, specialist visits are not covered. A referral is valid for 6 months from the date your primary care doctor issues it.\n\nSo yes, a referral is needed for a dermatologist visit. We can't confirm coverage for your own visit from this message. A member of our team will check your plan using your policy number.\n\nKind regards,\nHarbourline Mutual Support\n\n[Agent: look up HM-20418 and confirm the member's plan, network status of the dermatologist, and referral status before confirming coverage]",
+        "draft": "Hi Priya,\n\nThanks for sending your policy number. Under our policy, visits to in-network specialists, such as dermatologists, are covered with a referral from your primary care doctor. Without a referral, specialist visits are not covered. A referral is valid for 6 months from the date your primary care doctor issues it.\n\nSo yes, a referral is part of the rule for seeing a dermatologist. Our team will use your policy number to look up your plan and confirm the details for your own case.\n\n[Agent: look up HM-20418 and confirm the member's plan, that the dermatologist is in-network, and that a valid referral is on file before confirming coverage]\n\nHarbourline Mutual Support",
         "proposed_ticket": {
           "ticket_id": "T-1001",
           "status": "reply_approved",
-          "note": "Coverage question. Customer: Priya, policy HM-20418, plan Harbour Plus, status active.\nEvidence: enough. Citations: 4.2a, 5.2, 1.2.\nReply draft approved by a person (the pilot sends nothing):\n\nHi Priya,\n\nThanks for sending your policy number. Under our policy, visits to in-network specialists, such as dermatologists, are covered with a referral from your primary care doctor. Without a referral, specialist visits are not covered. A referral is valid for 6 months from the date your primary care doctor issues it.\n\nSo yes, a referral is needed for a dermatologist visit. We can't confirm coverage for your own visit from this message. A member of our team will check your plan using your policy number.\n\nKind regards,\nHarbourline Mutual Support\n\n[Agent: look up HM-20418 and confirm the member's plan, network status of the dermatologist, and referral status before confirming coverage]"
+          "note": "Coverage question. Customer: Priya, policy HM-20418, plan Harbour Plus, status active.\nEvidence: enough. Citations: 4.2a, 5.2, 1.2.\nReply draft approved by a person (the pilot sends nothing):\n\nHi Priya,\n\nThanks for sending your policy number. Under our policy, visits to in-network specialists, such as dermatologists, are covered with a referral from your primary care doctor. Without a referral, specialist visits are not covered. A referral is valid for 6 months from the date your primary care doctor issues it.\n\nSo yes, a referral is part of the rule for seeing a dermatologist. Our team will use your policy number to look up your plan and confirm the details for your own case.\n\n[Agent: look up HM-20418 and confirm the member's plan, that the dermatologist is in-network, and that a valid referral is on file before confirming coverage]\n\nHarbourline Mutual Support"
         }
       },
       "answer": {
         "decision": "reject",
         "decided_by": "support-reviewer",
-        "decided_at": "2026-12-08T08:09:42+00:00",
+        "decided_at": "2026-12-08T08:35:24+00:00",
         "reason": "Internal agent note appears inside the customer reply, after the sign-off."
       },
-      "at": "2026-12-08T08:09:42+00:00"
+      "at": "2026-12-08T08:35:24+00:00"
     }
   ],
   "checkpoints": [
@@ -177,8 +244,8 @@
     {
       "step": 1,
       "node": "intake",
-      "at": "2026-12-08T08:08:19+00:00",
-      "ms": 3155,
+      "at": "2026-12-08T08:35:10+00:00",
+      "ms": 3446,
       "outcome": "coverage question with one policy number",
       "next": "lookup",
       "category": "coverage",
@@ -190,7 +257,7 @@
     {
       "step": 2,
       "node": "lookup",
-      "at": "2026-12-08T08:08:19+00:00",
+      "at": "2026-12-08T08:35:10+00:00",
       "ms": 1,
       "outcome": "customer found",
       "next": "search",
@@ -202,12 +269,13 @@
     {
       "step": 3,
       "node": "search",
-      "at": "2026-12-08T08:08:27+00:00",
-      "ms": 7149,
+      "at": "2026-12-08T08:35:16+00:00",
+      "ms": 6889,
       "outcome": "evidence found",
       "next": "draft",
       "evidence": "found",
       "mode": "hybrid_rerank",
+      "fallback": null,
       "passages": [
         "1.2",
         "4.2a",
@@ -228,8 +296,8 @@
     {
       "step": 4,
       "node": "draft",
-      "at": "2026-12-08T08:08:30+00:00",
-      "ms": 2985,
+      "at": "2026-12-08T08:35:19+00:00",
+      "ms": 2679,
       "outcome": "draft ready, evidence enough",
       "next": "approval",
       "evidence": "enough",
@@ -244,7 +312,7 @@
     {
       "step": 5,
       "node": "approval",
-      "at": "2026-12-08T08:09:42+00:00",
+      "at": "2026-12-08T08:35:24+00:00",
       "ms": 0,
       "outcome": "rejected",
       "next": "end",
@@ -252,20 +320,21 @@
     }
   ],
   "final_state": {
-    "run_id": "run-b11165bbf8c6",
+    "run_id": "run-a62369881996",
     "email_file": "data/emails/week-3/priya-followup.txt",
     "email": "From: priya.n@example.com\nSubject: Re: Can I see a specialist this month?\n\nHi again, I found my card. My policy number is HM-20418. I need to see a dermatologist next week: will this be covered, and do I need a referral?\n\nThanks,\nPriya\n",
     "ticket_id": "T-1001",
     "task_scope": {
       "ticket_id": "T-1001",
       "customer_id": "priya",
-      "expires_at": "2026-12-08T09:08:16+00:00"
+      "expires_at": "2026-12-08T09:35:06+00:00",
+      "run_id": "run-a62369881996"
     },
     "intake": {
       "category": "coverage",
       "missing_fields": [],
       "next_action": "draft",
-      "customer_message": "Hi Priya,\n\nThank you for sending your policy number (HM-20418). I've passed your questions about seeing a dermatologist next week to the team member who can review your policy.\n\n[Agent: confirm whether this plan covers a dermatologist visit]\n[Agent: confirm whether this plan requires a referral for dermatology]\n\nWe'll reply once we've checked your policy details.\n\nHarbourline Mutual Support",
+      "customer_message": "Hi Priya,\n\nThank you for sending your policy number (HM-20418). We have your question about seeing a dermatologist next week, including whether it is covered and whether you need a referral.\n\n[Agent: review the policy HM-20418 and confirm whether a dermatology visit is covered under this plan]\n[Agent: confirm whether this plan requires a referral for dermatology]\n\nWe will reply with the details for your plan once we have checked.\n\nKind regards,\nHarbourline Mutual Support",
       "confidence": 0.95
     },
     "policy_number": "HM-20418",
@@ -307,6 +376,7 @@
     "search": {
       "evidence": "found",
       "mode": "hybrid_rerank",
+      "fallback": null,
       "result": {
         "query": "Re: Can I see a specialist this month?\n\nHi again, I found my card. My policy number is HM-20418. I need to see a dermatologist next week: will this be covered, and do I need a referral?\n\nThanks,\nPriya",
         "customer_id": "priya",
@@ -438,7 +508,7 @@
         "5.2",
         "1.2"
       ],
-      "customer_message": "Hi Priya,\n\nThanks for sending your policy number. Under our policy, visits to in-network specialists, such as dermatologists, are covered with a referral from your primary care doctor. Without a referral, specialist visits are not covered. A referral is valid for 6 months from the date your primary care doctor issues it.\n\nSo yes, a referral is needed for a dermatologist visit. We can't confirm coverage for your own visit from this message. A member of our team will check your plan using your policy number.\n\nKind regards,\nHarbourline Mutual Support\n\n[Agent: look up HM-20418 and confirm the member's plan, network status of the dermatologist, and referral status before confirming coverage]",
+      "customer_message": "Hi Priya,\n\nThanks for sending your policy number. Under our policy, visits to in-network specialists, such as dermatologists, are covered with a referral from your primary care doctor. Without a referral, specialist visits are not covered. A referral is valid for 6 months from the date your primary care doctor issues it.\n\nSo yes, a referral is part of the rule for seeing a dermatologist. Our team will use your policy number to look up your plan and confirm the details for your own case.\n\n[Agent: look up HM-20418 and confirm the member's plan, that the dermatologist is in-network, and that a valid referral is on file before confirming coverage]\n\nHarbourline Mutual Support",
       "retrieved_chunk_ids": [
         "1.2",
         "4.2a",
@@ -474,14 +544,14 @@
     "proposed_ticket": {
       "ticket_id": "T-1001",
       "status": "reply_approved",
-      "note": "Coverage question. Customer: Priya, policy HM-20418, plan Harbour Plus, status active.\nEvidence: enough. Citations: 4.2a, 5.2, 1.2.\nReply draft approved by a person (the pilot sends nothing):\n\nHi Priya,\n\nThanks for sending your policy number. Under our policy, visits to in-network specialists, such as dermatologists, are covered with a referral from your primary care doctor. Without a referral, specialist visits are not covered. A referral is valid for 6 months from the date your primary care doctor issues it.\n\nSo yes, a referral is needed for a dermatologist visit. We can't confirm coverage for your own visit from this message. A member of our team will check your plan using your policy number.\n\nKind regards,\nHarbourline Mutual Support\n\n[Agent: look up HM-20418 and confirm the member's plan, network status of the dermatologist, and referral status before confirming coverage]"
+      "note": "Coverage question. Customer: Priya, policy HM-20418, plan Harbour Plus, status active.\nEvidence: enough. Citations: 4.2a, 5.2, 1.2.\nReply draft approved by a person (the pilot sends nothing):\n\nHi Priya,\n\nThanks for sending your policy number. Under our policy, visits to in-network specialists, such as dermatologists, are covered with a referral from your primary care doctor. Without a referral, specialist visits are not covered. A referral is valid for 6 months from the date your primary care doctor issues it.\n\nSo yes, a referral is part of the rule for seeing a dermatologist. Our team will use your policy number to look up your plan and confirm the details for your own case.\n\n[Agent: look up HM-20418 and confirm the member's plan, that the dermatologist is in-network, and that a valid referral is on file before confirming coverage]\n\nHarbourline Mutual Support"
     },
     "approval": null,
     "approval_id": null,
     "decision": {
       "decision": "reject",
       "decided_by": "support-reviewer",
-      "decided_at": "2026-12-08T08:09:42+00:00",
+      "decided_at": "2026-12-08T08:35:24+00:00",
       "reason": "Internal agent note appears inside the customer reply, after the sign-off."
     },
     "ticket": null,
@@ -495,8 +565,8 @@
       {
         "step": 1,
         "node": "intake",
-        "at": "2026-12-08T08:08:19+00:00",
-        "ms": 3155,
+        "at": "2026-12-08T08:35:10+00:00",
+        "ms": 3446,
         "outcome": "coverage question with one policy number",
         "next": "lookup",
         "category": "coverage",
@@ -508,7 +578,7 @@
       {
         "step": 2,
         "node": "lookup",
-        "at": "2026-12-08T08:08:19+00:00",
+        "at": "2026-12-08T08:35:10+00:00",
         "ms": 1,
         "outcome": "customer found",
         "next": "search",
@@ -520,12 +590,13 @@
       {
         "step": 3,
         "node": "search",
-        "at": "2026-12-08T08:08:27+00:00",
-        "ms": 7149,
+        "at": "2026-12-08T08:35:16+00:00",
+        "ms": 6889,
         "outcome": "evidence found",
         "next": "draft",
         "evidence": "found",
         "mode": "hybrid_rerank",
+        "fallback": null,
         "passages": [
           "1.2",
           "4.2a",
@@ -546,8 +617,8 @@
       {
         "step": 4,
         "node": "draft",
-        "at": "2026-12-08T08:08:30+00:00",
-        "ms": 2985,
+        "at": "2026-12-08T08:35:19+00:00",
+        "ms": 2679,
         "outcome": "draft ready, evidence enough",
         "next": "approval",
         "evidence": "enough",
@@ -562,7 +633,7 @@
       {
         "step": 5,
         "node": "approval",
-        "at": "2026-12-08T08:09:42+00:00",
+        "at": "2026-12-08T08:35:24+00:00",
         "ms": 0,
         "outcome": "rejected",
         "next": "end",
