@@ -7,11 +7,14 @@ never swallowed: it comes back as a value, so the graph can take an edge on it.
 The positional arguments are the ones in the spec. The keyword-only ones after
 the * come from the task state (the graph passes them), never from a model:
 
-  lookup_customer(policy_number, *, task_policy_number)
+  lookup_customer(policy_number, *, task_policy_number, task_customer_id=None)
       ok                  the customer record (customers file)
       invalid_input       not a policy number (HM-12345 or HM-12345-67)
       policy_not_on_task  not the policy number on this task: refused before
-                          the customers file is read, so nothing comes back
+                          the customers file is read, so nothing comes back.
+                          Also when the number belongs to a customer other
+                          than the task's (task_customer_id, from the task
+                          token): refused, and the record is not returned.
       unknown_policy      no customer has this exact number. Never a "close" match.
 
   search_policy(query, *, customer_id)
@@ -95,6 +98,10 @@ class AgentConfig(BaseSettings):
     ticket_token: SecretStr | None = None
     sandbox_url: str = "http://127.0.0.1:8765"
     sandbox_timeout_seconds: float = Field(default=5.0, gt=0)
+    # Claude calls allowed in one run, across every node. Past it, the run escalates.
+    step_budget: int = Field(default=8, ge=1)
+    # How many times the graph asks a person for a corrected policy number.
+    max_policy_corrections: int = Field(default=2, ge=0)
 
 
 # ------------------------------------------------------------------ results
@@ -297,7 +304,9 @@ class Toolbox:
 
     # ---------------------------------------------------------- lookup_customer
 
-    def lookup_customer(self, policy_number: str, *, task_policy_number: str) -> LookupOk | ToolError:
+    def lookup_customer(
+        self, policy_number: str, *, task_policy_number: str, task_customer_id: str | None = None
+    ) -> LookupOk | ToolError:
         try:
             args = LookupCustomerInput.model_validate({"policy_number": policy_number})
         except ValidationError as exc:
@@ -314,6 +323,10 @@ class Toolbox:
                              message=_safe(f"could not read the customers file: {type(exc).__name__}"))
         for record in records:
             if record.policy_number == args.policy_number:  # exact match only
+                if task_customer_id is not None and record.customer_id != task_customer_id:
+                    return ToolError(tool="lookup_customer", error="policy_not_on_task",
+                                     message="this policy number belongs to a customer outside this task; "
+                                             "lookup refused")
                 return LookupOk(customer=record)
         return ToolError(tool="lookup_customer", error="unknown_policy",
                          message="no customer has this policy number; ask the customer to confirm it")

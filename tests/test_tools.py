@@ -46,6 +46,14 @@ def test_case6_lookup_refuses_a_policy_that_is_not_on_this_task(monkeypatch):
     assert not any(field in dumped for field in MARCUS_FIELDS)
 
 
+def test_case6_lookup_refuses_another_customers_number_even_when_it_is_the_tasks_number():
+    # Marcus's number written in an email on Priya's ticket: the task's customer is priya.
+    result = Toolbox(make_config("http://unused")).lookup_customer(
+        MARCUS, task_policy_number=MARCUS, task_customer_id="priya")
+    assert isinstance(result, ToolError) and result.error == "policy_not_on_task"
+    assert not any(field in result.model_dump_json() for field in MARCUS_FIELDS)
+
+
 def test_case6_update_ticket_refuses_marcus_ticket_before_any_request(sandbox, toolbox):
     result = toolbox.update_ticket("T-1002", "reply_approved", NOTE, approval=Approval.new("T-1002", "tester"))
     assert isinstance(result, ToolError) and result.error == "ticket_not_on_task"

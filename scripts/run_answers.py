@@ -36,6 +36,7 @@ os.environ.setdefault("HF_HUB_DISABLE_PROGRESS_BARS", "1")
 import anthropic  # noqa: E402
 
 from answer import AnswerFailed, AnswerTrace, answer  # noqa: E402
+from emails import email_query  # noqa: E402
 from intake import Config, IntakeFailed, RunTrace, make_client, run  # noqa: E402
 from retrieval import MissingKeyError, default_index, retrieve  # noqa: E402
 
@@ -43,14 +44,6 @@ EMAILS = {"priya.txt": "priya", "bilingual.txt": "lucia"}
 EMAILS_DIR = ROOT / "data" / "emails"
 OUT_DIR = ROOT / "runs" / "week-2"
 MODE = "hybrid_rerank"
-
-
-def email_query(email: str) -> str:
-    """Subject and body, without the From:/Subject: header lines."""
-    head, _, body = email.partition("\n\n")
-    subject = next((line.split(":", 1)[1].strip() for line in head.splitlines()
-                    if line.lower().startswith("subject:")), "")
-    return "\n\n".join(part for part in (subject, body.strip()) if part)
 
 
 def trace_summary(trace: RunTrace | AnswerTrace) -> dict[str, Any]:
