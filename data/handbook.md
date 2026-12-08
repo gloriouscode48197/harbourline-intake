@@ -12,7 +12,7 @@ Harbourline Mutual offers individual and family health plans in two tiers, Essen
 ## 1.2 Policy number
 effective: 2026-01-01 | superseded_by: none
 
-Every member has a policy number in the format HM-#####-##. It appears on the member card and on every statement. Support agents need the policy number to look up a member's plan.
+Every member has a policy number in the format HM-##### or HM-#####-##. It appears on the member card and on every statement. Support agents need the policy number to look up a member's plan.
 
 ## 2.1 Premium payments
 effective: 2026-01-01 | superseded_by: none

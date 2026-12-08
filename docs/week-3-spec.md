@@ -82,6 +82,15 @@ Recommended (not checked): a short note on what an MCP server would expose later
    - How the number is read: the week 1 Intake object has no policy number field (it only lists policy_number in missing_fields when the email has none). So the intake node reads the number from the email text with the policy number pattern (HM-12345 or HM-12345-67), in code, beside intake.run.
    - If the email has no number, the graph asks for a correction, as for an unknown policy.
 10. The two follow-up emails live in data/emails/week-3/, not data/emails/, so the week 1 script (scripts/run_samples.py, which runs only the .txt files directly in data/emails/) still processes exactly the 5 week 1 emails. Week 1 code is unchanged.
+11. Handbook clause 1.2 now reads: "Every member has a policy number in the format HM-##### or HM-#####-##." It used to allow only HM-#####-##.
+    - Why: Maven's policy number for Priya, HM-20418, has no -## ending. With the old wording, Claude noticed the mismatch, and the happy-path draft asked her to double-check her number.
+    - The search index was rebuilt, and week 2 was rechecked on Dec 8, 2026:
+      - Rankings are unchanged: the same top 5, in the same order, for all 10 questions in all 4 modes.
+      - Summary numbers are unchanged: hits, recall@5, MRR, violations, and q04/q10 pass or fail.
+      - Cut-off decisions are unchanged: no score crossed a "missing" cut-off.
+      - Individual scores moved slightly. The largest change was 2.2%, on clause 1.2 itself (keyword, q03 and q04).
+      - scripts/access_test.py prints PASS.
+    - runs/week-2/ was left as committed. docs/week-2-spec.md still quotes the old wording, as the week 2 record.
 
 ## Locked test cases
 See evals/week3_cases.md. Do not edit that file.
