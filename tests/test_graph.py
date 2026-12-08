@@ -12,7 +12,7 @@ from pathlib import Path
 import pytest
 from anthropic.types import Message
 
-from conftest import make_config
+from conftest import make_config, model_config
 from graph import TaskState, build_graph, new_task, thread
 from langgraph.types import Command
 from retrieval import Hit, RetrievalConfig, RetrievalResult
@@ -78,7 +78,7 @@ def _run(sandbox, tmp_path, claude, email=FOLLOWUP, **settings):
     config = make_config(sandbox.url).model_copy(update=settings)
     tools = Toolbox(config, retrieve_fn=fake_retrieve, retrieval_config=CUT)
     scope = tools.start_task("T-1001")
-    graph = build_graph(tools, client=claude, raw_dir=tmp_path / "raw")
+    graph = build_graph(tools, model_config=model_config(), client=claude, raw_dir=tmp_path / "raw")
     state = new_task(email, scope)
     cfg = thread(state["run_id"])
     graph.invoke(state, cfg)
@@ -108,13 +108,13 @@ def _nodes(state):
 # --------------------------------------------------------------------- shape
 
 def test_graph_has_the_planned_steps(sandbox):
-    graph = build_graph(Toolbox(make_config(sandbox.url)))
+    graph = build_graph(Toolbox(make_config(sandbox.url)), model_config=model_config())
     nodes = {n for n in graph.get_graph().nodes if not n.startswith("__")}
     assert nodes == {"intake", "ask_for_policy", "lookup", "search", "draft", "approval", "update", "escalate"}
 
 
 def test_only_the_approval_step_leads_to_update(sandbox):
-    edges = build_graph(Toolbox(make_config(sandbox.url))).get_graph().edges
+    edges = build_graph(Toolbox(make_config(sandbox.url)), model_config=model_config()).get_graph().edges
     assert {e.source for e in edges if e.target == "update"} == {"approval"}
 
 
@@ -270,7 +270,8 @@ def test_a_search_failure_is_handled_on_an_edge(sandbox, tmp_path):
         raise RuntimeError("index/ not found")
     tools = Toolbox(make_config(sandbox.url), retrieve_fn=broken, retrieval_config=CUT)
     scope = tools.start_task("T-1001")
-    graph = build_graph(tools, client=FakeClaude(("validate_intake", COVERAGE)), raw_dir=tmp_path)
+    graph = build_graph(tools, model_config=model_config(), client=FakeClaude(("validate_intake", COVERAGE)),
+                        raw_dir=tmp_path)
     state = new_task(FOLLOWUP, scope)
     graph.invoke(state, thread(state["run_id"]))
     final = _final(graph, thread(state["run_id"]))

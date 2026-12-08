@@ -42,8 +42,14 @@ the * come from the task state (the graph passes them), never from a model:
                           retried, because the write may have landed
       unauthorized / forbidden / not_found / sandbox_unreachable / sandbox_error
 
+Every call to start_task, lookup_customer, search_policy, update_ticket and
+get_ticket writes one audit line (src/audit.py): tool name, redacted args,
+latency, outcome. A search that takes longer than SEARCH_TIMEOUT_SECONDS is
+recorded as a timeout and run again as keyword-only search (no OpenAI call,
+no reranker); the result says so in "fallback".
+
 Neither token (TICKET_TOKEN from .env, or the task token) is ever put in a
-result, an error message or a log line.
+result, an error message, a log line or an audit line.
 """
 
 from __future__ import annotations
@@ -51,6 +57,7 @@ from __future__ import annotations
 import json
 import logging
 import re
+import threading
 import time
 import uuid
 from datetime import datetime, timezone
@@ -61,6 +68,7 @@ import httpx
 from pydantic import BaseModel, ConfigDict, Field, SecretStr, ValidationError
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
+from audit import AuditLog
 from intake import _summarize
 from retrieval import (
     AccessError,
@@ -68,6 +76,7 @@ from retrieval import (
     RetrievalConfig,
     RetrievalResult,
     clears_cutoff,
+    default_index,
     cutoff_is_set,
     cutoffs,
     retrieve,
@@ -75,6 +84,7 @@ from retrieval import (
 
 ROOT = Path(__file__).resolve().parents[1]
 CUSTOMERS_PATH = ROOT / "data" / "customers.json"
+AUDIT_LOG_PATH = ROOT / "runs" / "week-3" / "audit.jsonl"
 
 POLICY_NUMBER = r"^HM-\d{5}(-\d{2})?$"
 TICKET_ID = r"^T-\d{4}$"
@@ -98,6 +108,10 @@ class AgentConfig(BaseSettings):
     ticket_token: SecretStr | None = None
     sandbox_url: str = "http://127.0.0.1:8765"
     sandbox_timeout_seconds: float = Field(default=5.0, gt=0)
+    # A search slower than this is recorded as a timeout and rerun as keyword-only search.
+    search_timeout_seconds: float = Field(default=30.0, gt=0)
+    # Where tool calls are logged, one JSON line each. Tests point this at a temp file.
+    audit_log_path: Path = AUDIT_LOG_PATH
     # Claude calls allowed in one run, across every node. Past it, the run escalates.
     step_budget: int = Field(default=8, ge=1)
     # How many times the graph asks a person for a corrected policy number.
@@ -168,6 +182,8 @@ class SearchOk(BaseModel):
     passages: list[Passage]
     mode: str
     result: RetrievalResult  # the full week 2 search result, for answer()
+    # Set when the normal search timed out and keyword-only search ran instead.
+    fallback: dict[str, Any] | None = None
 
 
 class TaskScope(BaseModel):
@@ -176,6 +192,7 @@ class TaskScope(BaseModel):
     ticket_id: str
     customer_id: str
     expires_at: str
+    run_id: str | None = None
 
 
 class Ticket(BaseModel):
@@ -262,8 +279,13 @@ class Toolbox:
         retrieve_fn: Callable[..., RetrievalResult] = retrieve,
         retrieval_config: RetrievalConfig | None = None,
         search_mode: Mode = "hybrid_rerank",
+        run_id: str | None = None,
+        audit: AuditLog | None = None,
     ):
         self.config = config or AgentConfig()
+        self.run_id = run_id or f"run-{uuid.uuid4().hex[:12]}"
+        self.audit = audit or AuditLog(self.config.audit_log_path, secrets=self._secret_values)
+        self._detail: dict[str, Any] = {}
         self.http = http or httpx.Client(timeout=self.config.sandbox_timeout_seconds)
         self.customers_path = customers_path
         self.retrieve_fn = retrieve_fn
@@ -275,10 +297,67 @@ class Toolbox:
     def close(self) -> None:
         self.http.close()
 
-    # --------------------------------------- start_task (not a model tool)
+    # ------------------------------------------- the public, audited calls
+    # Each writes exactly one audit line, whatever happens inside.
 
     def start_task(self, ticket_id: str) -> TaskScope | ToolError:
         """Swap TICKET_TOKEN for a task token that reaches only this ticket's customer."""
+        return self._audited("start_task", {"ticket_id": ticket_id}, lambda: self._start_task(ticket_id))
+
+    def lookup_customer(
+        self, policy_number: str, *, task_policy_number: str, task_customer_id: str | None = None
+    ) -> LookupOk | ToolError:
+        return self._audited(
+            "lookup_customer",
+            {"policy_number": policy_number, "task_policy_number": task_policy_number,
+             "task_customer_id": task_customer_id},
+            lambda: self._lookup_customer(policy_number, task_policy_number=task_policy_number,
+                                          task_customer_id=task_customer_id))
+
+    def search_policy(self, query: str, *, customer_id: str) -> SearchOk | ToolError:
+        return self._audited("search_policy", {"query": query, "customer_id": customer_id},
+                             lambda: self._search_policy(query, customer_id=customer_id))
+
+    def update_ticket(
+        self, ticket_id: str, status: str, note: str, *, approval: Approval | dict[str, Any] | None
+    ) -> TicketOk | ToolError:
+        return self._audited(
+            "update_ticket",
+            {"ticket_id": ticket_id, "status": status, "note": note, "approval": approval},
+            lambda: self._update_ticket(ticket_id, status, note, approval=approval))
+
+    def get_ticket(self, ticket_id: str) -> Ticket | ToolError:
+        """Read one ticket (for showing before and after). Not offered to a model."""
+        return self._audited("get_ticket", {"ticket_id": ticket_id}, lambda: self._get_ticket(ticket_id))
+
+    def _audited(self, tool: str, args: dict[str, Any], call: Callable[[], Any]) -> Any:
+        self._detail = {}
+        started = time.perf_counter()
+        result = call()
+        detail = dict(self._detail)
+        if isinstance(result, ToolError):
+            outcome = result.error
+            # An invalid_input message may quote the input (customer text), so it is not logged.
+            detail["message"] = ("(not logged: may quote the input)" if result.error == "invalid_input"
+                                 else result.message)
+        else:
+            outcome = "ok"
+        self.audit.write(run_id=self.run_id, tool=tool, args=args,
+                         latency_ms=round((time.perf_counter() - started) * 1000),
+                         outcome=outcome, detail=detail or None)
+        return result
+
+    def _secret_values(self) -> list[str]:
+        values = []
+        if self.config.ticket_token is not None:
+            values.append(self.config.ticket_token.get_secret_value())
+        if self._task_token is not None:
+            values.append(self._task_token.get_secret_value())
+        return values
+
+    # --------------------------------------- start_task (not a model tool)
+
+    def _start_task(self, ticket_id: str) -> TaskScope | ToolError:
         if self.config.ticket_token is None:
             return ToolError(tool="start_task", error="unauthorized",
                              message="TICKET_TOKEN is not set in .env (python scripts/make_token.py)")
@@ -299,12 +378,12 @@ class Toolbox:
         data = response.json()
         self._task_token = SecretStr(data["token"])
         self.task = TaskScope(ticket_id=data["ticket_id"], customer_id=data["customer_id"],
-                              expires_at=data["expires_at"])
+                              expires_at=data["expires_at"], run_id=self.run_id)
         return self.task
 
     # ---------------------------------------------------------- lookup_customer
 
-    def lookup_customer(
+    def _lookup_customer(
         self, policy_number: str, *, task_policy_number: str, task_customer_id: str | None = None
     ) -> LookupOk | ToolError:
         try:
@@ -333,7 +412,7 @@ class Toolbox:
 
     # ------------------------------------------------------------ search_policy
 
-    def search_policy(self, query: str, *, customer_id: str) -> SearchOk | ToolError:
+    def _search_policy(self, query: str, *, customer_id: str) -> SearchOk | ToolError:
         try:
             args = SearchPolicyInput.model_validate({"query": query})
         except ValidationError as exc:
@@ -343,8 +422,24 @@ class Toolbox:
         if not cutoff_is_set(self.search_mode, cut):
             return ToolError(tool="search_policy", error="search_failed",
                              message=f"no 'missing' cut-off set for mode {self.search_mode}: set MIN_SCORE_* in .env")
+        fallback: dict[str, Any] | None = None
         try:
-            result = self.retrieve_fn(args.query, customer_id, k=5, mode=self.search_mode)
+            result = self._retrieve_with_timeout(args.query, customer_id, self.search_mode)
+        except SearchTimedOut:
+            seconds = self.config.search_timeout_seconds
+            fallback = {"reason": "timeout", "from_mode": self.search_mode, "to_mode": "keyword",
+                        "after_seconds": seconds}
+            log.warning("search_policy: %s search took longer than %ss; falling back to keyword search",
+                        self.search_mode, seconds)
+            if not cutoff_is_set("keyword", cut):
+                return ToolError(tool="search_policy", error="search_failed",
+                                 message=f"{self.search_mode} search timed out after {seconds}s and no "
+                                         "keyword cut-off is set (MIN_SCORE_KEYWORD) for the fallback")
+            try:
+                result = self.retrieve_fn(args.query, customer_id, k=5, mode="keyword")
+            except Exception as exc:  # returned as a named error, never swallowed
+                return ToolError(tool="search_policy", error="search_failed",
+                                 message=_safe(f"keyword fallback failed: {type(exc).__name__}: {exc}"))
         except AccessError as exc:
             return ToolError(tool="search_policy", error="access_violation", message=_safe(str(exc)))
         except Exception as exc:  # returned as a named error, never swallowed
@@ -357,12 +452,42 @@ class Toolbox:
             if hit.clause_id is not None and not hit.superseded_by
             and clears_cutoff(hit.scores, result.mode, cut)
         ]
+        self._detail = {"mode": result.mode, "evidence": "found" if passages else "missing",
+                        "passages": [p.chunk_id for p in passages], **({"fallback": fallback} if fallback else {})}
         return SearchOk(evidence="found" if passages else "missing", passages=passages,
-                        mode=result.mode, result=result)
+                        mode=result.mode, result=result, fallback=fallback)
+
+    def _retrieve_with_timeout(self, query: str, customer_id: str, mode: Mode) -> RetrievalResult:
+        """Run the search, but give up waiting after SEARCH_TIMEOUT_SECONDS (raises SearchTimedOut).
+
+        The slow search cannot be stopped; it finishes in a background thread and
+        its result is ignored. Keyword search is fast and runs without a timer.
+        """
+        if mode == "keyword":
+            return self.retrieve_fn(query, customer_id, k=5, mode=mode)
+        if self.retrieve_fn is retrieve:
+            default_index()  # open the index here, so a fallback never opens it a second time
+        box: dict[str, Any] = {}
+        done = threading.Event()
+
+        def work() -> None:
+            try:
+                box["result"] = self.retrieve_fn(query, customer_id, k=5, mode=mode)
+            except BaseException as exc:  # handed back to the caller below
+                box["error"] = exc
+            finally:
+                done.set()
+
+        threading.Thread(target=work, name="search_policy", daemon=True).start()
+        if not done.wait(self.config.search_timeout_seconds):
+            raise SearchTimedOut(mode)
+        if "error" in box:
+            raise box["error"]
+        return box["result"]
 
     # ------------------------------------------------------------ update_ticket
 
-    def update_ticket(
+    def _update_ticket(
         self,
         ticket_id: str,
         status: str,
@@ -394,6 +519,8 @@ class Toolbox:
         # 3. The write: one retry, and only after a 503.
         body = {"status": args.status, "note": args.note, "approval_id": approved.approval_id}
         attempts = 0
+        tries: list[dict[str, Any]] = []
+        self._detail = {"attempts": tries}
         while True:
             attempts += 1
             started = time.perf_counter()
@@ -402,18 +529,24 @@ class Toolbox:
                                            headers=self._auth(),
                                            timeout=self.config.sandbox_timeout_seconds)
             except httpx.TimeoutException:
+                tries.append({"attempt": attempts, "result": "timeout",
+                              "ms": round((time.perf_counter() - started) * 1000)})
                 log.warning("update_ticket %s attempt %d: timeout after %.1fs (not retried)",
                             args.ticket_id, attempts, self.config.sandbox_timeout_seconds)
                 return ToolError(tool="update_ticket", error="timeout", attempts=attempts,
                                  message=f"no answer within {self.config.sandbox_timeout_seconds}s; "
                                          "the write may or may not have landed")
             except httpx.TransportError as exc:
+                tries.append({"attempt": attempts, "result": "unreachable"})
                 return ToolError(tool="update_ticket", error="sandbox_unreachable", attempts=attempts,
                                  message=_safe(f"could not reach the ticket service: {type(exc).__name__}"))
             ms = round((time.perf_counter() - started) * 1000)
             log.info("update_ticket %s attempt %d: HTTP %d in %d ms",
                      args.ticket_id, attempts, response.status_code, ms)
-            if response.status_code == 503 and attempts < MAX_UPDATE_ATTEMPTS:
+            retry = response.status_code == 503 and attempts < MAX_UPDATE_ATTEMPTS
+            tries.append({"attempt": attempts, "result": f"HTTP {response.status_code}", "ms": ms,
+                          **({"then": "retry once"} if retry else {})})
+            if retry:
                 continue
             break
 
@@ -426,8 +559,7 @@ class Toolbox:
 
     # ------------------------------------------------- not a tool: read a ticket
 
-    def get_ticket(self, ticket_id: str) -> Ticket | ToolError:
-        """Read one ticket (for showing before and after). Not offered to a model."""
+    def _get_ticket(self, ticket_id: str) -> Ticket | ToolError:
         scope_error = self._scope_error("get_ticket", ticket_id)
         if scope_error is not None:
             return scope_error
@@ -460,6 +592,10 @@ class Toolbox:
     def _auth(self) -> dict[str, str]:
         assert self._task_token is not None
         return {"Authorization": f"Bearer {self._task_token.get_secret_value()}"}
+
+
+class SearchTimedOut(Exception):
+    """The normal search did not finish within SEARCH_TIMEOUT_SECONDS."""
 
 
 def _error_name(response: httpx.Response) -> ErrorName:

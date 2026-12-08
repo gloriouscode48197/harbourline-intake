@@ -20,6 +20,7 @@ The saved file holds:
   - the checks for the locked case
   - the ticket before and after (read back from the service), and the writes it received
   - each pause, with what was shown and what you answered
+  - this run's audit lines (also appended to runs/week-3/audit.jsonl)
   - the checkpoints, the step-by-step trace, and the final state
 That is enough to redraw the run. The file is only written if no token appears in it.
 
@@ -200,6 +201,7 @@ def run_case(
                  "trace_events": len(snap.values.get("trace") or [])}
                 for snap in reversed(list(graph.get_state_history(cfg)))
             ]
+            audit_lines = list(tools.audit.lines)
             secrets_to_hide = [settings.ticket_token.get_secret_value()]
             if tools._task_token is not None:
                 secrets_to_hide.append(tools._task_token.get_secret_value())
@@ -219,7 +221,9 @@ def run_case(
                      "max_calls": model_config.max_calls, "step_budget": settings.step_budget,
                      "max_policy_corrections": settings.max_policy_corrections,
                      "sandbox_timeout_seconds": settings.sandbox_timeout_seconds,
-                     "search_mode": tools.search_mode},
+                     "search_timeout_seconds": settings.search_timeout_seconds,
+                     "search_mode": tools.search_mode,
+                     "audit_log": _shown(settings.audit_log_path)},
         "result": {
             "status": final["status"],
             "escalated": final["escalated"],
@@ -233,6 +237,7 @@ def run_case(
         "ticket_before": _ticket(before),
         "ticket_after": _ticket(after),
         "sandbox_writes": sandbox.writes,
+        "audit": audit_lines,
         "pauses": pauses,
         "checkpoints": checkpoints,
         "trace": final["trace"],
@@ -245,6 +250,13 @@ def run_case(
     path = out_dir / spec["file"]
     path.write_text(text + "\n", encoding="utf-8")
     return record, path
+
+
+def _shown(path: Path) -> str:
+    try:
+        return str(Path(path).resolve().relative_to(ROOT))
+    except ValueError:
+        return str(path)
 
 
 def _ticket(ticket: Ticket | ToolError) -> dict[str, Any]:

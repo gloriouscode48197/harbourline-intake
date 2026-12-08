@@ -192,14 +192,17 @@ def ticket_note(customer: dict[str, Any], draft: dict[str, Any]) -> str:
 
 
 def new_task(email_file: str | Path, scope: TaskScope, *, run_id: str | None = None) -> TaskState:
-    """The starting state for one task. scope comes from Toolbox.start_task(ticket_id)."""
+    """The starting state for one task. scope comes from Toolbox.start_task(ticket_id).
+
+    The run id is the Toolbox's, so the trace and the audit lines share it.
+    """
     path = Path(email_file)
     try:
         shown = str(path.resolve().relative_to(ROOT))
     except ValueError:
         shown = str(path)
     return TaskState(
-        run_id=run_id or f"run-{uuid.uuid4().hex[:12]}",
+        run_id=run_id or scope.run_id or f"run-{uuid.uuid4().hex[:12]}",
         email_file=shown,
         email=path.read_text(encoding="utf-8"),
         ticket_id=scope.ticket_id,
@@ -320,11 +323,14 @@ def build_graph(
             return _tool_error(state, "search", started, result)
         assert isinstance(result, SearchOk)
         passages = [p.model_dump() for p in result.passages]
-        return _go(state, "search", started, f"evidence {result.evidence}", "draft",
+        outcome = f"evidence {result.evidence}"
+        if result.fallback:
+            outcome += f" (keyword fallback: {result.fallback['from_mode']} timed out)"
+        return _go(state, "search", started, outcome, "draft",
                    {"passages": passages,
-                    "search": {"evidence": result.evidence, "mode": result.mode,
+                    "search": {"evidence": result.evidence, "mode": result.mode, "fallback": result.fallback,
                                "result": result.result.model_dump()}},
-                   evidence=result.evidence, mode=result.mode,
+                   evidence=result.evidence, mode=result.mode, fallback=result.fallback,
                    passages=[p["chunk_id"] for p in passages],
                    retrieved=result.result.chunk_ids,
                    dropped_superseded=[d.chunk_id for d in result.result.dropped_superseded])
