@@ -1,12 +1,11 @@
-# Harbourline Mutual: support-email intake (week 1 pilot)
+# Harbourline Mutual: support-email intake pilot (weeks 1 to 3)
 
-A Harbourline support agent receives free-text customer emails. For each one, this pilot decides:
+A Harbourline support agent receives free-text customer emails. The pilot is built in weekly steps:
+- **Week 1:** classify each email and draft what to say next.
+- **Week 2:** search the policy handbook and cite the clauses an answer relies on.
+- **Week 3:** look up the customer, search the policy and update the support ticket.
 
-- what kind of request it is: coverage, billing, claim, or other
-- what information is missing
-- what the agent should say next: a question to ask the customer, or a draft reply
-
-**It only drafts.** It never sends email, updates tickets, or pays claims. A person reviews every message.
+**Weeks 1 and 2 only draft.** They never send email, update tickets, or pay claims. **Week 3 adds one write:** a ticket update, made only after a person approves it. Nothing is ever sent to a customer, and a person reviews every message.
 
 ## Setup from a clean checkout
 
@@ -73,6 +72,13 @@ Settings are read from environment variables, or from `.env`.
 | `MIN_SCORE_RERANK` | (none; this pilot uses `0.0002`) | Week 2: "missing" cut-off for reranked search, which answers use |
 | `MIN_SCORE_KEYWORD` | (none; this pilot uses `2.28`) | Week 2: "missing" cut-off for keyword search (eval only) |
 | `MIN_SCORE_DENSE` | (none; this pilot uses `0.30`) | Week 2: "missing" cut-off for dense search (eval only) |
+| `TICKET_TOKEN` | (none) | Week 3: the ticket sandbox credential. Make it with `python scripts/make_token.py`; never commit or paste it. |
+| `SANDBOX_URL` | `http://127.0.0.1:8765` | Week 3: the ticket service (`run_week3.py` starts its own on a free port) |
+| `SANDBOX_TIMEOUT_SECONDS` | `5` | Week 3: time limit on each ticket service request |
+| `SEARCH_TIMEOUT_SECONDS` | `30` | Week 3: a slower search is recorded and rerun as keyword-only search |
+| `STEP_BUDGET` | `8` | Week 3: Claude calls allowed per run, across all steps; past it, the run escalates |
+| `MAX_POLICY_CORRECTIONS` | `2` | Week 3: times a person is asked for a corrected policy number |
+| `AUDIT_LOG_PATH` | `runs/week-3/audit.jsonl` | Week 3: one line per tool call |
 
 ## Design notes
 
@@ -221,3 +227,171 @@ python scripts/access_test.py
   - nothing about Marcus in `customer_message`
 
   The evidence state and citations are recorded but don't affect PASS. The script exits 1 on FAIL.
+
+## Week 3: tools, a graph, and an approval gate
+
+Week 3 lets the pilot act on a ticket, not just draft:
+- look up the customer
+- search the policy
+- update the support ticket
+
+It may only write after a person approves. A ticket write with no approval record is a failed run, even if the draft was right. Weeks 1 and 2 are unchanged and still never write anything. The spec, the locked decisions and the hand-in list are in `docs/week-3-spec.md`; the locked test cases are in `evals/week3_cases.md`.
+
+### Where things are
+
+| What | File |
+|---|---|
+| The graph | `src/graph.py` (`build_graph`) |
+| Tool: `lookup_customer(policy_number)` | `src/tools.py` (`Toolbox.lookup_customer`) |
+| Tool: `search_policy(query)` | `src/tools.py` (`Toolbox.search_policy`), reusing week 2 `retrieve()` in `src/retrieval.py` |
+| Tool: `update_ticket(ticket_id, status, note)` | `src/tools.py` (`Toolbox.update_ticket`): the only function that writes |
+| Token exchange and ticket read (not model tools) | `src/tools.py` (`Toolbox.start_task`, `Toolbox.get_ticket`) |
+| The local ticket service (sandbox) | `src/ticket_sandbox.py` |
+| The audit log | `src/audit.py`; format in `docs/audit-log.md` |
+| Reading emails (search question, policy numbers) | `src/emails.py` |
+| Customer records | `data/customers.json`: Priya, HM-20418, Harbour Plus, active; Marcus Lee, HM-48213-77 |
+| Week 3 emails | `data/emails/week-3/`. A separate folder, so week 1's sample script still sees only its 5 emails. |
+| Traces | `runs/week-3/happy-path.json`, `reject-path.json`, `failed-tool.json` |
+| Memory, audit log, MCP | `docs/memory.md`, `docs/audit-log.md`, `docs/mcp-note.md` |
+
+No ticket system or customer database came with the assignment. The ticket service and the customers file are small stand-ins in this repo (spec decision 1).
+
+### Setup and commands
+
+In addition to the week 1 and 2 setup:
+
+```bash
+pip install -r requirements.txt     # adds langgraph, fastapi, uvicorn, httpx
+python scripts/make_token.py        # writes TICKET_TOKEN to .env without showing it
+```
+
+`make_token.py` first checks that `.env` is git-ignored, and stops without writing if it is not.
+
+```bash
+python scripts/run_week3.py --case happy           # you approve   -> runs/week-3/happy-path.json
+python scripts/run_week3.py --case reject          # you reject    -> runs/week-3/reject-path.json
+python scripts/run_week3.py --case failed-tool     # you approve; every update gets a 503 -> failed-tool.json
+python scripts/run_week3.py --case unknown-policy  # HM-99999; press Enter to give up -> unknown-policy.json
+python scripts/show_graph.py [--mermaid]           # the graph's steps and edges; nothing runs
+python scripts/ticket_sandbox.py [--fail 503]      # the ticket service on its own, docs at /docs
+pytest                                             # all tests, offline, no keys
+```
+
+What a run does:
+- `run_week3.py` starts its own fresh ticket service, so ticket T-1001 starts at `new` every time.
+- It runs Priya's follow-up email through the graph.
+- When the graph pauses, it shows you:
+  - the customer
+  - the evidence and the cited clauses
+  - the draft reply
+  - the proposed ticket note
+
+  Then it asks "approve or reject?".
+- At the end it prints PASS or FAIL for each check of the locked case, and saves the trace. The trace holds:
+  - the inputs and settings (never a token)
+  - the checks
+  - the ticket before and after
+  - each pause and your answer
+  - this run's audit lines
+  - the checkpoints, the step-by-step trace and the final state
+
+  That is enough to redraw the run.
+- Each run makes about 2 Claude calls: intake, then the draft.
+
+### How a run works
+
+```
+intake ─one policy number─> lookup ─ok─> search ─ok─> draft ─ok─> approval (PAUSE)
+  │ none, or several           │ unknown_policy,                  ├─ approve ─> update ─ok─> end: ticket_updated
+  │                            │ invalid_input                    └─ reject ──> end: rejected (no write)
+  └──────> ask_for_policy (PAUSE) <┘
+             ├─ corrected number ─> lookup
+             └─ gives up, or 2 tries used ─> end: needs_policy (no write)
+Any other failure ─> escalate ─> end: escalated, draft kept, no write
+```
+
+The steps:
+- **intake** runs the week 1 step (`intake.run`, unchanged) to classify the follow-up email. The week 1 result has no policy number field, so code reads the number from the email text (spec decision 9).
+- **lookup** finds the customer, refusing any number that is not this task's or that belongs to another customer.
+- **search** is the week 2 search, run as that customer.
+- **draft** is the week 2 answer step. Code, not the model, builds the proposed ticket note; the plan name in it comes only from lookup.
+- **approval** pauses for a person. "Approve" carries an approval record with an approval id.
+- **update** is the only write, and the only step reachable from "approve".
+- **escalate** marks the run escalated, with the reason and the state attached. It never writes to the ticket, because that would be a write without approval.
+
+How state is kept:
+- Each step appends one event to the trace, naming the edge it chose next. A run can be redrawn from its state alone.
+- The checkpointer is in memory. A run pauses and resumes in one process, and its state ends with the task (`docs/memory.md`).
+
+### Why a fixed pipeline, not a free-roaming agent
+
+The graph always runs the same steps in the same order, with branches for errors. The model never chooses which tool to call. This was a deliberate choice (spec decision 4):
+- **The order never changes for this job:** read the email, look up, search, draft, ask, write. A free agent would only be choosing that same order, at extra cost and risk.
+- **The approval gate is a wall in the graph, not a rule in a prompt.** No prompt can reach `update_ticket`; only the "approve" edge leads there, and a test checks that.
+- **Every locked case becomes a fixed, repeatable path,** so the traces are easy to redraw and the tests are reliable.
+
+Two consequences:
+- Tool errors are handled on graph edges rather than returned to the model. The mandatory check allows either.
+- The step budget (8 Claude calls) is mainly a backstop: a normal run uses 2.
+
+### The approval gate: two locks
+
+1. **`update_ticket` checks first.** It refuses with `approval_required` when there is no approval id on the state, before it checks anything else and before any request is sent. It also refuses an approval for another ticket (`approval_mismatch`).
+2. **The ticket service itself** refuses an update without an approval id (`428 approval_required`). It stores the approval id on the ticket, and writes only once per approval id, so a retry can never write twice.
+
+### Credential scope, and its honest limit
+
+The tools use two keys:
+- **`TICKET_TOKEN` (from `.env`)** is the only credential in the repo. On its own it reads no ticket, no customer record and no billing. Its one use: when a task starts, the code asks the ticket service for a task token for that task's ticket.
+- **The task token** reaches only that ticket's customer in the `training` project, for one hour, in memory only.
+  - On Priya's task, Marcus Lee's ticket (T-1002, also in `training`) is refused with `ticket_not_on_task`, by the tool and again by the service.
+  - No token can read billing.
+
+The limit: whoever holds `TICKET_TOKEN` can ask for a task token for **any** ticket in `training`, Marcus Lee's included.
+- In this repo only the task's starting code does that, once, for the task's own ticket. The model never sees either token.
+- That is how a real dispatcher works, and it is the boundary of the claim "the credential cannot read a second customer's record" (spec decision 8).
+- Every token request is logged as a `start_task` audit line.
+
+### Why Marcus's number on Priya's task goes to a person, not back to the customer
+
+Suppose an email on Priya's ticket contains Marcus Lee's policy number:
+- `lookup_customer` refuses with `policy_not_on_task` and returns none of his data.
+- The graph then escalates to a person instead of asking the customer for a corrected number.
+
+The reason is what the error means:
+- An unknown number (`unknown_policy`) is most likely a typo, and asking again is the right fix.
+- A number that belongs to a different real customer is not a typo. It could be a mix-up between two members, a shared card, or someone trying another member's number. Asking the sender to "send it again" could invite them to keep trying.
+- A person should look at it. The escalation carries the state, but no record of the other customer.
+
+### Limits and fallbacks
+
+| Situation | What happens | Setting |
+|---|---|---|
+| Ticket service returns 503 | Retried exactly once, then escalate; draft kept; no write | (fixed) |
+| Ticket service returns 400 | Never retried; escalate | (fixed) |
+| Ticket service too slow | `timeout`, not retried (the write may have landed); escalate | `SANDBOX_TIMEOUT_SECONDS` |
+| Search too slow | Recorded, then rerun as keyword-only search | `SEARCH_TIMEOUT_SECONDS` |
+| Too many Claude calls | The call past the budget is never sent; escalate with the state attached | `STEP_BUDGET` |
+| Lookup fails | A person is asked for the policy number again; a plan name is never invented | `MAX_POLICY_CORRECTIONS` |
+
+### Tests
+
+`pytest` runs everything offline, with no keys:
+- **Locked cases 1 to 7** have one test each in `tests/test_week3_cases.py`, checking both "must happen" and "must NOT happen".
+- **Case 8** is the full suite, including the 53 week 1 and 2 tests, plus `python scripts/access_test.py`, which must print PASS.
+
+How the tests are kept independent:
+- The ticket service in the tests is real, over local HTTP. Claude and the search are scripted stand-ins.
+- Tests write audit lines to temporary files, never to `runs/week-3/audit.jsonl`.
+- Tests ignore the developer's `.env` and environment settings.
+
+### Known limits, for week 4
+
+- **The draft step is the unchanged week 2 `answer()`.**
+  - It does not use the looked-up plan: its answer still records `customer_record: "not wired"`. Drafts describe what the policy says, not what this customer's plan covers. The plan appears only in the ticket note, which code writes from the lookup result.
+  - Week 2's drafts put a bracketed `[Agent: …]` note for the support agent inside the customer reply. It is visible in all three week 3 traces, and it carries into the ticket note.
+  - Both stay as they are, so week 2 keeps working. A week 4 draft step should take the customer record and keep agent notes out of the reply.
+- **Week 2's search cache keeps customer text on disk.** The query embedding cache (`index/query_cache.json`, git-ignored) is keyed by the question text, and in week 3 that is the customer's email. See `docs/memory.md`.
+- **A timed-out search keeps running.** Python cannot stop it; it finishes in the background and its result is ignored.
+- **A paused run cannot be resumed after the process ends.** This is deliberate (`docs/memory.md`).
+- **Handbook clause 1.2 was reworded** to allow both policy number formats (HM-##### or HM-#####-##), because Maven's HM-20418 has no `-##` ending (spec decision 11). Week 2's rankings and summary numbers were rechecked and are unchanged.
