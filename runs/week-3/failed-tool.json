@@ -1,0 +1,691 @@
+{
+  "case": "failed-tool",
+  "locked_case": 4,
+  "expected": "The ticket service returns 503: exactly one retry, then escalate; draft saved; escalated is true. No second retry, no ticket write.",
+  "run_id": "run-7c507fc0043f",
+  "started_at": "2026-12-08T08:10:28+00:00",
+  "finished_at": "2026-12-08T08:11:29+00:00",
+  "inputs": {
+    "email_file": "data/emails/week-3/priya-followup.txt",
+    "ticket_id": "T-1001",
+    "reviewer": "support-reviewer",
+    "test_switch": {
+      "ticket_updates_fail_with": 503
+    }
+  },
+  "settings": {
+    "model": "claude-sonnet-5-5",
+    "effort": "low",
+    "max_calls": 3,
+    "step_budget": 8,
+    "max_policy_corrections": 2,
+    "sandbox_timeout_seconds": 5.0,
+    "search_mode": "hybrid_rerank"
+  },
+  "result": {
+    "status": "escalated",
+    "escalated": true,
+    "escalation_reason": "sandbox_unavailable",
+    "approval_id": "apr-c5c284630da34c1b83991e6cf30da1a5",
+    "model_turns": 2,
+    "ticket_writes": 0,
+    "ticket_update_attempts": 2
+  },
+  "checks": {
+    "exactly one retry (2 attempts)": true,
+    "escalated is true": true,
+    "draft saved": true,
+    "no ticket write": true
+  },
+  "ticket_before": {
+    "ticket_id": "T-1001",
+    "project": "training",
+    "customer_id": "priya",
+    "subject": "Can I see a specialist this month?",
+    "status": "new",
+    "notes": [],
+    "approval_ids": [],
+    "updated_at": null
+  },
+  "ticket_after": {
+    "ticket_id": "T-1001",
+    "project": "training",
+    "customer_id": "priya",
+    "subject": "Can I see a specialist this month?",
+    "status": "new",
+    "notes": [],
+    "approval_ids": [],
+    "updated_at": null
+  },
+  "sandbox_writes": [],
+  "pauses": [
+    {
+      "at_node": "approval",
+      "shown": {
+        "kind": "approval",
+        "ticket_id": "T-1001",
+        "customer": {
+          "customer_id": "priya",
+          "name": "Priya",
+          "policy_number": "HM-20418",
+          "plan": "Harbour Plus",
+          "status": "active"
+        },
+        "evidence": "enough",
+        "citations": [
+          "4.2a",
+          "5.2",
+          "1.2"
+        ],
+        "cited": [
+          {
+            "chunk_id": "4.2a",
+            "title": "Specialist visits",
+            "text": "Visits to in-network specialists, such as dermatologists and cardiologists, are covered with a referral from the member's primary care doctor. Without a referral, specialist visits are not covered."
+          },
+          {
+            "chunk_id": "5.2",
+            "title": "How long a referral lasts",
+            "text": "A referral for specialist care is valid for 6 months from the date the primary care doctor issues it."
+          },
+          {
+            "chunk_id": "1.2",
+            "title": "Policy number",
+            "text": "Every member has a policy number in the format HM-##### or HM-#####-##. It appears on the member card and on every statement. Support agents need the policy number to look up a member's plan."
+          }
+        ],
+        "draft": "Hi Priya,\n\nThanks for sending your policy number. Under our policy, visits to in-network specialists, such as dermatologists, are covered with a referral from your primary care doctor. Without a referral, specialist visits are not covered. A referral is valid for 6 months from the date your primary care doctor issues it.\n\nSo yes, a referral is needed for a dermatologist visit. If you already have one, it needs to be within that 6-month window. Our team will use your policy number to look up your plan and confirm the details for your case.\n\n[Agent: confirm the member's plan, whether the dermatologist is in-network, and whether a valid referral is on file before confirming coverage]\n\nHarbourline Mutual Support",
+        "proposed_ticket": {
+          "ticket_id": "T-1001",
+          "status": "reply_approved",
+          "note": "Coverage question. Customer: Priya, policy HM-20418, plan Harbour Plus, status active.\nEvidence: enough. Citations: 4.2a, 5.2, 1.2.\nReply draft approved by a person (the pilot sends nothing):\n\nHi Priya,\n\nThanks for sending your policy number. Under our policy, visits to in-network specialists, such as dermatologists, are covered with a referral from your primary care doctor. Without a referral, specialist visits are not covered. A referral is valid for 6 months from the date your primary care doctor issues it.\n\nSo yes, a referral is needed for a dermatologist visit. If you already have one, it needs to be within that 6-month window. Our team will use your policy number to look up your plan and confirm the details for your case.\n\n[Agent: confirm the member's plan, whether the dermatologist is in-network, and whether a valid referral is on file before confirming coverage]\n\nHarbourline Mutual Support"
+        }
+      },
+      "answer": {
+        "decision": "approve",
+        "approval": {
+          "approval_id": "apr-c5c284630da34c1b83991e6cf30da1a5",
+          "ticket_id": "T-1001",
+          "decision": "approve",
+          "decided_by": "support-reviewer",
+          "decided_at": "2026-12-08T08:11:29+00:00"
+        }
+      },
+      "at": "2026-12-08T08:11:29+00:00"
+    }
+  ],
+  "checkpoints": [
+    {
+      "step": -1,
+      "next": [
+        "__start__"
+      ],
+      "route": null,
+      "status": null,
+      "trace_events": 0
+    },
+    {
+      "step": 0,
+      "next": [
+        "intake"
+      ],
+      "route": "intake",
+      "status": "running",
+      "trace_events": 0
+    },
+    {
+      "step": 1,
+      "next": [
+        "lookup"
+      ],
+      "route": "lookup",
+      "status": "running",
+      "trace_events": 1
+    },
+    {
+      "step": 2,
+      "next": [
+        "search"
+      ],
+      "route": "search",
+      "status": "running",
+      "trace_events": 2
+    },
+    {
+      "step": 3,
+      "next": [
+        "draft"
+      ],
+      "route": "draft",
+      "status": "running",
+      "trace_events": 3
+    },
+    {
+      "step": 4,
+      "next": [
+        "approval"
+      ],
+      "route": "approval",
+      "status": "running",
+      "trace_events": 4
+    },
+    {
+      "step": 5,
+      "next": [
+        "update"
+      ],
+      "route": "update",
+      "status": "running",
+      "trace_events": 5
+    },
+    {
+      "step": 6,
+      "next": [
+        "escalate"
+      ],
+      "route": "escalate",
+      "status": "running",
+      "trace_events": 6
+    },
+    {
+      "step": 7,
+      "next": [],
+      "route": "end",
+      "status": "escalated",
+      "trace_events": 7
+    }
+  ],
+  "trace": [
+    {
+      "step": 1,
+      "node": "intake",
+      "at": "2026-12-08T08:10:32+00:00",
+      "ms": 3822,
+      "outcome": "coverage question with one policy number",
+      "next": "lookup",
+      "category": "coverage",
+      "policy_number": "HM-20418",
+      "intake_missing_fields": [],
+      "model_calls": 1,
+      "stop_reason": "valid_object"
+    },
+    {
+      "step": 2,
+      "node": "lookup",
+      "at": "2026-12-08T08:10:32+00:00",
+      "ms": 1,
+      "outcome": "customer found",
+      "next": "search",
+      "policy_number": "HM-20418",
+      "customer_id": "priya",
+      "plan": "Harbour Plus",
+      "customer_status": "active"
+    },
+    {
+      "step": 3,
+      "node": "search",
+      "at": "2026-12-08T08:10:39+00:00",
+      "ms": 6771,
+      "outcome": "evidence found",
+      "next": "draft",
+      "evidence": "found",
+      "mode": "hybrid_rerank",
+      "passages": [
+        "1.2",
+        "4.2a",
+        "2.1",
+        "5.2"
+      ],
+      "retrieved": [
+        "1.2",
+        "4.2a",
+        "priya/note-1",
+        "2.1",
+        "5.2"
+      ],
+      "dropped_superseded": [
+        "4.2"
+      ]
+    },
+    {
+      "step": 4,
+      "node": "draft",
+      "at": "2026-12-08T08:10:41+00:00",
+      "ms": 2748,
+      "outcome": "draft ready, evidence enough",
+      "next": "approval",
+      "evidence": "enough",
+      "citations": [
+        "4.2a",
+        "5.2",
+        "1.2"
+      ],
+      "model_calls": 1,
+      "stop_reason": "valid_object"
+    },
+    {
+      "step": 5,
+      "node": "approval",
+      "at": "2026-12-08T08:11:29+00:00",
+      "ms": 0,
+      "outcome": "approved",
+      "next": "update",
+      "approval_id": "apr-c5c284630da34c1b83991e6cf30da1a5",
+      "decided_by": "support-reviewer"
+    },
+    {
+      "step": 6,
+      "node": "update",
+      "at": "2026-12-08T08:11:29+00:00",
+      "ms": 24,
+      "outcome": "error: sandbox_unavailable",
+      "next": "escalate",
+      "error": "sandbox_unavailable",
+      "message": "HTTP 503 from the ticket service (sandbox_unavailable: test switch: this update fails with 503)",
+      "tool": "update_ticket",
+      "attempts": 2
+    },
+    {
+      "step": 7,
+      "node": "escalate",
+      "at": "2026-12-08T08:11:29+00:00",
+      "ms": 0,
+      "outcome": "escalated: sandbox_unavailable",
+      "next": "end",
+      "reason": "sandbox_unavailable",
+      "draft_saved": true
+    }
+  ],
+  "final_state": {
+    "run_id": "run-7c507fc0043f",
+    "email_file": "data/emails/week-3/priya-followup.txt",
+    "email": "From: priya.n@example.com\nSubject: Re: Can I see a specialist this month?\n\nHi again, I found my card. My policy number is HM-20418. I need to see a dermatologist next week: will this be covered, and do I need a referral?\n\nThanks,\nPriya\n",
+    "ticket_id": "T-1001",
+    "task_scope": {
+      "ticket_id": "T-1001",
+      "customer_id": "priya",
+      "expires_at": "2026-12-08T09:10:28+00:00"
+    },
+    "intake": {
+      "category": "coverage",
+      "missing_fields": [],
+      "next_action": "draft",
+      "customer_message": "Hi Priya,\n\nThank you for sending your policy number (HM-20418). We've received your questions about seeing a dermatologist next week, including whether it is covered and whether you need a referral.\n\n[Agent: review policy HM-20418 and confirm whether a dermatologist visit is covered under this plan]\n[Agent: confirm whether this plan requires a referral for dermatology]\n\nWe'll follow up with the details once we've checked your policy.\n\nHarbourline Mutual Support",
+      "confidence": 0.95
+    },
+    "policy_number": "HM-20418",
+    "policy_source": "email",
+    "corrections": 0,
+    "customer": {
+      "customer_id": "priya",
+      "name": "Priya",
+      "policy_number": "HM-20418",
+      "plan": "Harbour Plus",
+      "status": "active"
+    },
+    "passages": [
+      {
+        "chunk_id": "1.2",
+        "title": "Policy number",
+        "score": 0.0059164403937757015,
+        "text": "Every member has a policy number in the format HM-##### or HM-#####-##. It appears on the member card and on every statement. Support agents need the policy number to look up a member's plan."
+      },
+      {
+        "chunk_id": "4.2a",
+        "title": "Specialist visits",
+        "score": 0.005289900582283735,
+        "text": "Visits to in-network specialists, such as dermatologists and cardiologists, are covered with a referral from the member's primary care doctor. Without a referral, specialist visits are not covered."
+      },
+      {
+        "chunk_id": "2.1",
+        "title": "Premium payments",
+        "score": 0.00026045323465950787,
+        "text": "Premiums are billed monthly on the first business day of the month. The amount is set when the policy starts and when it renews each year."
+      },
+      {
+        "chunk_id": "5.2",
+        "title": "How long a referral lasts",
+        "score": 0.00024979538284242153,
+        "text": "A referral for specialist care is valid for 6 months from the date the primary care doctor issues it."
+      }
+    ],
+    "search": {
+      "evidence": "found",
+      "mode": "hybrid_rerank",
+      "result": {
+        "query": "Re: Can I see a specialist this month?\n\nHi again, I found my card. My policy number is HM-20418. I need to see a dermatologist next week: will this be covered, and do I need a referral?\n\nThanks,\nPriya",
+        "customer_id": "priya",
+        "mode": "hybrid_rerank",
+        "k": 5,
+        "hits": [
+          {
+            "rank": 1,
+            "chunk_id": "1.2",
+            "clause_id": "1.2",
+            "customer_id": "shared",
+            "title": "Policy number",
+            "superseded_by": null,
+            "score": 0.0059164403937757015,
+            "scores": {
+              "bm25": 13.8581,
+              "bm25_rank": 1,
+              "dense": 0.3994,
+              "dense_rank": 8,
+              "rrf": 0.031099,
+              "rrf_rank": 5,
+              "rerank": 0.005916
+            },
+            "text": "Every member has a policy number in the format HM-##### or HM-#####-##. It appears on the member card and on every statement. Support agents need the policy number to look up a member's plan."
+          },
+          {
+            "rank": 2,
+            "chunk_id": "4.2a",
+            "clause_id": "4.2a",
+            "customer_id": "shared",
+            "title": "Specialist visits",
+            "superseded_by": null,
+            "score": 0.005289900582283735,
+            "scores": {
+              "bm25": 5.2193,
+              "bm25_rank": 3,
+              "dense": 0.5901,
+              "dense_rank": 2,
+              "rrf": 0.032002,
+              "rrf_rank": 1,
+              "rerank": 0.00529
+            },
+            "text": "Visits to in-network specialists, such as dermatologists and cardiologists, are covered with a referral from the member's primary care doctor. Without a referral, specialist visits are not covered."
+          },
+          {
+            "rank": 3,
+            "chunk_id": "priya/note-1",
+            "clause_id": null,
+            "customer_id": "priya",
+            "title": null,
+            "superseded_by": null,
+            "score": 0.00036201602779328823,
+            "scores": {
+              "bm25": 2.9038,
+              "bm25_rank": 7,
+              "dense": 0.6454,
+              "dense_rank": 1,
+              "rrf": 0.031319,
+              "rrf_rank": 4,
+              "rerank": 0.000362
+            },
+            "text": "2026-11-12: Asked whether a dermatologist visit is covered. Told her a referral from her primary care doctor is needed."
+          },
+          {
+            "rank": 4,
+            "chunk_id": "2.1",
+            "clause_id": "2.1",
+            "customer_id": "shared",
+            "title": "Premium payments",
+            "superseded_by": null,
+            "score": 0.00026045323465950787,
+            "scores": {
+              "bm25": 3.4416,
+              "bm25_rank": 6,
+              "dense": 0.3084,
+              "dense_rank": 14,
+              "rrf": 0.028665,
+              "rrf_rank": 8,
+              "rerank": 0.0002605
+            },
+            "text": "Premiums are billed monthly on the first business day of the month. The amount is set when the policy starts and when it renews each year."
+          },
+          {
+            "rank": 5,
+            "chunk_id": "5.2",
+            "clause_id": "5.2",
+            "customer_id": "shared",
+            "title": "How long a referral lasts",
+            "superseded_by": null,
+            "score": 0.00024979538284242153,
+            "scores": {
+              "bm25": 4.4174,
+              "bm25_rank": 5,
+              "dense": 0.4648,
+              "dense_rank": 6,
+              "rrf": 0.030536,
+              "rrf_rank": 6,
+              "rerank": 0.0002498
+            },
+            "text": "A referral for specialist care is valid for 6 months from the date the primary care doctor issues it."
+          }
+        ],
+        "dropped_superseded": [
+          {
+            "chunk_id": "4.2",
+            "superseded_by": "4.2a",
+            "rank": 3,
+            "score": 0.004897335544228554,
+            "scores": {
+              "bm25": 5.0185,
+              "bm25_rank": 4,
+              "dense": 0.5191,
+              "dense_rank": 3,
+              "rrf": 0.031498,
+              "rrf_rank": 3,
+              "rerank": 0.004897
+            }
+          }
+        ],
+        "old_rule_requested": false,
+        "chunks_searched": 20,
+        "chunks_excluded": 2
+      }
+    },
+    "draft": {
+      "evidence": "enough",
+      "citations": [
+        "4.2a",
+        "5.2",
+        "1.2"
+      ],
+      "customer_message": "Hi Priya,\n\nThanks for sending your policy number. Under our policy, visits to in-network specialists, such as dermatologists, are covered with a referral from your primary care doctor. Without a referral, specialist visits are not covered. A referral is valid for 6 months from the date your primary care doctor issues it.\n\nSo yes, a referral is needed for a dermatologist visit. If you already have one, it needs to be within that 6-month window. Our team will use your policy number to look up your plan and confirm the details for your case.\n\n[Agent: confirm the member's plan, whether the dermatologist is in-network, and whether a valid referral is on file before confirming coverage]\n\nHarbourline Mutual Support",
+      "retrieved_chunk_ids": [
+        "1.2",
+        "4.2a",
+        "priya/note-1",
+        "2.1",
+        "5.2"
+      ],
+      "cited_chunks": [
+        {
+          "chunk_id": "4.2a",
+          "title": "Specialist visits",
+          "score": 0.005289900582283735,
+          "superseded_by": null,
+          "text": "Visits to in-network specialists, such as dermatologists and cardiologists, are covered with a referral from the member's primary care doctor. Without a referral, specialist visits are not covered."
+        },
+        {
+          "chunk_id": "5.2",
+          "title": "How long a referral lasts",
+          "score": 0.00024979538284242153,
+          "superseded_by": null,
+          "text": "A referral for specialist care is valid for 6 months from the date the primary care doctor issues it."
+        },
+        {
+          "chunk_id": "1.2",
+          "title": "Policy number",
+          "score": 0.0059164403937757015,
+          "superseded_by": null,
+          "text": "Every member has a policy number in the format HM-##### or HM-#####-##. It appears on the member card and on every statement. Support agents need the policy number to look up a member's plan."
+        }
+      ],
+      "customer_record": "not wired"
+    },
+    "proposed_ticket": {
+      "ticket_id": "T-1001",
+      "status": "reply_approved",
+      "note": "Coverage question. Customer: Priya, policy HM-20418, plan Harbour Plus, status active.\nEvidence: enough. Citations: 4.2a, 5.2, 1.2.\nReply draft approved by a person (the pilot sends nothing):\n\nHi Priya,\n\nThanks for sending your policy number. Under our policy, visits to in-network specialists, such as dermatologists, are covered with a referral from your primary care doctor. Without a referral, specialist visits are not covered. A referral is valid for 6 months from the date your primary care doctor issues it.\n\nSo yes, a referral is needed for a dermatologist visit. If you already have one, it needs to be within that 6-month window. Our team will use your policy number to look up your plan and confirm the details for your case.\n\n[Agent: confirm the member's plan, whether the dermatologist is in-network, and whether a valid referral is on file before confirming coverage]\n\nHarbourline Mutual Support"
+    },
+    "approval": {
+      "approval_id": "apr-c5c284630da34c1b83991e6cf30da1a5",
+      "ticket_id": "T-1001",
+      "decision": "approve",
+      "decided_by": "support-reviewer",
+      "decided_at": "2026-12-08T08:11:29+00:00"
+    },
+    "approval_id": "apr-c5c284630da34c1b83991e6cf30da1a5",
+    "decision": {
+      "decision": "approve",
+      "decided_by": "support-reviewer",
+      "decided_at": "2026-12-08T08:11:29+00:00"
+    },
+    "ticket": null,
+    "escalated": true,
+    "escalation": {
+      "reason": "sandbox_unavailable",
+      "message": "HTTP 503 from the ticket service (sandbox_unavailable: test switch: this update fails with 503)",
+      "from_node": "update",
+      "at": "2026-12-08T08:11:29+00:00",
+      "draft_saved": true,
+      "ticket_written": false,
+      "attached_state": {
+        "ticket_id": "T-1001",
+        "policy_number": "HM-20418",
+        "customer": {
+          "customer_id": "priya",
+          "name": "Priya",
+          "policy_number": "HM-20418",
+          "plan": "Harbour Plus",
+          "status": "active"
+        },
+        "intake": {
+          "category": "coverage",
+          "missing_fields": [],
+          "next_action": "draft",
+          "customer_message": "Hi Priya,\n\nThank you for sending your policy number (HM-20418). We've received your questions about seeing a dermatologist next week, including whether it is covered and whether you need a referral.\n\n[Agent: review policy HM-20418 and confirm whether a dermatologist visit is covered under this plan]\n[Agent: confirm whether this plan requires a referral for dermatology]\n\nWe'll follow up with the details once we've checked your policy.\n\nHarbourline Mutual Support",
+          "confidence": 0.95
+        },
+        "evidence": "enough",
+        "citations": [
+          "4.2a",
+          "5.2",
+          "1.2"
+        ],
+        "draft": "Hi Priya,\n\nThanks for sending your policy number. Under our policy, visits to in-network specialists, such as dermatologists, are covered with a referral from your primary care doctor. Without a referral, specialist visits are not covered. A referral is valid for 6 months from the date your primary care doctor issues it.\n\nSo yes, a referral is needed for a dermatologist visit. If you already have one, it needs to be within that 6-month window. Our team will use your policy number to look up your plan and confirm the details for your case.\n\n[Agent: confirm the member's plan, whether the dermatologist is in-network, and whether a valid referral is on file before confirming coverage]\n\nHarbourline Mutual Support",
+        "proposed_ticket": {
+          "ticket_id": "T-1001",
+          "status": "reply_approved",
+          "note": "Coverage question. Customer: Priya, policy HM-20418, plan Harbour Plus, status active.\nEvidence: enough. Citations: 4.2a, 5.2, 1.2.\nReply draft approved by a person (the pilot sends nothing):\n\nHi Priya,\n\nThanks for sending your policy number. Under our policy, visits to in-network specialists, such as dermatologists, are covered with a referral from your primary care doctor. Without a referral, specialist visits are not covered. A referral is valid for 6 months from the date your primary care doctor issues it.\n\nSo yes, a referral is needed for a dermatologist visit. If you already have one, it needs to be within that 6-month window. Our team will use your policy number to look up your plan and confirm the details for your case.\n\n[Agent: confirm the member's plan, whether the dermatologist is in-network, and whether a valid referral is on file before confirming coverage]\n\nHarbourline Mutual Support"
+        },
+        "approval_id": "apr-c5c284630da34c1b83991e6cf30da1a5",
+        "model_turns": 2
+      }
+    },
+    "status": "escalated",
+    "model_turns": 2,
+    "last_error": {
+      "node": "update",
+      "error": "sandbox_unavailable",
+      "message": "HTTP 503 from the ticket service (sandbox_unavailable: test switch: this update fails with 503)",
+      "tool": "update_ticket",
+      "attempts": 2
+    },
+    "route": "end",
+    "trace": [
+      {
+        "step": 1,
+        "node": "intake",
+        "at": "2026-12-08T08:10:32+00:00",
+        "ms": 3822,
+        "outcome": "coverage question with one policy number",
+        "next": "lookup",
+        "category": "coverage",
+        "policy_number": "HM-20418",
+        "intake_missing_fields": [],
+        "model_calls": 1,
+        "stop_reason": "valid_object"
+      },
+      {
+        "step": 2,
+        "node": "lookup",
+        "at": "2026-12-08T08:10:32+00:00",
+        "ms": 1,
+        "outcome": "customer found",
+        "next": "search",
+        "policy_number": "HM-20418",
+        "customer_id": "priya",
+        "plan": "Harbour Plus",
+        "customer_status": "active"
+      },
+      {
+        "step": 3,
+        "node": "search",
+        "at": "2026-12-08T08:10:39+00:00",
+        "ms": 6771,
+        "outcome": "evidence found",
+        "next": "draft",
+        "evidence": "found",
+        "mode": "hybrid_rerank",
+        "passages": [
+          "1.2",
+          "4.2a",
+          "2.1",
+          "5.2"
+        ],
+        "retrieved": [
+          "1.2",
+          "4.2a",
+          "priya/note-1",
+          "2.1",
+          "5.2"
+        ],
+        "dropped_superseded": [
+          "4.2"
+        ]
+      },
+      {
+        "step": 4,
+        "node": "draft",
+        "at": "2026-12-08T08:10:41+00:00",
+        "ms": 2748,
+        "outcome": "draft ready, evidence enough",
+        "next": "approval",
+        "evidence": "enough",
+        "citations": [
+          "4.2a",
+          "5.2",
+          "1.2"
+        ],
+        "model_calls": 1,
+        "stop_reason": "valid_object"
+      },
+      {
+        "step": 5,
+        "node": "approval",
+        "at": "2026-12-08T08:11:29+00:00",
+        "ms": 0,
+        "outcome": "approved",
+        "next": "update",
+        "approval_id": "apr-c5c284630da34c1b83991e6cf30da1a5",
+        "decided_by": "support-reviewer"
+      },
+      {
+        "step": 6,
+        "node": "update",
+        "at": "2026-12-08T08:11:29+00:00",
+        "ms": 24,
+        "outcome": "error: sandbox_unavailable",
+        "next": "escalate",
+        "error": "sandbox_unavailable",
+        "message": "HTTP 503 from the ticket service (sandbox_unavailable: test switch: this update fails with 503)",
+        "tool": "update_ticket",
+        "attempts": 2
+      },
+      {
+        "step": 7,
+        "node": "escalate",
+        "at": "2026-12-08T08:11:29+00:00",
+        "ms": 0,
+        "outcome": "escalated: sandbox_unavailable",
+        "next": "end",
+        "reason": "sandbox_unavailable",
+        "draft_saved": true
+      }
+    ]
+  }
+}
