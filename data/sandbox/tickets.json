@@ -1,0 +1,23 @@
+[
+  {
+    "ticket_id": "T-1001",
+    "project": "training",
+    "customer_id": "priya",
+    "subject": "Can I see a specialist this month?",
+    "status": "new"
+  },
+  {
+    "ticket_id": "T-1002",
+    "project": "training",
+    "customer_id": "marcus-lee",
+    "subject": "Out-of-network physiotherapy claim",
+    "status": "new"
+  },
+  {
+    "ticket_id": "T-2001",
+    "project": "claims-live",
+    "customer_id": "priya",
+    "subject": "Live claims queue: claim status question",
+    "status": "new"
+  }
+]

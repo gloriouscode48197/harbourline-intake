@@ -1,0 +1,16 @@
+[
+  {
+    "customer_id": "priya",
+    "name": "Priya",
+    "policy_number": "HM-20418",
+    "plan": "Harbour Plus",
+    "status": "active"
+  },
+  {
+    "customer_id": "marcus-lee",
+    "name": "Marcus Lee",
+    "policy_number": "HM-48213-77",
+    "plan": "Plus",
+    "status": "active"
+  }
+]
