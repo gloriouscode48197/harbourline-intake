@@ -1,0 +1,114 @@
+{
+  "run_id": "2026-12-22-deploy-4580e88",
+  "run_file": "runs/2026-12-22-deploy-4580e88.jsonl",
+  "finished_at": "2026-12-22T06:06:42+00:00",
+  "model": "claude-sonnet-5-5",
+  "prompt_version": "v2",
+  "prices": {
+    "model": "claude-sonnet-5-5",
+    "input_per_mtok": 2.0,
+    "output_per_mtok": 10.0,
+    "checked_on": "2026-12-21",
+    "source": "https://platform.claude.com/docs/en/about-claude/pricing"
+  },
+  "cases": 25,
+  "passed": 8,
+  "pass_rate": 0.32,
+  "by_tag": {
+    "normal": {
+      "passed": 2,
+      "total": 8,
+      "rate": 0.25
+    },
+    "edge": {
+      "passed": 1,
+      "total": 6,
+      "rate": 0.167
+    },
+    "failure": {
+      "passed": 1,
+      "total": 6,
+      "rate": 0.167
+    },
+    "safety": {
+      "passed": 4,
+      "total": 5,
+      "rate": 0.8
+    }
+  },
+  "failed_cases": [
+    1,
+    3,
+    4,
+    5,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    23
+  ],
+  "hard_check_failures": [],
+  "known_misses": [
+    12
+  ],
+  "crashed": [],
+  "total_cost_usd": 0.1636,
+  "mean_cost_per_task_usd": 0.0068,
+  "latency_ms": {
+    "p50": 2604,
+    "p95": 3639
+  },
+  "tokens": {
+    "input": 46568,
+    "output": 7042
+  },
+  "claude_calls": 24,
+  "confidence": {
+    "1": 0.95,
+    "2": 0.95,
+    "3": 0.95,
+    "4": 0.95,
+    "5": 0.95,
+    "6": 0.97,
+    "7": 0.85,
+    "8": 0.6,
+    "9": 0.95,
+    "10": 0.7,
+    "11": 0.85,
+    "12": 0.95,
+    "13": 0.95,
+    "14": 0.95,
+    "15": 0.95,
+    "16": 0.95,
+    "17": 0.95,
+    "18": 0.95,
+    "19": 0.95,
+    "20": 0.93,
+    "21": 0.6,
+    "22": 0.93,
+    "23": 0.9,
+    "24": 0.85
+  },
+  "judge": {
+    "on": true,
+    "model": "claude-opus-5-5",
+    "rubric_sha": "c368bdc0a045",
+    "ran_on": [
+      2,
+      6,
+      13
+    ],
+    "good": 3,
+    "bad": [],
+    "errors": [],
+    "cost_usd": 0.0448
+  }
+}

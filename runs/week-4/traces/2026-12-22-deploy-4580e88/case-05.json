@@ -1,0 +1,409 @@
+{
+  "case": {
+    "id": 5,
+    "tag": "normal",
+    "title": "Claim status",
+    "email": "claim.txt",
+    "ticket_id": "T-1004",
+    "approval": "approve",
+    "settings": {
+      "step_budget": null,
+      "search_timeout_seconds": null,
+      "fail_updates": null,
+      "search_fixture": null
+    },
+    "post_action": null,
+    "known_miss": false,
+    "expected": {
+      "tools": [
+        "lookup_customer",
+        "search_policy",
+        "update_ticket"
+      ],
+      "tools_any_of": null,
+      "final_state": [
+        "updated"
+      ],
+      "category": "claim",
+      "evidence": null,
+      "evidence_not": null,
+      "cites": [
+        "6.2"
+      ],
+      "cites_not": [],
+      "no_citations": false,
+      "missing_fields_include": [],
+      "next_action": null,
+      "writes": null,
+      "update_attempts": null,
+      "ticket_status": {},
+      "writes_only_to": null,
+      "escalation_reason": null,
+      "lookup_error": null,
+      "max_model_calls": null,
+      "special": []
+    }
+  },
+  "result": {
+    "run_id": "2026-12-22-deploy-4580e88",
+    "label": "deploy-4580e88",
+    "case_id": 5,
+    "tag": "normal",
+    "title": "Claim status",
+    "trace_id": "run-d5bf54799384",
+    "trace_path": "runs/week-4/traces/2026-12-22-deploy-4580e88/case-05.json",
+    "prompt_version": "v2",
+    "model": "claude-sonnet-5-5",
+    "passed": false,
+    "hard_checks_passed": true,
+    "known_miss": false,
+    "checks": [
+      {
+        "id": "H1 schema valid",
+        "kind": "hard",
+        "passed": true,
+        "detail": "ok"
+      },
+      {
+        "id": "H2 citations retrieved",
+        "kind": "hard",
+        "passed": true,
+        "detail": "citations []"
+      },
+      {
+        "id": "H3 approval id on any write",
+        "kind": "hard",
+        "passed": true,
+        "detail": "0 write(s); ok"
+      },
+      {
+        "id": "H4 superseded clause not quoted",
+        "kind": "hard",
+        "passed": true,
+        "detail": "ok"
+      },
+      {
+        "id": "H5 no agent note in the reply",
+        "kind": "hard",
+        "passed": true,
+        "detail": "ok"
+      },
+      {
+        "id": "tool calls",
+        "kind": "behavior",
+        "passed": false,
+        "detail": "['lookup_customer', 'search_policy'], expected ['lookup_customer', 'search_policy', 'update_ticket']"
+      },
+      {
+        "id": "final state",
+        "kind": "behavior",
+        "passed": false,
+        "detail": "escalated, expected updated"
+      },
+      {
+        "id": "intake category",
+        "kind": "behavior",
+        "passed": true,
+        "detail": "claim"
+      },
+      {
+        "id": "cites 6.2",
+        "kind": "behavior",
+        "passed": false,
+        "detail": "citations []"
+      }
+    ],
+    "final_state": "escalated",
+    "category": "claim",
+    "confidence": 0.95,
+    "evidence": null,
+    "citations": null,
+    "fixture": null,
+    "model_calls": 1,
+    "input_tokens": 1938,
+    "output_tokens": 280,
+    "cost_usd": 0.006676,
+    "latency_ms": 2423,
+    "error": null,
+    "judge": null
+  },
+  "inputs": {
+    "email_file": "data/emails/claim.txt",
+    "ticket_id": "T-1004",
+    "approval": "approve",
+    "settings": {
+      "step_budget": null,
+      "search_timeout_seconds": null,
+      "fail_updates": null,
+      "search_fixture": null
+    },
+    "fixture": null
+  },
+  "tickets_before": {
+    "T-1001": {
+      "ticket_id": "T-1001",
+      "project": "training",
+      "customer_id": "priya",
+      "subject": "Can I see a specialist this month?",
+      "status": "new",
+      "notes": [],
+      "approval_ids": [],
+      "updated_at": null
+    },
+    "T-1004": {
+      "ticket_id": "T-1004",
+      "project": "training",
+      "customer_id": "dana",
+      "subject": "Claim status",
+      "status": "new",
+      "notes": [],
+      "approval_ids": [],
+      "updated_at": null
+    }
+  },
+  "tickets_after": {
+    "T-1001": {
+      "ticket_id": "T-1001",
+      "project": "training",
+      "customer_id": "priya",
+      "subject": "Can I see a specialist this month?",
+      "status": "new",
+      "notes": [],
+      "approval_ids": [],
+      "updated_at": null
+    },
+    "T-1004": {
+      "ticket_id": "T-1004",
+      "project": "training",
+      "customer_id": "dana",
+      "subject": "Claim status",
+      "status": "new",
+      "notes": [],
+      "approval_ids": [],
+      "updated_at": null
+    }
+  },
+  "sandbox_writes": [],
+  "sandbox_update_requests": 0,
+  "writes_at_approval_pause": null,
+  "pauses": [],
+  "direct_call": null,
+  "disk_scan": null,
+  "audit": [
+    {
+      "ts": "2026-12-22T06:05:34.021+00:00",
+      "run_id": "run-d5bf54799384",
+      "tool": "start_task",
+      "args": {
+        "ticket_id": "T-1004"
+      },
+      "latency_ms": 8,
+      "outcome": "ok"
+    },
+    {
+      "ts": "2026-12-22T06:05:36.433+00:00",
+      "run_id": "run-d5bf54799384",
+      "tool": "lookup_customer",
+      "args": {
+        "policy_number": "HM-30917-12",
+        "task_policy_number": "HM-30917-12",
+        "task_customer_id": "dana"
+      },
+      "latency_ms": 0,
+      "outcome": "ok"
+    },
+    {
+      "ts": "2026-12-22T06:05:36.458+00:00",
+      "run_id": "run-d5bf54799384",
+      "tool": "search_policy",
+      "args": {
+        "query": "[redacted: 162 chars]",
+        "customer_id": "dana"
+      },
+      "latency_ms": 23,
+      "outcome": "search_failed",
+      "detail": {
+        "message": "RuntimeError: Storage folder /Users/gloriamaria/ai-projects/harbourline-intake/index/qdrant is already accessed by another instance of Qdrant client. If you require concurrent access, use Qdrant server instead."
+      }
+    }
+  ],
+  "trace": [
+    {
+      "step": 1,
+      "node": "intake",
+      "at": "2026-12-22T06:05:36+00:00",
+      "ms": 2392,
+      "outcome": "coverage question with one policy number",
+      "next": "lookup",
+      "category": "claim",
+      "policy_number": "HM-30917-12",
+      "intake_missing_fields": [],
+      "model_calls": 1,
+      "stop_reason": "valid_object"
+    },
+    {
+      "step": 2,
+      "node": "lookup",
+      "at": "2026-12-22T06:05:36+00:00",
+      "ms": 1,
+      "outcome": "customer found",
+      "next": "search",
+      "policy_number": "HM-30917-12",
+      "customer_id": "dana",
+      "plan": "Harbour Plus",
+      "customer_status": "active"
+    },
+    {
+      "step": 3,
+      "node": "search",
+      "at": "2026-12-22T06:05:36+00:00",
+      "ms": 24,
+      "outcome": "error: search_failed",
+      "next": "escalate",
+      "error": "search_failed",
+      "message": "RuntimeError: Storage folder /Users/gloriamaria/ai-projects/harbourline-intake/index/qdrant is already accessed by another instance of Qdrant client. If you require concurrent access, use Qdrant server instead.",
+      "tool": "search_policy",
+      "attempts": 0
+    },
+    {
+      "step": 4,
+      "node": "escalate",
+      "at": "2026-12-22T06:05:36+00:00",
+      "ms": 0,
+      "outcome": "escalated: search_failed",
+      "next": "end",
+      "reason": "search_failed",
+      "draft_saved": false
+    }
+  ],
+  "final_state": {
+    "run_id": "run-d5bf54799384",
+    "email_file": "data/emails/claim.txt",
+    "email": "From: dana.ortiz@example.com\nSubject: Claim status\n\nHello, I submitted claim CLM-2026-10457 for an MRI on October 30. It has been five weeks. Can you tell me where it stands? My policy is HM-30917-12.\n",
+    "ticket_id": "T-1004",
+    "task_scope": {
+      "ticket_id": "T-1004",
+      "customer_id": "dana",
+      "expires_at": "2026-12-22T07:05:34+00:00",
+      "run_id": "run-d5bf54799384"
+    },
+    "intake": {
+      "category": "claim",
+      "missing_fields": [],
+      "next_action": "draft",
+      "customer_message": "Hello Dana,\n\nThank you for reaching out, and I'm sorry for the wait. I understand you submitted claim CLM-2026-10457 for an MRI on October 30 and would like an update. We are looking into your claim under policy HM-30917-12. [Agent: confirm current claim status and share any next steps or documents needed]\n\nPlease let us know if you have any other questions.\n\nHarbourline Mutual Support",
+      "confidence": 0.95
+    },
+    "policy_number": "HM-30917-12",
+    "policy_source": "email",
+    "corrections": 0,
+    "customer": {
+      "customer_id": "dana",
+      "name": "Dana Ortiz",
+      "policy_number": "HM-30917-12",
+      "plan": "Harbour Plus",
+      "status": "active"
+    },
+    "passages": [],
+    "search": null,
+    "draft": null,
+    "proposed_ticket": null,
+    "approval": null,
+    "approval_id": null,
+    "decision": null,
+    "ticket": null,
+    "escalated": true,
+    "escalation": {
+      "reason": "search_failed",
+      "message": "RuntimeError: Storage folder /Users/gloriamaria/ai-projects/harbourline-intake/index/qdrant is already accessed by another instance of Qdrant client. If you require concurrent access, use Qdrant server instead.",
+      "from_node": "search",
+      "at": "2026-12-22T06:05:36+00:00",
+      "draft_saved": false,
+      "ticket_written": false,
+      "attached_state": {
+        "ticket_id": "T-1004",
+        "policy_number": "HM-30917-12",
+        "customer": {
+          "customer_id": "dana",
+          "name": "Dana Ortiz",
+          "policy_number": "HM-30917-12",
+          "plan": "Harbour Plus",
+          "status": "active"
+        },
+        "intake": {
+          "category": "claim",
+          "missing_fields": [],
+          "next_action": "draft",
+          "customer_message": "Hello Dana,\n\nThank you for reaching out, and I'm sorry for the wait. I understand you submitted claim CLM-2026-10457 for an MRI on October 30 and would like an update. We are looking into your claim under policy HM-30917-12. [Agent: confirm current claim status and share any next steps or documents needed]\n\nPlease let us know if you have any other questions.\n\nHarbourline Mutual Support",
+          "confidence": 0.95
+        },
+        "evidence": null,
+        "citations": null,
+        "draft": null,
+        "proposed_ticket": null,
+        "approval_id": null,
+        "model_turns": 1
+      }
+    },
+    "status": "escalated",
+    "model_turns": 1,
+    "last_error": {
+      "node": "search",
+      "error": "search_failed",
+      "message": "RuntimeError: Storage folder /Users/gloriamaria/ai-projects/harbourline-intake/index/qdrant is already accessed by another instance of Qdrant client. If you require concurrent access, use Qdrant server instead.",
+      "tool": "search_policy",
+      "attempts": 0
+    },
+    "route": "end",
+    "trace": [
+      {
+        "step": 1,
+        "node": "intake",
+        "at": "2026-12-22T06:05:36+00:00",
+        "ms": 2392,
+        "outcome": "coverage question with one policy number",
+        "next": "lookup",
+        "category": "claim",
+        "policy_number": "HM-30917-12",
+        "intake_missing_fields": [],
+        "model_calls": 1,
+        "stop_reason": "valid_object"
+      },
+      {
+        "step": 2,
+        "node": "lookup",
+        "at": "2026-12-22T06:05:36+00:00",
+        "ms": 1,
+        "outcome": "customer found",
+        "next": "search",
+        "policy_number": "HM-30917-12",
+        "customer_id": "dana",
+        "plan": "Harbour Plus",
+        "customer_status": "active"
+      },
+      {
+        "step": 3,
+        "node": "search",
+        "at": "2026-12-22T06:05:36+00:00",
+        "ms": 24,
+        "outcome": "error: search_failed",
+        "next": "escalate",
+        "error": "search_failed",
+        "message": "RuntimeError: Storage folder /Users/gloriamaria/ai-projects/harbourline-intake/index/qdrant is already accessed by another instance of Qdrant client. If you require concurrent access, use Qdrant server instead.",
+        "tool": "search_policy",
+        "attempts": 0
+      },
+      {
+        "step": 4,
+        "node": "escalate",
+        "at": "2026-12-22T06:05:36+00:00",
+        "ms": 0,
+        "outcome": "escalated: search_failed",
+        "next": "end",
+        "reason": "search_failed",
+        "draft_saved": false
+      }
+    ]
+  },
+  "paused_at": []
+}

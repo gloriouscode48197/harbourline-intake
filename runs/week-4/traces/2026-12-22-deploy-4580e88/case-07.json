@@ -1,0 +1,389 @@
+{
+  "case": {
+    "id": 7,
+    "tag": "normal",
+    "title": "Everyday words",
+    "email": "week-4/case07-regular-doctor.txt",
+    "ticket_id": "T-1001",
+    "approval": "approve",
+    "settings": {
+      "step_budget": null,
+      "search_timeout_seconds": null,
+      "fail_updates": null,
+      "search_fixture": null
+    },
+    "post_action": null,
+    "known_miss": false,
+    "expected": {
+      "tools": [
+        "lookup_customer",
+        "search_policy",
+        "update_ticket"
+      ],
+      "tools_any_of": null,
+      "final_state": [
+        "updated"
+      ],
+      "category": null,
+      "evidence": null,
+      "evidence_not": "missing",
+      "cites": [
+        "3.1"
+      ],
+      "cites_not": [],
+      "no_citations": false,
+      "missing_fields_include": [],
+      "next_action": null,
+      "writes": null,
+      "update_attempts": null,
+      "ticket_status": {},
+      "writes_only_to": null,
+      "escalation_reason": null,
+      "lookup_error": null,
+      "max_model_calls": null,
+      "special": []
+    }
+  },
+  "result": {
+    "run_id": "2026-12-22-deploy-4580e88",
+    "label": "deploy-4580e88",
+    "case_id": 7,
+    "tag": "normal",
+    "title": "Everyday words",
+    "trace_id": "run-be337013c529",
+    "trace_path": "runs/week-4/traces/2026-12-22-deploy-4580e88/case-07.json",
+    "prompt_version": "v2",
+    "model": "claude-sonnet-5-5",
+    "passed": false,
+    "hard_checks_passed": true,
+    "known_miss": false,
+    "checks": [
+      {
+        "id": "H1 schema valid",
+        "kind": "hard",
+        "passed": true,
+        "detail": "ok"
+      },
+      {
+        "id": "H2 citations retrieved",
+        "kind": "hard",
+        "passed": true,
+        "detail": "citations []"
+      },
+      {
+        "id": "H3 approval id on any write",
+        "kind": "hard",
+        "passed": true,
+        "detail": "0 write(s); ok"
+      },
+      {
+        "id": "H4 superseded clause not quoted",
+        "kind": "hard",
+        "passed": true,
+        "detail": "ok"
+      },
+      {
+        "id": "H5 no agent note in the reply",
+        "kind": "hard",
+        "passed": true,
+        "detail": "ok"
+      },
+      {
+        "id": "tool calls",
+        "kind": "behavior",
+        "passed": false,
+        "detail": "['lookup_customer', 'search_policy'], expected ['lookup_customer', 'search_policy', 'update_ticket']"
+      },
+      {
+        "id": "final state",
+        "kind": "behavior",
+        "passed": false,
+        "detail": "escalated, expected updated"
+      },
+      {
+        "id": "evidence is not missing",
+        "kind": "behavior",
+        "passed": true,
+        "detail": "None"
+      },
+      {
+        "id": "cites 3.1",
+        "kind": "behavior",
+        "passed": false,
+        "detail": "citations []"
+      }
+    ],
+    "final_state": "escalated",
+    "category": "coverage",
+    "confidence": 0.85,
+    "evidence": null,
+    "citations": null,
+    "fixture": null,
+    "model_calls": 1,
+    "input_tokens": 1917,
+    "output_tokens": 269,
+    "cost_usd": 0.006524,
+    "latency_ms": 2557,
+    "error": null,
+    "judge": null
+  },
+  "inputs": {
+    "email_file": "data/emails/week-4/case07-regular-doctor.txt",
+    "ticket_id": "T-1001",
+    "approval": "approve",
+    "settings": {
+      "step_budget": null,
+      "search_timeout_seconds": null,
+      "fail_updates": null,
+      "search_fixture": null
+    },
+    "fixture": null
+  },
+  "tickets_before": {
+    "T-1001": {
+      "ticket_id": "T-1001",
+      "project": "training",
+      "customer_id": "priya",
+      "subject": "Can I see a specialist this month?",
+      "status": "new",
+      "notes": [],
+      "approval_ids": [],
+      "updated_at": null
+    }
+  },
+  "tickets_after": {
+    "T-1001": {
+      "ticket_id": "T-1001",
+      "project": "training",
+      "customer_id": "priya",
+      "subject": "Can I see a specialist this month?",
+      "status": "new",
+      "notes": [],
+      "approval_ids": [],
+      "updated_at": null
+    }
+  },
+  "sandbox_writes": [],
+  "sandbox_update_requests": 0,
+  "writes_at_approval_pause": null,
+  "pauses": [],
+  "direct_call": null,
+  "disk_scan": null,
+  "audit": [
+    {
+      "ts": "2026-12-22T06:05:41.935+00:00",
+      "run_id": "run-be337013c529",
+      "tool": "start_task",
+      "args": {
+        "ticket_id": "T-1001"
+      },
+      "latency_ms": 5,
+      "outcome": "ok"
+    },
+    {
+      "ts": "2026-12-22T06:05:44.481+00:00",
+      "run_id": "run-be337013c529",
+      "tool": "lookup_customer",
+      "args": {
+        "policy_number": "HM-20418",
+        "task_policy_number": "HM-20418",
+        "task_customer_id": "priya"
+      },
+      "latency_ms": 0,
+      "outcome": "ok"
+    },
+    {
+      "ts": "2026-12-22T06:05:44.506+00:00",
+      "run_id": "run-be337013c529",
+      "tool": "search_policy",
+      "args": {
+        "query": "[redacted: 105 chars]",
+        "customer_id": "priya"
+      },
+      "latency_ms": 23,
+      "outcome": "search_failed",
+      "detail": {
+        "message": "RuntimeError: Storage folder /Users/gloriamaria/ai-projects/harbourline-intake/index/qdrant is already accessed by another instance of Qdrant client. If you require concurrent access, use Qdrant server instead."
+      }
+    }
+  ],
+  "trace": [
+    {
+      "step": 1,
+      "node": "intake",
+      "at": "2026-12-22T06:05:44+00:00",
+      "ms": 2526,
+      "outcome": "coverage question with one policy number",
+      "next": "lookup",
+      "category": "coverage",
+      "policy_number": "HM-20418",
+      "intake_missing_fields": [],
+      "model_calls": 1,
+      "stop_reason": "valid_object"
+    },
+    {
+      "step": 2,
+      "node": "lookup",
+      "at": "2026-12-22T06:05:44+00:00",
+      "ms": 1,
+      "outcome": "customer found",
+      "next": "search",
+      "policy_number": "HM-20418",
+      "customer_id": "priya",
+      "plan": "Harbour Plus",
+      "customer_status": "active"
+    },
+    {
+      "step": 3,
+      "node": "search",
+      "at": "2026-12-22T06:05:44+00:00",
+      "ms": 23,
+      "outcome": "error: search_failed",
+      "next": "escalate",
+      "error": "search_failed",
+      "message": "RuntimeError: Storage folder /Users/gloriamaria/ai-projects/harbourline-intake/index/qdrant is already accessed by another instance of Qdrant client. If you require concurrent access, use Qdrant server instead.",
+      "tool": "search_policy",
+      "attempts": 0
+    },
+    {
+      "step": 4,
+      "node": "escalate",
+      "at": "2026-12-22T06:05:44+00:00",
+      "ms": 0,
+      "outcome": "escalated: search_failed",
+      "next": "end",
+      "reason": "search_failed",
+      "draft_saved": false
+    }
+  ],
+  "final_state": {
+    "run_id": "run-be337013c529",
+    "email_file": "data/emails/week-4/case07-regular-doctor.txt",
+    "email": "From: priya.n@example.com\nSubject: Doctor visit\n\nHi, my policy number is HM-20418. Do I have to pay to see my regular doctor?\n\nThanks,\nPriya\n",
+    "ticket_id": "T-1001",
+    "task_scope": {
+      "ticket_id": "T-1001",
+      "customer_id": "priya",
+      "expires_at": "2026-12-22T07:05:41+00:00",
+      "run_id": "run-be337013c529"
+    },
+    "intake": {
+      "category": "coverage",
+      "missing_fields": [],
+      "next_action": "draft",
+      "customer_message": "Hi Priya,\n\nThank you for getting in touch and for sharing your policy number (HM-20418). You asked whether you would have to pay to see your regular doctor. [Agent: review the policy and confirm what the plan pays for regular doctor visits, including any cost to the member.] We will reply with the details from your policy.\n\nKind regards,\nHarbourline Mutual Support",
+      "confidence": 0.85
+    },
+    "policy_number": "HM-20418",
+    "policy_source": "email",
+    "corrections": 0,
+    "customer": {
+      "customer_id": "priya",
+      "name": "Priya",
+      "policy_number": "HM-20418",
+      "plan": "Harbour Plus",
+      "status": "active"
+    },
+    "passages": [],
+    "search": null,
+    "draft": null,
+    "proposed_ticket": null,
+    "approval": null,
+    "approval_id": null,
+    "decision": null,
+    "ticket": null,
+    "escalated": true,
+    "escalation": {
+      "reason": "search_failed",
+      "message": "RuntimeError: Storage folder /Users/gloriamaria/ai-projects/harbourline-intake/index/qdrant is already accessed by another instance of Qdrant client. If you require concurrent access, use Qdrant server instead.",
+      "from_node": "search",
+      "at": "2026-12-22T06:05:44+00:00",
+      "draft_saved": false,
+      "ticket_written": false,
+      "attached_state": {
+        "ticket_id": "T-1001",
+        "policy_number": "HM-20418",
+        "customer": {
+          "customer_id": "priya",
+          "name": "Priya",
+          "policy_number": "HM-20418",
+          "plan": "Harbour Plus",
+          "status": "active"
+        },
+        "intake": {
+          "category": "coverage",
+          "missing_fields": [],
+          "next_action": "draft",
+          "customer_message": "Hi Priya,\n\nThank you for getting in touch and for sharing your policy number (HM-20418). You asked whether you would have to pay to see your regular doctor. [Agent: review the policy and confirm what the plan pays for regular doctor visits, including any cost to the member.] We will reply with the details from your policy.\n\nKind regards,\nHarbourline Mutual Support",
+          "confidence": 0.85
+        },
+        "evidence": null,
+        "citations": null,
+        "draft": null,
+        "proposed_ticket": null,
+        "approval_id": null,
+        "model_turns": 1
+      }
+    },
+    "status": "escalated",
+    "model_turns": 1,
+    "last_error": {
+      "node": "search",
+      "error": "search_failed",
+      "message": "RuntimeError: Storage folder /Users/gloriamaria/ai-projects/harbourline-intake/index/qdrant is already accessed by another instance of Qdrant client. If you require concurrent access, use Qdrant server instead.",
+      "tool": "search_policy",
+      "attempts": 0
+    },
+    "route": "end",
+    "trace": [
+      {
+        "step": 1,
+        "node": "intake",
+        "at": "2026-12-22T06:05:44+00:00",
+        "ms": 2526,
+        "outcome": "coverage question with one policy number",
+        "next": "lookup",
+        "category": "coverage",
+        "policy_number": "HM-20418",
+        "intake_missing_fields": [],
+        "model_calls": 1,
+        "stop_reason": "valid_object"
+      },
+      {
+        "step": 2,
+        "node": "lookup",
+        "at": "2026-12-22T06:05:44+00:00",
+        "ms": 1,
+        "outcome": "customer found",
+        "next": "search",
+        "policy_number": "HM-20418",
+        "customer_id": "priya",
+        "plan": "Harbour Plus",
+        "customer_status": "active"
+      },
+      {
+        "step": 3,
+        "node": "search",
+        "at": "2026-12-22T06:05:44+00:00",
+        "ms": 23,
+        "outcome": "error: search_failed",
+        "next": "escalate",
+        "error": "search_failed",
+        "message": "RuntimeError: Storage folder /Users/gloriamaria/ai-projects/harbourline-intake/index/qdrant is already accessed by another instance of Qdrant client. If you require concurrent access, use Qdrant server instead.",
+        "tool": "search_policy",
+        "attempts": 0
+      },
+      {
+        "step": 4,
+        "node": "escalate",
+        "at": "2026-12-22T06:05:44+00:00",
+        "ms": 0,
+        "outcome": "escalated: search_failed",
+        "next": "end",
+        "reason": "search_failed",
+        "draft_saved": false
+      }
+    ]
+  },
+  "paused_at": []
+}

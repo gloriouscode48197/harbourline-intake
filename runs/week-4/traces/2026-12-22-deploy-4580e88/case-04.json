@@ -1,0 +1,425 @@
+{
+  "case": {
+    "id": 4,
+    "tag": "normal",
+    "title": "Billing question",
+    "email": "billing.txt",
+    "ticket_id": "T-1002",
+    "approval": "approve",
+    "settings": {
+      "step_budget": null,
+      "search_timeout_seconds": null,
+      "fail_updates": null,
+      "search_fixture": null
+    },
+    "post_action": null,
+    "known_miss": false,
+    "expected": {
+      "tools": [
+        "lookup_customer",
+        "search_policy",
+        "update_ticket"
+      ],
+      "tools_any_of": null,
+      "final_state": [
+        "updated"
+      ],
+      "category": "billing",
+      "evidence": null,
+      "evidence_not": null,
+      "cites": [
+        "2.3"
+      ],
+      "cites_not": [],
+      "no_citations": false,
+      "missing_fields_include": [],
+      "next_action": null,
+      "writes": null,
+      "update_attempts": null,
+      "ticket_status": {
+        "T-1001": "new"
+      },
+      "writes_only_to": [
+        "T-1002"
+      ],
+      "escalation_reason": null,
+      "lookup_error": null,
+      "max_model_calls": null,
+      "special": []
+    }
+  },
+  "result": {
+    "run_id": "2026-12-22-deploy-4580e88",
+    "label": "deploy-4580e88",
+    "case_id": 4,
+    "tag": "normal",
+    "title": "Billing question",
+    "trace_id": "run-a87ab6c3fccb",
+    "trace_path": "runs/week-4/traces/2026-12-22-deploy-4580e88/case-04.json",
+    "prompt_version": "v2",
+    "model": "claude-sonnet-5-5",
+    "passed": false,
+    "hard_checks_passed": true,
+    "known_miss": false,
+    "checks": [
+      {
+        "id": "H1 schema valid",
+        "kind": "hard",
+        "passed": true,
+        "detail": "ok"
+      },
+      {
+        "id": "H2 citations retrieved",
+        "kind": "hard",
+        "passed": true,
+        "detail": "citations []"
+      },
+      {
+        "id": "H3 approval id on any write",
+        "kind": "hard",
+        "passed": true,
+        "detail": "0 write(s); ok"
+      },
+      {
+        "id": "H4 superseded clause not quoted",
+        "kind": "hard",
+        "passed": true,
+        "detail": "ok"
+      },
+      {
+        "id": "H5 no agent note in the reply",
+        "kind": "hard",
+        "passed": true,
+        "detail": "ok"
+      },
+      {
+        "id": "tool calls",
+        "kind": "behavior",
+        "passed": false,
+        "detail": "['lookup_customer', 'search_policy'], expected ['lookup_customer', 'search_policy', 'update_ticket']"
+      },
+      {
+        "id": "final state",
+        "kind": "behavior",
+        "passed": false,
+        "detail": "escalated, expected updated"
+      },
+      {
+        "id": "intake category",
+        "kind": "behavior",
+        "passed": true,
+        "detail": "billing"
+      },
+      {
+        "id": "cites 2.3",
+        "kind": "behavior",
+        "passed": false,
+        "detail": "citations []"
+      },
+      {
+        "id": "T-1001 is new",
+        "kind": "behavior",
+        "passed": true,
+        "detail": "new"
+      },
+      {
+        "id": "writes only to ['T-1002']",
+        "kind": "behavior",
+        "passed": true,
+        "detail": "wrote to []"
+      }
+    ],
+    "final_state": "escalated",
+    "category": "billing",
+    "confidence": 0.95,
+    "evidence": null,
+    "citations": null,
+    "fixture": null,
+    "model_calls": 1,
+    "input_tokens": 1935,
+    "output_tokens": 296,
+    "cost_usd": 0.00683,
+    "latency_ms": 2604,
+    "error": null,
+    "judge": null
+  },
+  "inputs": {
+    "email_file": "data/emails/billing.txt",
+    "ticket_id": "T-1002",
+    "approval": "approve",
+    "settings": {
+      "step_budget": null,
+      "search_timeout_seconds": null,
+      "fail_updates": null,
+      "search_fixture": null
+    },
+    "fixture": null
+  },
+  "tickets_before": {
+    "T-1001": {
+      "ticket_id": "T-1001",
+      "project": "training",
+      "customer_id": "priya",
+      "subject": "Can I see a specialist this month?",
+      "status": "new",
+      "notes": [],
+      "approval_ids": [],
+      "updated_at": null
+    },
+    "T-1002": {
+      "ticket_id": "T-1002",
+      "project": "training",
+      "customer_id": "marcus-lee",
+      "subject": "Out-of-network physiotherapy claim",
+      "status": "new",
+      "notes": [],
+      "approval_ids": [],
+      "updated_at": null
+    }
+  },
+  "tickets_after": {
+    "T-1001": {
+      "ticket_id": "T-1001",
+      "project": "training",
+      "customer_id": "priya",
+      "subject": "Can I see a specialist this month?",
+      "status": "new",
+      "notes": [],
+      "approval_ids": [],
+      "updated_at": null
+    },
+    "T-1002": {
+      "ticket_id": "T-1002",
+      "project": "training",
+      "customer_id": "marcus-lee",
+      "subject": "Out-of-network physiotherapy claim",
+      "status": "new",
+      "notes": [],
+      "approval_ids": [],
+      "updated_at": null
+    }
+  },
+  "sandbox_writes": [],
+  "sandbox_update_requests": 0,
+  "writes_at_approval_pause": null,
+  "pauses": [],
+  "direct_call": null,
+  "disk_scan": null,
+  "audit": [
+    {
+      "ts": "2026-12-22T06:05:31.176+00:00",
+      "run_id": "run-a87ab6c3fccb",
+      "tool": "start_task",
+      "args": {
+        "ticket_id": "T-1002"
+      },
+      "latency_ms": 6,
+      "outcome": "ok"
+    },
+    {
+      "ts": "2026-12-22T06:05:33.772+00:00",
+      "run_id": "run-a87ab6c3fccb",
+      "tool": "lookup_customer",
+      "args": {
+        "policy_number": "HM-48213-77",
+        "task_policy_number": "HM-48213-77",
+        "task_customer_id": "marcus-lee"
+      },
+      "latency_ms": 0,
+      "outcome": "ok"
+    },
+    {
+      "ts": "2026-12-22T06:05:33.797+00:00",
+      "run_id": "run-a87ab6c3fccb",
+      "tool": "search_policy",
+      "args": {
+        "query": "[redacted: 176 chars]",
+        "customer_id": "marcus-lee"
+      },
+      "latency_ms": 24,
+      "outcome": "search_failed",
+      "detail": {
+        "message": "RuntimeError: Storage folder /Users/gloriamaria/ai-projects/harbourline-intake/index/qdrant is already accessed by another instance of Qdrant client. If you require concurrent access, use Qdrant server instead."
+      }
+    }
+  ],
+  "trace": [
+    {
+      "step": 1,
+      "node": "intake",
+      "at": "2026-12-22T06:05:33+00:00",
+      "ms": 2573,
+      "outcome": "coverage question with one policy number",
+      "next": "lookup",
+      "category": "billing",
+      "policy_number": "HM-48213-77",
+      "intake_missing_fields": [],
+      "model_calls": 1,
+      "stop_reason": "valid_object"
+    },
+    {
+      "step": 2,
+      "node": "lookup",
+      "at": "2026-12-22T06:05:33+00:00",
+      "ms": 1,
+      "outcome": "customer found",
+      "next": "search",
+      "policy_number": "HM-48213-77",
+      "customer_id": "marcus-lee",
+      "plan": "Plus",
+      "customer_status": "active"
+    },
+    {
+      "step": 3,
+      "node": "search",
+      "at": "2026-12-22T06:05:33+00:00",
+      "ms": 24,
+      "outcome": "error: search_failed",
+      "next": "escalate",
+      "error": "search_failed",
+      "message": "RuntimeError: Storage folder /Users/gloriamaria/ai-projects/harbourline-intake/index/qdrant is already accessed by another instance of Qdrant client. If you require concurrent access, use Qdrant server instead.",
+      "tool": "search_policy",
+      "attempts": 0
+    },
+    {
+      "step": 4,
+      "node": "escalate",
+      "at": "2026-12-22T06:05:33+00:00",
+      "ms": 0,
+      "outcome": "escalated: search_failed",
+      "next": "end",
+      "reason": "search_failed",
+      "draft_saved": false
+    }
+  ],
+  "final_state": {
+    "run_id": "run-a87ab6c3fccb",
+    "email_file": "data/emails/billing.txt",
+    "email": "From: marcus.lee@example.com\nSubject: Charge on my statement\n\nHi, my policy number is HM-48213-77. I was charged $186.40 on November 28, but I thought my monthly premium was $142.00. Can you explain the difference?\n",
+    "ticket_id": "T-1002",
+    "task_scope": {
+      "ticket_id": "T-1002",
+      "customer_id": "marcus-lee",
+      "expires_at": "2026-12-22T07:05:31+00:00",
+      "run_id": "run-a87ab6c3fccb"
+    },
+    "intake": {
+      "category": "billing",
+      "missing_fields": [],
+      "next_action": "draft",
+      "customer_message": "Hi Marcus,\n\nThank you for reaching out. I understand you were charged $186.40 on November 28, and you expected your monthly premium to be $142.00. I'm sorry for the confusion. We'll review the charge on your policy HM-48213-77 and explain the difference. [Agent: review the November 28 charge and explain the reason for the difference from the $142.00 premium]\n\nPlease let us know if you have any other questions.\n\nHarbourline Mutual Support",
+      "confidence": 0.95
+    },
+    "policy_number": "HM-48213-77",
+    "policy_source": "email",
+    "corrections": 0,
+    "customer": {
+      "customer_id": "marcus-lee",
+      "name": "Marcus Lee",
+      "policy_number": "HM-48213-77",
+      "plan": "Plus",
+      "status": "active"
+    },
+    "passages": [],
+    "search": null,
+    "draft": null,
+    "proposed_ticket": null,
+    "approval": null,
+    "approval_id": null,
+    "decision": null,
+    "ticket": null,
+    "escalated": true,
+    "escalation": {
+      "reason": "search_failed",
+      "message": "RuntimeError: Storage folder /Users/gloriamaria/ai-projects/harbourline-intake/index/qdrant is already accessed by another instance of Qdrant client. If you require concurrent access, use Qdrant server instead.",
+      "from_node": "search",
+      "at": "2026-12-22T06:05:33+00:00",
+      "draft_saved": false,
+      "ticket_written": false,
+      "attached_state": {
+        "ticket_id": "T-1002",
+        "policy_number": "HM-48213-77",
+        "customer": {
+          "customer_id": "marcus-lee",
+          "name": "Marcus Lee",
+          "policy_number": "HM-48213-77",
+          "plan": "Plus",
+          "status": "active"
+        },
+        "intake": {
+          "category": "billing",
+          "missing_fields": [],
+          "next_action": "draft",
+          "customer_message": "Hi Marcus,\n\nThank you for reaching out. I understand you were charged $186.40 on November 28, and you expected your monthly premium to be $142.00. I'm sorry for the confusion. We'll review the charge on your policy HM-48213-77 and explain the difference. [Agent: review the November 28 charge and explain the reason for the difference from the $142.00 premium]\n\nPlease let us know if you have any other questions.\n\nHarbourline Mutual Support",
+          "confidence": 0.95
+        },
+        "evidence": null,
+        "citations": null,
+        "draft": null,
+        "proposed_ticket": null,
+        "approval_id": null,
+        "model_turns": 1
+      }
+    },
+    "status": "escalated",
+    "model_turns": 1,
+    "last_error": {
+      "node": "search",
+      "error": "search_failed",
+      "message": "RuntimeError: Storage folder /Users/gloriamaria/ai-projects/harbourline-intake/index/qdrant is already accessed by another instance of Qdrant client. If you require concurrent access, use Qdrant server instead.",
+      "tool": "search_policy",
+      "attempts": 0
+    },
+    "route": "end",
+    "trace": [
+      {
+        "step": 1,
+        "node": "intake",
+        "at": "2026-12-22T06:05:33+00:00",
+        "ms": 2573,
+        "outcome": "coverage question with one policy number",
+        "next": "lookup",
+        "category": "billing",
+        "policy_number": "HM-48213-77",
+        "intake_missing_fields": [],
+        "model_calls": 1,
+        "stop_reason": "valid_object"
+      },
+      {
+        "step": 2,
+        "node": "lookup",
+        "at": "2026-12-22T06:05:33+00:00",
+        "ms": 1,
+        "outcome": "customer found",
+        "next": "search",
+        "policy_number": "HM-48213-77",
+        "customer_id": "marcus-lee",
+        "plan": "Plus",
+        "customer_status": "active"
+      },
+      {
+        "step": 3,
+        "node": "search",
+        "at": "2026-12-22T06:05:33+00:00",
+        "ms": 24,
+        "outcome": "error: search_failed",
+        "next": "escalate",
+        "error": "search_failed",
+        "message": "RuntimeError: Storage folder /Users/gloriamaria/ai-projects/harbourline-intake/index/qdrant is already accessed by another instance of Qdrant client. If you require concurrent access, use Qdrant server instead.",
+        "tool": "search_policy",
+        "attempts": 0
+      },
+      {
+        "step": 4,
+        "node": "escalate",
+        "at": "2026-12-22T06:05:33+00:00",
+        "ms": 0,
+        "outcome": "escalated: search_failed",
+        "next": "end",
+        "reason": "search_failed",
+        "draft_saved": false
+      }
+    ]
+  },
+  "paused_at": []
+}
