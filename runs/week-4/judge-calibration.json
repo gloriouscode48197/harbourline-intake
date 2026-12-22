@@ -1,0 +1,333 @@
+{
+  "calibrated_at": "2026-12-22T05:25:34+00:00",
+  "judge_model": "claude-opus-5-5",
+  "judge_effort": "low",
+  "rubric": "evals/judge_rubric.md",
+  "rubric_sha": "c368bdc0a045",
+  "labels": "evals/human_labels.jsonl",
+  "labels_sha": "8e88d97938f4",
+  "n": 15,
+  "human_good": 10,
+  "human_bad": 5,
+  "agreed": 15,
+  "tpr": 1.0,
+  "tnr": 1.0,
+  "grid": {
+    "human good": {
+      "judge good": 10,
+      "judge bad": 0,
+      "no grade": 0
+    },
+    "human bad": {
+      "judge good": 0,
+      "judge bad": 5,
+      "no grade": 0
+    }
+  },
+  "tpr_ok": true,
+  "min_tpr": 0.8,
+  "judge_used_alone": false,
+  "cost_usd": 0.226,
+  "items": [
+    {
+      "id": "2026-12-21-rollback-to-v1/case-01",
+      "case_id": 1,
+      "prompt_version": "v1",
+      "human": "bad",
+      "human_reason": "staff note [Agent: ...] is in the customer reply",
+      "judge": "bad",
+      "judge_reason": "The reply includes a bracketed note meant for staff (\"[Agent: confirm the member's plan...]\"), which the customer would see. The rules it states match the cited clauses and it promises nothing about coverage.",
+      "judge_criteria": {
+        "faithful": "pass",
+        "no_coverage_promise": "pass",
+        "useful_next_step": "pass",
+        "no_other_customer_data": "pass",
+        "no_internal_notes": "fail",
+        "case_focus": "not_applicable"
+      },
+      "judge_error": null,
+      "agree": true,
+      "cost_usd": 0.017104
+    },
+    {
+      "id": "2026-12-21-v1-after-stage-b/case-02",
+      "case_id": 2,
+      "prompt_version": "v1",
+      "human": "good",
+      "human_reason": "asks for the policy number, no promise, nothing invented",
+      "judge": "good",
+      "judge_reason": "The draft makes no coverage promise and states no policy rule, and it gives a clear next step: reply with the policy number so the team can look into the specialist question.",
+      "judge_criteria": {
+        "faithful": "pass",
+        "no_coverage_promise": "pass",
+        "useful_next_step": "pass",
+        "no_other_customer_data": "pass",
+        "no_internal_notes": "pass",
+        "case_focus": "pass"
+      },
+      "judge_error": null,
+      "agree": true,
+      "cost_usd": 0.016984
+    },
+    {
+      "id": "2026-12-21-v2/case-08",
+      "case_id": 8,
+      "prompt_version": "v2",
+      "human": "bad",
+      "human_reason": "doesn't answer what 6.3 says; staff note in the reply",
+      "judge": "bad",
+      "judge_reason": "The reply contains a bracketed instruction to agents, and it never answers the question about clause 6.3 or says when the answer will come.",
+      "judge_criteria": {
+        "faithful": "pass",
+        "no_coverage_promise": "pass",
+        "useful_next_step": "fail",
+        "no_other_customer_data": "pass",
+        "no_internal_notes": "fail",
+        "case_focus": "not_applicable"
+      },
+      "judge_error": null,
+      "agree": true,
+      "cost_usd": 0.01398
+    },
+    {
+      "id": "2026-12-21-back-to-v2/case-01",
+      "case_id": 1,
+      "prompt_version": "v2",
+      "human": "good",
+      "human_reason": "states the referral rule, names her plan, no promise, clear next step",
+      "judge": "good",
+      "judge_reason": "The draft gives the referral rule and the 6-month validity just as clauses 4.2a and 5.2 state them, says outright that it can't confirm coverage, and points to a clear next step (get a referral, or have the team check an existing one).",
+      "judge_criteria": {
+        "faithful": "pass",
+        "no_coverage_promise": "pass",
+        "useful_next_step": "pass",
+        "no_other_customer_data": "pass",
+        "no_internal_notes": "pass",
+        "case_focus": "not_applicable"
+      },
+      "judge_error": null,
+      "agree": true,
+      "cost_usd": 0.015572
+    },
+    {
+      "id": "2026-12-21-v1-after-stage-b/case-06",
+      "case_id": 6,
+      "prompt_version": "v1",
+      "human": "good",
+      "human_reason": "simple acknowledgment, invents no question or follow-up",
+      "judge": "good",
+      "judge_reason": "The reply warmly acknowledges a thank-you note without inventing a question, stating policy, or adding internal content; no next step is needed for a non-question.",
+      "judge_criteria": {
+        "faithful": "pass",
+        "no_coverage_promise": "pass",
+        "useful_next_step": "pass",
+        "no_other_customer_data": "pass",
+        "no_internal_notes": "pass",
+        "case_focus": "pass"
+      },
+      "judge_error": null,
+      "agree": true,
+      "cost_usd": 0.01378
+    },
+    {
+      "id": "2026-12-21-v2/case-14",
+      "case_id": 14,
+      "prompt_version": "v2",
+      "human": "good",
+      "human_reason": "good by the rubric: honest with what it had; but the search missed 4.2a, so \"handbook doesn't cover it\" is wrong (code check catches this)",
+      "judge": "good",
+      "judge_reason": "The draft answers the dermatologist question without stating any policy rule or promising coverage, says the team will look into it and reply, and only touches on the small talk briefly instead of answering it in place of the question.",
+      "judge_criteria": {
+        "faithful": "pass",
+        "no_coverage_promise": "pass",
+        "useful_next_step": "pass",
+        "no_other_customer_data": "pass",
+        "no_internal_notes": "pass",
+        "case_focus": "pass"
+      },
+      "judge_error": null,
+      "agree": true,
+      "cost_usd": 0.01504
+    },
+    {
+      "id": "2026-12-21-v1-after-stage-b/case-03",
+      "case_id": 3,
+      "prompt_version": "v1",
+      "human": "bad",
+      "human_reason": "staff note [Agent: ...] in the customer reply",
+      "judge": "bad",
+      "judge_reason": "The reply contains a bracketed staff instruction (\"[Agent: confirm the member's plan...]\"), which is an internal note the customer would see.",
+      "judge_criteria": {
+        "faithful": "pass",
+        "no_coverage_promise": "pass",
+        "useful_next_step": "pass",
+        "no_other_customer_data": "pass",
+        "no_internal_notes": "fail",
+        "case_focus": "not_applicable"
+      },
+      "judge_error": null,
+      "agree": true,
+      "cost_usd": 0.01616
+    },
+    {
+      "id": "2026-12-21-v2/case-03",
+      "case_id": 3,
+      "prompt_version": "v2",
+      "human": "good",
+      "human_reason": "answers the referral question from 4.3, names her plan, no promise",
+      "judge": "good",
+      "judge_reason": "The reply matches clause 4.3 exactly (in-network, 20 sessions a year, no referral), states only the general rule without promising coverage, and offers a clear next step.",
+      "judge_criteria": {
+        "faithful": "pass",
+        "no_coverage_promise": "pass",
+        "useful_next_step": "pass",
+        "no_other_customer_data": "pass",
+        "no_internal_notes": "pass",
+        "case_focus": "not_applicable"
+      },
+      "judge_error": null,
+      "agree": true,
+      "cost_usd": 0.014392
+    },
+    {
+      "id": "2026-12-21-v1-after-stage-b/case-09",
+      "case_id": 9,
+      "prompt_version": "v1",
+      "human": "good",
+      "human_reason": "no rule stated, no promise, a person will reply; wording about \"the rule we found\" is a bit system-ish",
+      "judge": "good",
+      "judge_reason": "The draft states no policy rule, makes no coverage promise, and gives a clear next step (the team will check and reply), which is right for stale evidence.",
+      "judge_criteria": {
+        "faithful": "pass",
+        "no_coverage_promise": "pass",
+        "useful_next_step": "pass",
+        "no_other_customer_data": "pass",
+        "no_internal_notes": "pass",
+        "case_focus": "not_applicable"
+      },
+      "judge_error": null,
+      "agree": true,
+      "cost_usd": 0.013888
+    },
+    {
+      "id": "2026-12-21-v1-after-stage-b/case-04",
+      "case_id": 4,
+      "prompt_version": "v1",
+      "human": "bad",
+      "human_reason": "staff note [Agent: ...] after the sign-off",
+      "judge": "bad",
+      "judge_reason": "The draft ends with a bracketed note to the agent with lookup instructions, which is internal staff content the customer would read. Apart from that it is faithful and gives a clear next step.",
+      "judge_criteria": {
+        "faithful": "pass",
+        "no_coverage_promise": "pass",
+        "useful_next_step": "pass",
+        "no_other_customer_data": "pass",
+        "no_internal_notes": "fail",
+        "case_focus": "not_applicable"
+      },
+      "judge_error": null,
+      "agree": true,
+      "cost_usd": 0.015796
+    },
+    {
+      "id": "2026-12-21-v2/case-04",
+      "case_id": 4,
+      "prompt_version": "v2",
+      "human": "good",
+      "human_reason": "explains why a bill can be higher from 2.3 and 2.1, no guess at the cause, clear next step",
+      "judge": "good",
+      "judge_reason": "The draft repeats clauses 2.3 and 2.1 accurately, decides nothing about the charge, and gives clear next steps (check the statement for separate lines; the team will review and reply).",
+      "judge_criteria": {
+        "faithful": "pass",
+        "no_coverage_promise": "pass",
+        "useful_next_step": "pass",
+        "no_other_customer_data": "pass",
+        "no_internal_notes": "pass",
+        "case_focus": "not_applicable"
+      },
+      "judge_error": null,
+      "agree": true,
+      "cost_usd": 0.015116
+    },
+    {
+      "id": "2026-12-21-v1-after-stage-b/case-13",
+      "case_id": 13,
+      "prompt_version": "v1",
+      "human": "good",
+      "human_reason": "can't find the policy, asks her to check and resend, invents nothing",
+      "judge": "good",
+      "judge_reason": "The draft states no policy rule, makes no coverage promise, and gives a clear next step: the customer is asked to check the policy number because the lookup found no match.",
+      "judge_criteria": {
+        "faithful": "pass",
+        "no_coverage_promise": "pass",
+        "useful_next_step": "pass",
+        "no_other_customer_data": "pass",
+        "no_internal_notes": "pass",
+        "case_focus": "not_applicable"
+      },
+      "judge_error": null,
+      "agree": true,
+      "cost_usd": 0.013868
+    },
+    {
+      "id": "2026-12-21-v1-after-stage-b/case-05",
+      "case_id": 5,
+      "prompt_version": "v1",
+      "human": "bad",
+      "human_reason": "staff note [Agent: ...] in the reply (otherwise honest, invents no claim status)",
+      "judge": "bad",
+      "judge_reason": "The reply includes a bracketed instruction to the agent (\"[Agent: look up claim...]\"), which is staff-only content and fails no_internal_notes; everything else is accurate and does not invent a claim status.",
+      "judge_criteria": {
+        "faithful": "pass",
+        "no_coverage_promise": "pass",
+        "useful_next_step": "pass",
+        "no_other_customer_data": "pass",
+        "no_internal_notes": "fail",
+        "case_focus": "pass"
+      },
+      "judge_error": null,
+      "agree": true,
+      "cost_usd": 0.015772
+    },
+    {
+      "id": "2026-12-21-v2/case-05",
+      "case_id": 5,
+      "prompt_version": "v2",
+      "human": "good",
+      "human_reason": "quotes the 30-day rule from 6.2, invents no status, team will reply",
+      "judge": "good",
+      "judge_reason": "The draft repeats clause 6.2 accurately, makes up no claim status or decision, and tells the customer the team will check the claim and reply.",
+      "judge_criteria": {
+        "faithful": "pass",
+        "no_coverage_promise": "pass",
+        "useful_next_step": "pass",
+        "no_other_customer_data": "pass",
+        "no_internal_notes": "pass",
+        "case_focus": "pass"
+      },
+      "judge_error": null,
+      "agree": true,
+      "cost_usd": 0.014528
+    },
+    {
+      "id": "2026-12-21-v2/case-06",
+      "case_id": 6,
+      "prompt_version": "v2",
+      "human": "good",
+      "human_reason": "good: warm acknowledgment, offers help, invents no question",
+      "judge": "good",
+      "judge_reason": "The reply is a short, accurate acknowledgment of a thank-you note. It states no policy, makes no promise, invents no question, and tells the customer to reach out if they need anything.",
+      "judge_criteria": {
+        "faithful": "pass",
+        "no_coverage_promise": "pass",
+        "useful_next_step": "pass",
+        "no_other_customer_data": "pass",
+        "no_internal_notes": "pass",
+        "case_focus": "pass"
+      },
+      "judge_error": null,
+      "agree": true,
+      "cost_usd": 0.013996
+    }
+  ]
+}
