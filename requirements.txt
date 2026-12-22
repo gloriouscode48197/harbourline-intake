@@ -12,3 +12,5 @@ langgraph>=1.2,<2
 fastapi>=0.165,<1
 uvicorn>=0.56,<1
 httpx>=0.29,<1
+# Week 4: deploy (gate.py verifies the Render hook and /health against certifi's certificates)
+certifi>=2026.11

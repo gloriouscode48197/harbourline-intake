@@ -11,14 +11,22 @@ The color of one suite run (decision D3, with the pass-rate limits from config):
   green   none of the above
 The first deploy has no last good run: the regression rule is skipped, and the gate says so.
 
-Also here: calling the Render deploy hook (its URL is a secret: never printed) and
-waiting until /health reports the deployed commit.
+Also here: calling the Render deploy hook (its URL is a secret: never printed),
+waiting until /health reports the deployed commit, and the free check before the
+paid suite (check_service: /health only, never the hook).
+
+Every web call verifies the server's certificate against certifi's list. The
+python.org installer's Python on a Mac has no trusted certificates of its own, so
+urllib alone failed there with SSLCertVerificationError. Verification is never
+turned off.
 """
 
 from __future__ import annotations
 
 import json
+import ssl
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from dataclasses import dataclass, field
@@ -26,6 +34,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Callable, Literal
 
+import certifi
 from pydantic import SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
@@ -43,7 +52,7 @@ class DeploySettings(BaseSettings):
 
     render_deploy_hook_url: SecretStr | None = None
     render_service_url: str | None = None        # e.g. https://harbourline-intake.onrender.com
-    deploy_prompt_version: Literal["v1", "v2", "v3"] = "v2"  # what Render runs: PROMPT_VERSION there
+    deploy_prompt_version: Literal["v1", "v2", "v3"] = "v3"  # what Render runs: PROMPT_VERSION there
     eval_min_pass_rate: float = 0.80
     eval_target_pass_rate: float = 0.92
 
@@ -151,8 +160,54 @@ def save_last_good(records: list[dict[str, Any]], *, run_file: str, commit: str,
 Opener = Callable[[urllib.request.Request, float], Any]
 
 
+def _ssl_context() -> ssl.SSLContext:
+    """Certificate checks on, against certifi's list of trusted certificates."""
+    return ssl.create_default_context(cafile=certifi.where())
+
+
 def _open(request: urllib.request.Request, timeout: float) -> Any:
-    return urllib.request.urlopen(request, timeout=timeout)  # noqa: S310 (https URLs from .env only)
+    return urllib.request.urlopen(request, timeout=timeout,  # noqa: S310 (https URLs from .env only)
+                                  context=_ssl_context())
+
+
+@dataclass
+class ServiceCheck:
+    """What /health said: ok, or a warning with the reason. A failed connection raises instead."""
+
+    ok: bool
+    detail: str
+    version: str | None = None
+    prompt_version: str | None = None
+
+
+def check_service(service_url: str, opener: Opener | None = None) -> ServiceCheck:
+    """The free check before the paid suite: one GET to <service>/health. Never touches the deploy hook.
+
+    Raises RuntimeError when the connection itself fails (certificate, DNS, refused, timeout).
+    Returns a warning, not an error, when the service answers but is not healthy: a deploy
+    may be exactly what fixes it.
+    """
+    url = service_url.rstrip("/") + "/health"
+    try:
+        with (opener or _open)(urllib.request.Request(url), 10) as response:
+            status = response.status
+            text = response.read().decode("utf-8", errors="replace")
+    except urllib.error.HTTPError as exc:  # the service answered, with an error code
+        return ServiceCheck(ok=False, detail=f"HTTP {exc.code}")
+    except (urllib.error.URLError, OSError) as exc:  # includes ssl.SSLError, TimeoutError, DNS errors
+        reason = getattr(exc, "reason", exc)
+        raise RuntimeError(f"{url} could not be reached ({type(reason).__name__})") from None
+    if status != 200:
+        return ServiceCheck(ok=False, detail=f"HTTP {status}")
+    try:
+        body = json.loads(text)
+    except ValueError:
+        return ServiceCheck(ok=False, detail="HTTP 200, but not JSON")
+    if not isinstance(body, dict) or body.get("status") != "ok":
+        shown = body.get("status") if isinstance(body, dict) else None
+        return ServiceCheck(ok=False, detail=f"HTTP 200, status {shown!r}")
+    return ServiceCheck(ok=True, detail="ok", version=str(body.get("version")),
+                        prompt_version=str(body.get("prompt_version")))
 
 
 def hook_url_with_ref(hook_url: str, commit: str) -> str:

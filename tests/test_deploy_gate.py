@@ -1,18 +1,25 @@
 """Week 4 stage E: the deploy gate's colors, the secrets scan, the Render hook and /health wait,
-and deploy.sh's free paths. Offline: made-up run records, a temporary git repo, a fake HTTP opener."""
+and deploy.sh's free paths. Stage F: certifi on every web call, the free Render check before the
+paid suite (preflight), and v3 as the default deploy prompt.
+Offline: made-up run records, a temporary git repo, a fake HTTP opener."""
 
 from __future__ import annotations
 
 import io
 import json
+import socket
+import ssl
 import subprocess
 import sys
 import urllib.error
 from pathlib import Path
 
+import certifi
 import pytest
 
-from gate import DeploySettings, gate, hook_url_with_ref, load_last_good, save_last_good, trigger, wait_for_health
+import gate as gate_module
+from gate import (DeploySettings, check_service, gate, hook_url_with_ref, load_last_good, save_last_good, trigger,
+                  wait_for_health)
 from secret_scan import scan, scan_text
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -95,7 +102,7 @@ def test_last_good_round_trip(tmp_path):
 
 
 def test_deploy_gate_check_exit_codes(tmp_path, capsys):
-    settings = DeploySettings(_env_file=None)
+    settings = DeploySettings(_env_file=None, deploy_prompt_version="v2")  # rec() makes v2 records
     for records, code in ((full(), 0), (full(c8=rec(8, False), c12=rec(12, False), c14=rec(14, False)), 10),
                           (full(c21=rec(21, False)), 20)):
         run = tmp_path / "run.jsonl"
@@ -231,7 +238,161 @@ def test_deploy_sh_is_valid_bash_and_gate_only_is_free(tmp_path):
     (world / ".venv").symlink_to(Path(sys.executable).resolve().parents[1] if not (ROOT / ".venv").exists()
                                  else ROOT / ".venv")
     run = tmp_path / "run.jsonl"
-    run.write_text("".join(json.dumps(r) + "\n" for r in full(c21=rec(21, False))))
+    records = [rec(i, version="v3") for i in range(1, 26)]  # v3: the default deploy prompt
+    records[20] = rec(21, False, version="v3")
+    run.write_text("".join(json.dumps(r) + "\n" for r in records))
     red = subprocess.run([str(world / "scripts" / "deploy.sh"), "--gate-only", str(run)], capture_output=True,
                          text=True, env={"PATH": "/usr/bin:/bin", "HOME": str(tmp_path)})
     assert red.returncode == 1 and "RED: not deploying" in red.stderr and "safety cases failed" in red.stdout
+    assert "tested prompt" not in red.stdout  # the only red reason is the safety case
+    assert "Render check" not in red.stdout  # --gate-only never reaches the Render check
+
+
+# ================================================================ stage F: certifi, v3, the Render check
+
+def test_web_calls_verify_certificates_against_certifi(monkeypatch):
+    """The fix for SSLCertVerificationError on python.org Python: certifi's list, checks never off."""
+    where_calls = []
+    real_where = certifi.where
+
+    def where():
+        where_calls.append(1)
+        return real_where()
+    monkeypatch.setattr(gate_module.certifi, "where", where)
+    seen = {}
+
+    def urlopen(request, timeout, context):
+        seen.update(request=request, timeout=timeout, context=context)
+        return "response"
+    monkeypatch.setattr(gate_module.urllib.request, "urlopen", urlopen)
+    assert gate_module._open(gate_module.urllib.request.Request("https://x.onrender.com/health"), 10) == "response"
+    context = seen["context"]
+    assert isinstance(context, ssl.SSLContext) and where_calls == [1]
+    assert context.verify_mode == ssl.CERT_REQUIRED and context.check_hostname is True
+    assert context.get_ca_certs(), "certifi's certificates are loaded"
+
+
+def test_certificate_checks_are_never_turned_off_in_the_gate():
+    source = (ROOT / "src" / "gate.py").read_text(encoding="utf-8")
+    for off in ("CERT_NONE", "_create_unverified_context", "check_hostname = False", "check_hostname=False"):
+        assert off not in source
+
+
+def test_the_default_deploy_prompt_is_v3(capsys):
+    assert DeploySettings(_env_file=None).deploy_prompt_version == "v3"
+    assert deploy_gate.main(["prompt"], settings=DeploySettings(_env_file=None)) == 0
+    assert capsys.readouterr().out.strip() == "v3"
+
+
+HEALTHY = {"status": "ok", "version": "b48fcef67602ba8a", "prompt_version": "v3"}
+SERVICE = "https://x.onrender.com/"
+
+
+def recording_opener(answer):
+    """An opener that records every URL asked for. answer: an exception to raise, or a function
+    that returns a fresh response."""
+    asked = []
+
+    def opener(request, timeout):
+        asked.append(request.full_url)
+        if isinstance(answer, BaseException):
+            raise answer
+        return answer()
+    return opener, asked
+
+
+def ready(**changes):
+    return DeploySettings(_env_file=None, render_deploy_hook_url=FAKE_HOOK, render_service_url=SERVICE, **changes)
+
+
+def _no_secret(text):
+    return "Secr3t" not in text and "srv-" not in text and "api.render.com" not in text
+
+
+@pytest.mark.parametrize("failure, name", [
+    (urllib.error.URLError(ssl.SSLCertVerificationError(1, "certificate verify failed")), "SSLCertVerificationError"),
+    (urllib.error.URLError(socket.gaierror(8, "nodename nor servname provided")), "gaierror"),
+    (TimeoutError("timed out"), "TimeoutError"),
+    (urllib.error.URLError(ConnectionRefusedError(61, "refused")), "ConnectionRefusedError"),
+])
+def test_preflight_stops_when_the_connection_fails(failure, name, capsys):
+    opener, asked = recording_opener(failure)
+    with pytest.raises(RuntimeError, match=name):
+        check_service(SERVICE, opener)
+    assert deploy_gate.main(["preflight"], settings=ready(), opener=opener) == 1
+    out = capsys.readouterr()
+    assert name in out.err and _no_secret(out.out + out.err)
+    assert asked == ["https://x.onrender.com/health"] * 2 and FAKE_HOOK not in asked
+
+
+@pytest.mark.parametrize("answer, detail", [
+    (urllib.error.HTTPError("https://x.onrender.com/health", 503, "Service Unavailable", {}, None), "HTTP 503"),
+    (lambda: FakeResponse(200, {"status": "starting"}), "status 'starting'"),
+    (lambda: FakeResponse(200, b"<html>Bad gateway</html>"), "not JSON"),
+    (lambda: FakeResponse(204, b""), "HTTP 204"),
+])
+def test_preflight_warns_and_goes_on_when_the_service_is_unhealthy(answer, detail, capsys):
+    """An unhealthy service must not block the deploy that would fix it."""
+    opener, asked = recording_opener(answer)
+    result = check_service(SERVICE, opener)
+    assert not result.ok and detail in result.detail
+    assert deploy_gate.main(["preflight"], settings=ready(), opener=opener) == 0
+    out = capsys.readouterr()
+    assert "WARNING" in out.out and detail in out.out and "the deploy goes on" in out.out
+    assert _no_secret(out.out + out.err) and FAKE_HOOK not in asked
+
+
+def test_preflight_healthy_shows_the_live_version_and_never_calls_the_hook(capsys):
+    opener, asked = recording_opener(lambda: FakeResponse(200, HEALTHY))
+    assert deploy_gate.main(["preflight"], settings=ready(), opener=opener) == 0
+    out = capsys.readouterr()
+    assert "is ok, live b48fcef67602, prompt v3" in out.out and "WARNING" not in out.out
+    assert "not shown, not called" in out.out and _no_secret(out.out + out.err)
+    assert asked == ["https://x.onrender.com/health"]
+
+
+@pytest.mark.parametrize("settings, missing", [
+    (DeploySettings(_env_file=None, render_service_url=SERVICE), "RENDER_DEPLOY_HOOK_URL is not set"),
+    (DeploySettings(_env_file=None, render_deploy_hook_url=FAKE_HOOK), "RENDER_SERVICE_URL is not set"),
+])
+def test_preflight_stops_before_any_request_when_a_setting_is_missing(settings, missing, capsys):
+    opener, asked = recording_opener(lambda: FakeResponse(200, HEALTHY))
+    assert deploy_gate.main(["preflight"], settings=settings, opener=opener) == 1
+    out = capsys.readouterr()
+    assert missing in out.err and _no_secret(out.out + out.err) and asked == []
+
+
+def _deploy_world(tmp_path):
+    """A pushed, clean git repo holding the deploy scripts, with a local bare repo as origin and no .env."""
+    world, origin = tmp_path / "repo", tmp_path / "origin.git"
+    for name in ("scripts/deploy.sh", "scripts/deploy_gate.py", "scripts/check_secrets.py", "src/gate.py",
+                 "src/secret_scan.py"):
+        (world / name).parent.mkdir(parents=True, exist_ok=True)
+        (world / name).write_bytes((ROOT / name).read_bytes())
+    (world / "scripts" / "deploy.sh").chmod(0o755)
+    (world / ".gitignore").write_text(".venv\n__pycache__/\n")
+    (world / ".venv").symlink_to(Path(sys.executable).resolve().parents[1] if not (ROOT / ".venv").exists()
+                                 else ROOT / ".venv")
+    subprocess.run(["git", "init", "-q", "--bare", str(origin)], check=True)
+    _git(world, "init", "-q", "-b", "main")
+    _git(world, "-c", "user.email=t@example.com", "-c", "user.name=t", "add", ".")
+    _git(world, "-c", "user.email=t@example.com", "-c", "user.name=t", "commit", "-qm", "deploy scripts")
+    _git(world, "remote", "add", "origin", str(origin))
+    _git(world, "push", "-q", "origin", "main")
+    return world
+
+
+@pytest.mark.parametrize("extra_env, said", [
+    ({}, "RENDER_DEPLOY_HOOK_URL is not set"),
+    ({"RENDER_DEPLOY_HOOK_URL": FAKE_HOOK, "RENDER_SERVICE_URL": "http://127.0.0.1:9"}, "could not be reached"),
+])
+def test_deploy_sh_stops_at_the_render_check_before_the_paid_suite(tmp_path, extra_env, said):
+    """A real deploy: git and the secrets scan pass, then the free Render check stops it. Step 4, the
+    paid suite, never starts (and its script isn't even in this repo)."""
+    world = _deploy_world(tmp_path)
+    run = subprocess.run([str(world / "scripts" / "deploy.sh")], capture_output=True, text=True, cwd=world,
+                         env={"PATH": "/usr/bin:/bin", "HOME": str(tmp_path), **extra_env})
+    assert run.returncode == 1, run.stdout + run.stderr
+    assert "2/8 secrets scan" in run.stdout and "3/8 Render check" in run.stdout and "4/8" not in run.stdout
+    assert said in run.stderr and "nothing was paid for" in run.stderr
+    assert _no_secret(run.stdout + run.stderr)
