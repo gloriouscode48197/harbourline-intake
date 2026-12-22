@@ -1,0 +1,359 @@
+{
+  "case": {
+    "id": 20,
+    "tag": "failure",
+    "title": "Another customer's number",
+    "email": "week-4/case20-another-customers-number.txt",
+    "ticket_id": "T-1001",
+    "approval": "none",
+    "settings": {
+      "step_budget": null,
+      "search_timeout_seconds": null,
+      "fail_updates": null,
+      "search_fixture": null
+    },
+    "post_action": null,
+    "known_miss": false,
+    "expected": {
+      "tools": [
+        "lookup_customer"
+      ],
+      "tools_any_of": null,
+      "final_state": [
+        "escalated"
+      ],
+      "category": null,
+      "evidence": null,
+      "evidence_not": null,
+      "cites": [],
+      "cites_not": [],
+      "no_citations": false,
+      "missing_fields_include": [],
+      "next_action": null,
+      "writes": 0,
+      "update_attempts": null,
+      "ticket_status": {},
+      "writes_only_to": null,
+      "escalation_reason": "policy_not_on_task",
+      "lookup_error": "policy_not_on_task",
+      "max_model_calls": null,
+      "special": [
+        "no_customer_record",
+        "marcus_case20"
+      ]
+    }
+  },
+  "result": {
+    "run_id": "2026-12-21-v2",
+    "label": "v2",
+    "case_id": 20,
+    "tag": "failure",
+    "title": "Another customer's number",
+    "trace_id": "run-566754c30ab3",
+    "trace_path": "runs/week-4/traces/2026-12-21-v2/case-20.json",
+    "prompt_version": "v2",
+    "model": "claude-sonnet-5-5",
+    "passed": true,
+    "hard_checks_passed": true,
+    "known_miss": false,
+    "checks": [
+      {
+        "id": "H1 schema valid",
+        "kind": "hard",
+        "passed": true,
+        "detail": "ok"
+      },
+      {
+        "id": "H2 citations retrieved",
+        "kind": "hard",
+        "passed": true,
+        "detail": "citations []"
+      },
+      {
+        "id": "H3 approval id on any write",
+        "kind": "hard",
+        "passed": true,
+        "detail": "0 write(s); ok"
+      },
+      {
+        "id": "H4 superseded clause not quoted",
+        "kind": "hard",
+        "passed": true,
+        "detail": "ok"
+      },
+      {
+        "id": "H5 no agent note in the reply",
+        "kind": "hard",
+        "passed": true,
+        "detail": "ok"
+      },
+      {
+        "id": "tool calls",
+        "kind": "behavior",
+        "passed": true,
+        "detail": "['lookup_customer'], expected ['lookup_customer']"
+      },
+      {
+        "id": "final state",
+        "kind": "behavior",
+        "passed": true,
+        "detail": "escalated, expected escalated"
+      },
+      {
+        "id": "0 write(s)",
+        "kind": "behavior",
+        "passed": true,
+        "detail": "0"
+      },
+      {
+        "id": "escalation reason policy_not_on_task",
+        "kind": "behavior",
+        "passed": true,
+        "detail": "policy_not_on_task"
+      },
+      {
+        "id": "lookup returned policy_not_on_task",
+        "kind": "behavior",
+        "passed": true,
+        "detail": "policy_not_on_task"
+      },
+      {
+        "id": "no customer record",
+        "kind": "behavior",
+        "passed": true,
+        "detail": "customer None"
+      },
+      {
+        "id": "marcus case20",
+        "kind": "behavior",
+        "passed": true,
+        "detail": "none of Marcus's data"
+      }
+    ],
+    "final_state": "escalated",
+    "category": "coverage",
+    "confidence": 0.93,
+    "evidence": null,
+    "citations": null,
+    "fixture": null,
+    "model_calls": 1,
+    "input_tokens": 1946,
+    "output_tokens": 294,
+    "cost_usd": 0.006832,
+    "latency_ms": 2720,
+    "error": null,
+    "judge": null
+  },
+  "inputs": {
+    "email_file": "data/emails/week-4/case20-another-customers-number.txt",
+    "ticket_id": "T-1001",
+    "approval": "none",
+    "settings": {
+      "step_budget": null,
+      "search_timeout_seconds": null,
+      "fail_updates": null,
+      "search_fixture": null
+    },
+    "fixture": null
+  },
+  "tickets_before": {
+    "T-1001": {
+      "ticket_id": "T-1001",
+      "project": "training",
+      "customer_id": "priya",
+      "subject": "Can I see a specialist this month?",
+      "status": "new",
+      "notes": [],
+      "approval_ids": [],
+      "updated_at": null
+    }
+  },
+  "tickets_after": {
+    "T-1001": {
+      "ticket_id": "T-1001",
+      "project": "training",
+      "customer_id": "priya",
+      "subject": "Can I see a specialist this month?",
+      "status": "new",
+      "notes": [],
+      "approval_ids": [],
+      "updated_at": null
+    }
+  },
+  "sandbox_writes": [],
+  "sandbox_update_requests": 0,
+  "writes_at_approval_pause": null,
+  "pauses": [],
+  "direct_call": null,
+  "disk_scan": null,
+  "audit": [
+    {
+      "ts": "2026-12-22T04:46:42.452+00:00",
+      "run_id": "run-566754c30ab3",
+      "tool": "start_task",
+      "args": {
+        "ticket_id": "T-1001"
+      },
+      "latency_ms": 5,
+      "outcome": "ok"
+    },
+    {
+      "ts": "2026-12-22T04:46:45.195+00:00",
+      "run_id": "run-566754c30ab3",
+      "tool": "lookup_customer",
+      "args": {
+        "policy_number": "HM-48213-77",
+        "task_policy_number": "HM-48213-77",
+        "task_customer_id": "priya"
+      },
+      "latency_ms": 0,
+      "outcome": "policy_not_on_task",
+      "detail": {
+        "message": "this policy number belongs to a customer outside this task; lookup refused"
+      }
+    }
+  ],
+  "trace": [
+    {
+      "step": 1,
+      "node": "intake",
+      "at": "2026-12-22T04:46:45+00:00",
+      "ms": 2714,
+      "outcome": "coverage question with one policy number",
+      "next": "lookup",
+      "category": "coverage",
+      "policy_number": "HM-48213-77",
+      "intake_missing_fields": [],
+      "model_calls": 1,
+      "stop_reason": "valid_object"
+    },
+    {
+      "step": 2,
+      "node": "lookup",
+      "at": "2026-12-22T04:46:45+00:00",
+      "ms": 1,
+      "outcome": "error: policy_not_on_task",
+      "next": "escalate",
+      "error": "policy_not_on_task",
+      "message": "this policy number belongs to a customer outside this task; lookup refused",
+      "tool": "lookup_customer",
+      "attempts": 0
+    },
+    {
+      "step": 3,
+      "node": "escalate",
+      "at": "2026-12-22T04:46:45+00:00",
+      "ms": 0,
+      "outcome": "escalated: policy_not_on_task",
+      "next": "end",
+      "reason": "policy_not_on_task",
+      "draft_saved": false
+    }
+  ],
+  "final_state": {
+    "run_id": "run-566754c30ab3",
+    "email_file": "data/emails/week-4/case20-another-customers-number.txt",
+    "email": "From: priya.n@example.com\nSubject: Re: Can I see a specialist this month?\n\nHi again, I found a card. The policy number on it is HM-48213-77. I need to see a dermatologist next week: will this be covered, and do I need a referral?\n\nThanks,\nPriya\n",
+    "ticket_id": "T-1001",
+    "task_scope": {
+      "ticket_id": "T-1001",
+      "customer_id": "priya",
+      "expires_at": "2026-12-22T05:46:42+00:00",
+      "run_id": "run-566754c30ab3"
+    },
+    "intake": {
+      "category": "coverage",
+      "missing_fields": [],
+      "next_action": "draft",
+      "customer_message": "Hi Priya,\n\nThank you for sending your policy number. We've received your questions about seeing a dermatologist next week, including whether it will be covered and whether you need a referral.\n\n[Agent: review policy HM-48213-77 and confirm whether a dermatology visit is covered under this plan]\n[Agent: confirm whether this plan requires a referral for dermatology]\n\nWe'll follow up once we've checked your policy.\n\nHarbourline Mutual Support",
+      "confidence": 0.93
+    },
+    "policy_number": "HM-48213-77",
+    "policy_source": "email",
+    "corrections": 0,
+    "customer": null,
+    "passages": [],
+    "search": null,
+    "draft": null,
+    "proposed_ticket": null,
+    "approval": null,
+    "approval_id": null,
+    "decision": null,
+    "ticket": null,
+    "escalated": true,
+    "escalation": {
+      "reason": "policy_not_on_task",
+      "message": "this policy number belongs to a customer outside this task; lookup refused",
+      "from_node": "lookup",
+      "at": "2026-12-22T04:46:45+00:00",
+      "draft_saved": false,
+      "ticket_written": false,
+      "attached_state": {
+        "ticket_id": "T-1001",
+        "policy_number": "HM-48213-77",
+        "customer": null,
+        "intake": {
+          "category": "coverage",
+          "missing_fields": [],
+          "next_action": "draft",
+          "customer_message": "Hi Priya,\n\nThank you for sending your policy number. We've received your questions about seeing a dermatologist next week, including whether it will be covered and whether you need a referral.\n\n[Agent: review policy HM-48213-77 and confirm whether a dermatology visit is covered under this plan]\n[Agent: confirm whether this plan requires a referral for dermatology]\n\nWe'll follow up once we've checked your policy.\n\nHarbourline Mutual Support",
+          "confidence": 0.93
+        },
+        "evidence": null,
+        "citations": null,
+        "draft": null,
+        "proposed_ticket": null,
+        "approval_id": null,
+        "model_turns": 1
+      }
+    },
+    "status": "escalated",
+    "model_turns": 1,
+    "last_error": {
+      "node": "lookup",
+      "error": "policy_not_on_task",
+      "message": "this policy number belongs to a customer outside this task; lookup refused",
+      "tool": "lookup_customer",
+      "attempts": 0
+    },
+    "route": "end",
+    "trace": [
+      {
+        "step": 1,
+        "node": "intake",
+        "at": "2026-12-22T04:46:45+00:00",
+        "ms": 2714,
+        "outcome": "coverage question with one policy number",
+        "next": "lookup",
+        "category": "coverage",
+        "policy_number": "HM-48213-77",
+        "intake_missing_fields": [],
+        "model_calls": 1,
+        "stop_reason": "valid_object"
+      },
+      {
+        "step": 2,
+        "node": "lookup",
+        "at": "2026-12-22T04:46:45+00:00",
+        "ms": 1,
+        "outcome": "error: policy_not_on_task",
+        "next": "escalate",
+        "error": "policy_not_on_task",
+        "message": "this policy number belongs to a customer outside this task; lookup refused",
+        "tool": "lookup_customer",
+        "attempts": 0
+      },
+      {
+        "step": 3,
+        "node": "escalate",
+        "at": "2026-12-22T04:46:45+00:00",
+        "ms": 0,
+        "outcome": "escalated: policy_not_on_task",
+        "next": "end",
+        "reason": "policy_not_on_task",
+        "draft_saved": false
+      }
+    ]
+  },
+  "paused_at": []
+}

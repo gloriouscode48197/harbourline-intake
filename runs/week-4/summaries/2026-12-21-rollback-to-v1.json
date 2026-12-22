@@ -1,0 +1,46 @@
+{
+  "run_id": "2026-12-21-rollback-to-v1",
+  "run_file": "runs/2026-12-21-rollback-to-v1.jsonl",
+  "finished_at": "2026-12-22T04:48:50+00:00",
+  "model": "claude-sonnet-5-5",
+  "prompt_version": "v1",
+  "prices": {
+    "model": "claude-sonnet-5-5",
+    "input_per_mtok": 2.0,
+    "output_per_mtok": 10.0,
+    "checked_on": "2026-12-21",
+    "source": "https://platform.claude.com/docs/en/about-claude/pricing"
+  },
+  "cases": 1,
+  "passed": 0,
+  "pass_rate": 0.0,
+  "by_tag": {
+    "normal": {
+      "passed": 0,
+      "total": 1,
+      "rate": 0.0
+    }
+  },
+  "failed_cases": [
+    1
+  ],
+  "hard_check_failures": [
+    1
+  ],
+  "known_misses": [],
+  "crashed": [],
+  "total_cost_usd": 0.0146,
+  "mean_cost_per_task_usd": 0.0146,
+  "latency_ms": {
+    "p50": 10328,
+    "p95": 10328
+  },
+  "tokens": {
+    "input": 4136,
+    "output": 629
+  },
+  "claude_calls": 2,
+  "confidence": {
+    "1": 0.95
+  }
+}
