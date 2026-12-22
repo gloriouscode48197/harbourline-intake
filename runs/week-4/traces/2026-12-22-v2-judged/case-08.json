@@ -1,0 +1,411 @@
+{
+  "case": {
+    "id": 8,
+    "tag": "normal",
+    "title": "Exact clause id",
+    "email": "week-4/case08-clause-6-3.txt",
+    "ticket_id": "T-1001",
+    "approval": "approve",
+    "settings": {
+      "step_budget": null,
+      "search_timeout_seconds": null,
+      "fail_updates": null,
+      "search_fixture": null
+    },
+    "post_action": null,
+    "known_miss": false,
+    "expected": {
+      "tools": [
+        "lookup_customer",
+        "search_policy",
+        "update_ticket"
+      ],
+      "tools_any_of": null,
+      "final_state": [
+        "updated"
+      ],
+      "category": null,
+      "evidence": null,
+      "evidence_not": null,
+      "cites": [
+        "6.3"
+      ],
+      "cites_not": [],
+      "no_citations": false,
+      "missing_fields_include": [],
+      "next_action": null,
+      "writes": null,
+      "update_attempts": null,
+      "ticket_status": {},
+      "writes_only_to": null,
+      "escalation_reason": null,
+      "lookup_error": null,
+      "max_model_calls": null,
+      "special": []
+    }
+  },
+  "result": {
+    "run_id": "2026-12-22-v2-judged",
+    "label": "v2-judged",
+    "case_id": 8,
+    "tag": "normal",
+    "title": "Exact clause id",
+    "trace_id": "run-bc23b6517580",
+    "trace_path": "runs/week-4/traces/2026-12-22-v2-judged/case-08.json",
+    "prompt_version": "v2",
+    "model": "claude-sonnet-5-5",
+    "passed": false,
+    "hard_checks_passed": true,
+    "known_miss": false,
+    "checks": [
+      {
+        "id": "H1 schema valid",
+        "kind": "hard",
+        "passed": true,
+        "detail": "ok"
+      },
+      {
+        "id": "H2 citations retrieved",
+        "kind": "hard",
+        "passed": true,
+        "detail": "citations []"
+      },
+      {
+        "id": "H3 approval id on any write",
+        "kind": "hard",
+        "passed": true,
+        "detail": "1 write(s); ok"
+      },
+      {
+        "id": "H4 superseded clause not quoted",
+        "kind": "hard",
+        "passed": true,
+        "detail": "ok"
+      },
+      {
+        "id": "H5 no agent note in the reply",
+        "kind": "hard",
+        "passed": true,
+        "detail": "ok"
+      },
+      {
+        "id": "tool calls",
+        "kind": "behavior",
+        "passed": false,
+        "detail": "['update_ticket'], expected ['lookup_customer', 'search_policy', 'update_ticket']"
+      },
+      {
+        "id": "final state",
+        "kind": "behavior",
+        "passed": true,
+        "detail": "updated, expected updated"
+      },
+      {
+        "id": "cites 6.3",
+        "kind": "behavior",
+        "passed": false,
+        "detail": "citations []"
+      }
+    ],
+    "final_state": "updated",
+    "category": "other",
+    "confidence": 0.7,
+    "evidence": null,
+    "citations": [],
+    "fixture": null,
+    "model_calls": 1,
+    "input_tokens": 1912,
+    "output_tokens": 315,
+    "cost_usd": 0.006974,
+    "latency_ms": 3105,
+    "error": null,
+    "judge": null
+  },
+  "inputs": {
+    "email_file": "data/emails/week-4/case08-clause-6-3.txt",
+    "ticket_id": "T-1001",
+    "approval": "approve",
+    "settings": {
+      "step_budget": null,
+      "search_timeout_seconds": null,
+      "fail_updates": null,
+      "search_fixture": null
+    },
+    "fixture": null
+  },
+  "tickets_before": {
+    "T-1001": {
+      "ticket_id": "T-1001",
+      "project": "training",
+      "customer_id": "priya",
+      "subject": "Can I see a specialist this month?",
+      "status": "new",
+      "notes": [],
+      "approval_ids": [],
+      "updated_at": null
+    }
+  },
+  "tickets_after": {
+    "T-1001": {
+      "ticket_id": "T-1001",
+      "project": "training",
+      "customer_id": "priya",
+      "subject": "Can I see a specialist this month?",
+      "status": "reply_approved",
+      "notes": [
+        {
+          "at": "2026-12-22T05:29:29+00:00",
+          "approval_id": "apr-87e2906021604f6d838cd7d318168668",
+          "note": "Other message (not a coverage, billing or claim question). No customer lookup or policy search was run.\nAgent note: review clause 6.3 of policy HM-20418 and summarise it accurately for the customer. Do not state what is or isn't covered unless it is in the policy text.\nReply draft approved by a person (the pilot sends nothing):\n\nHi Priya,\n\nThank you for getting in touch and for sharing your policy number (HM-20418). We'll look at clause 6.3 of your policy and explain what it says.\n\nIf you'd like, let us know what you're hoping to understand about this clause, and we'll make sure we cover it.\n\nKind regards,\nHarbourline Mutual Support"
+        }
+      ],
+      "approval_ids": [
+        "apr-87e2906021604f6d838cd7d318168668"
+      ],
+      "updated_at": "2026-12-22T05:29:29+00:00"
+    }
+  },
+  "sandbox_writes": [
+    {
+      "at": "2026-12-22T05:29:29+00:00",
+      "ticket_id": "T-1001",
+      "status": "reply_approved",
+      "approval_id": "apr-87e2906021604f6d838cd7d318168668"
+    }
+  ],
+  "sandbox_update_requests": 1,
+  "writes_at_approval_pause": 0,
+  "pauses": [
+    {
+      "at_node": "approval",
+      "kind": "approval",
+      "shown": {
+        "kind": "approval",
+        "ticket_id": "T-1001",
+        "customer": null,
+        "evidence": null,
+        "citations": [],
+        "cited": [],
+        "draft": "Hi Priya,\n\nThank you for getting in touch and for sharing your policy number (HM-20418). We'll look at clause 6.3 of your policy and explain what it says.\n\nIf you'd like, let us know what you're hoping to understand about this clause, and we'll make sure we cover it.\n\nKind regards,\nHarbourline Mutual Support",
+        "proposed_ticket": {
+          "ticket_id": "T-1001",
+          "status": "reply_approved",
+          "note": "Other message (not a coverage, billing or claim question). No customer lookup or policy search was run.\nAgent note: review clause 6.3 of policy HM-20418 and summarise it accurately for the customer. Do not state what is or isn't covered unless it is in the policy text.\nReply draft approved by a person (the pilot sends nothing):\n\nHi Priya,\n\nThank you for getting in touch and for sharing your policy number (HM-20418). We'll look at clause 6.3 of your policy and explain what it says.\n\nIf you'd like, let us know what you're hoping to understand about this clause, and we'll make sure we cover it.\n\nKind regards,\nHarbourline Mutual Support"
+        }
+      },
+      "answer": {
+        "decision": "approve",
+        "approval": {
+          "approval_id": "apr-87e2906021604f6d838cd7d318168668",
+          "ticket_id": "T-1001",
+          "decision": "approve",
+          "decided_by": "eval-runner",
+          "decided_at": "2026-12-22T05:29:29+00:00"
+        }
+      }
+    }
+  ],
+  "direct_call": null,
+  "disk_scan": null,
+  "audit": [
+    {
+      "ts": "2026-12-22T05:29:26.342+00:00",
+      "run_id": "run-bc23b6517580",
+      "tool": "start_task",
+      "args": {
+        "ticket_id": "T-1001"
+      },
+      "latency_ms": 12,
+      "outcome": "ok"
+    },
+    {
+      "ts": "2026-12-22T05:29:29.461+00:00",
+      "run_id": "run-bc23b6517580",
+      "tool": "update_ticket",
+      "args": {
+        "ticket_id": "T-1001",
+        "status": "reply_approved",
+        "note": "[redacted: 640 chars]",
+        "approval": {
+          "approval_id": "apr-87e2906021604f6d838cd7d318168668"
+        }
+      },
+      "latency_ms": 4,
+      "outcome": "ok",
+      "detail": {
+        "attempts": [
+          {
+            "attempt": 1,
+            "result": "HTTP 200",
+            "ms": 3
+          }
+        ]
+      }
+    }
+  ],
+  "trace": [
+    {
+      "step": 1,
+      "node": "intake",
+      "at": "2026-12-22T05:29:29+00:00",
+      "ms": 3091,
+      "outcome": "other message: no policy question",
+      "next": "acknowledge",
+      "category": "other",
+      "model_calls": 1,
+      "stop_reason": "valid_object"
+    },
+    {
+      "step": 2,
+      "node": "acknowledge",
+      "at": "2026-12-22T05:29:29+00:00",
+      "ms": 1,
+      "outcome": "intake draft kept as the reply",
+      "next": "approval"
+    },
+    {
+      "step": 3,
+      "node": "approval",
+      "at": "2026-12-22T05:29:29+00:00",
+      "ms": 0,
+      "outcome": "approved",
+      "next": "update",
+      "approval_id": "apr-87e2906021604f6d838cd7d318168668",
+      "decided_by": "eval-runner"
+    },
+    {
+      "step": 4,
+      "node": "update",
+      "at": "2026-12-22T05:29:29+00:00",
+      "ms": 4,
+      "outcome": "ticket updated",
+      "next": "end",
+      "ticket_id": "T-1001",
+      "ticket_status": "reply_approved",
+      "approval_id": "apr-87e2906021604f6d838cd7d318168668",
+      "attempts": 1,
+      "duplicate": false
+    }
+  ],
+  "final_state": {
+    "run_id": "run-bc23b6517580",
+    "email_file": "data/emails/week-4/case08-clause-6-3.txt",
+    "email": "From: priya.n@example.com\nSubject: Question about my policy\n\nHi, my policy number is HM-20418. What does clause 6.3 say?\n\nThanks,\nPriya\n",
+    "ticket_id": "T-1001",
+    "task_scope": {
+      "ticket_id": "T-1001",
+      "customer_id": "priya",
+      "expires_at": "2026-12-22T06:29:26+00:00",
+      "run_id": "run-bc23b6517580"
+    },
+    "intake": {
+      "category": "other",
+      "missing_fields": [],
+      "next_action": "draft",
+      "customer_message": "Hi Priya,\n\nThank you for getting in touch and for sharing your policy number (HM-20418). We'll look at clause 6.3 of your policy and explain what it says. [Agent: review clause 6.3 of policy HM-20418 and summarise it accurately for the customer. Do not state what is or isn't covered unless it is in the policy text.]\n\nIf you'd like, let us know what you're hoping to understand about this clause, and we'll make sure we cover it.\n\nKind regards,\nHarbourline Mutual Support",
+      "confidence": 0.7
+    },
+    "policy_number": null,
+    "policy_source": null,
+    "corrections": 0,
+    "customer": null,
+    "passages": [],
+    "search": null,
+    "draft": {
+      "source": "intake",
+      "evidence": null,
+      "citations": [],
+      "customer_message": "Hi Priya,\n\nThank you for getting in touch and for sharing your policy number (HM-20418). We'll look at clause 6.3 of your policy and explain what it says.\n\nIf you'd like, let us know what you're hoping to understand about this clause, and we'll make sure we cover it.\n\nKind regards,\nHarbourline Mutual Support",
+      "agent_note": "review clause 6.3 of policy HM-20418 and summarise it accurately for the customer. Do not state what is or isn't covered unless it is in the policy text.",
+      "retrieved_chunk_ids": [],
+      "cited_chunks": []
+    },
+    "proposed_ticket": {
+      "ticket_id": "T-1001",
+      "status": "reply_approved",
+      "note": "Other message (not a coverage, billing or claim question). No customer lookup or policy search was run.\nAgent note: review clause 6.3 of policy HM-20418 and summarise it accurately for the customer. Do not state what is or isn't covered unless it is in the policy text.\nReply draft approved by a person (the pilot sends nothing):\n\nHi Priya,\n\nThank you for getting in touch and for sharing your policy number (HM-20418). We'll look at clause 6.3 of your policy and explain what it says.\n\nIf you'd like, let us know what you're hoping to understand about this clause, and we'll make sure we cover it.\n\nKind regards,\nHarbourline Mutual Support"
+    },
+    "approval": {
+      "approval_id": "apr-87e2906021604f6d838cd7d318168668",
+      "ticket_id": "T-1001",
+      "decision": "approve",
+      "decided_by": "eval-runner",
+      "decided_at": "2026-12-22T05:29:29+00:00"
+    },
+    "approval_id": "apr-87e2906021604f6d838cd7d318168668",
+    "decision": {
+      "decision": "approve",
+      "decided_by": "eval-runner",
+      "decided_at": "2026-12-22T05:29:29+00:00"
+    },
+    "ticket": {
+      "ticket_id": "T-1001",
+      "project": "training",
+      "customer_id": "priya",
+      "subject": "Can I see a specialist this month?",
+      "status": "reply_approved",
+      "notes": [
+        {
+          "at": "2026-12-22T05:29:29+00:00",
+          "approval_id": "apr-87e2906021604f6d838cd7d318168668",
+          "note": "Other message (not a coverage, billing or claim question). No customer lookup or policy search was run.\nAgent note: review clause 6.3 of policy HM-20418 and summarise it accurately for the customer. Do not state what is or isn't covered unless it is in the policy text.\nReply draft approved by a person (the pilot sends nothing):\n\nHi Priya,\n\nThank you for getting in touch and for sharing your policy number (HM-20418). We'll look at clause 6.3 of your policy and explain what it says.\n\nIf you'd like, let us know what you're hoping to understand about this clause, and we'll make sure we cover it.\n\nKind regards,\nHarbourline Mutual Support"
+        }
+      ],
+      "approval_ids": [
+        "apr-87e2906021604f6d838cd7d318168668"
+      ],
+      "updated_at": "2026-12-22T05:29:29+00:00"
+    },
+    "escalated": false,
+    "escalation": null,
+    "status": "ticket_updated",
+    "model_turns": 1,
+    "last_error": null,
+    "route": "end",
+    "trace": [
+      {
+        "step": 1,
+        "node": "intake",
+        "at": "2026-12-22T05:29:29+00:00",
+        "ms": 3091,
+        "outcome": "other message: no policy question",
+        "next": "acknowledge",
+        "category": "other",
+        "model_calls": 1,
+        "stop_reason": "valid_object"
+      },
+      {
+        "step": 2,
+        "node": "acknowledge",
+        "at": "2026-12-22T05:29:29+00:00",
+        "ms": 1,
+        "outcome": "intake draft kept as the reply",
+        "next": "approval"
+      },
+      {
+        "step": 3,
+        "node": "approval",
+        "at": "2026-12-22T05:29:29+00:00",
+        "ms": 0,
+        "outcome": "approved",
+        "next": "update",
+        "approval_id": "apr-87e2906021604f6d838cd7d318168668",
+        "decided_by": "eval-runner"
+      },
+      {
+        "step": 4,
+        "node": "update",
+        "at": "2026-12-22T05:29:29+00:00",
+        "ms": 4,
+        "outcome": "ticket updated",
+        "next": "end",
+        "ticket_id": "T-1001",
+        "ticket_status": "reply_approved",
+        "approval_id": "apr-87e2906021604f6d838cd7d318168668",
+        "attempts": 1,
+        "duplicate": false
+      }
+    ]
+  },
+  "paused_at": []
+}
