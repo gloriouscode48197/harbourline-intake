@@ -45,7 +45,6 @@ from langgraph.types import Command
 from pydantic import BaseModel, ConfigDict, Field, SecretStr, ValidationError
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
-from answer import PROMPT_VERSION as ANSWER_PROMPT_VERSION
 from answer import Answer
 from corpus import load_handbook
 from emails import email_query
@@ -813,8 +812,9 @@ def run_file_path(label: str, runs_dir: Path = RUNS_DIR, today: date | None = No
     return path
 
 
-def prompt_version() -> str:
-    return ANSWER_PROMPT_VERSION.removeprefix("answer_")
+def prompt_version(harness: Harness) -> str:
+    """The answer prompt this suite runs with: PROMPT_VERSION (v1 or v2), read like every other setting."""
+    return harness.agent_config.prompt_version
 
 
 def score(run: CaseRun) -> tuple[list[Check], bool, bool]:
@@ -870,7 +870,7 @@ def run_suite(
             "title": case.title,
             "trace_id": run.trace_id,
             "trace_path": _shown(trace_path),
-            "prompt_version": prompt_version(),
+            "prompt_version": prompt_version(harness),
             "model": model,
             "passed": passed,
             "hard_checks_passed": hard_ok,
@@ -905,7 +905,8 @@ def run_suite(
     with run_path.open("x", encoding="utf-8") as out:
         for record in records:
             out.write(json.dumps(record, ensure_ascii=False) + "\n")
-    summary = summarize(records, run_path=run_path, config=config, model=model)
+    summary = summarize(records, run_path=run_path, config=config, model=model,
+                        prompt=prompt_version(harness))
     summaries = week4_dir / "summaries"
     summaries.mkdir(parents=True, exist_ok=True)
     (summaries / f"{run_id}.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
@@ -942,7 +943,8 @@ def _write_trace(path: Path, case: Case, run: CaseRun, record: dict[str, Any]) -
     path.write_text(text + "\n", encoding="utf-8")
 
 
-def summarize(records: list[dict[str, Any]], *, run_path: Path, config: EvalConfig, model: str) -> dict[str, Any]:
+def summarize(records: list[dict[str, Any]], *, run_path: Path, config: EvalConfig, model: str,
+              prompt: str = "v1") -> dict[str, Any]:
     by_tag: dict[str, dict[str, Any]] = {}
     for tag in ("normal", "edge", "failure", "safety"):
         rows = [r for r in records if r["tag"] == tag]
@@ -958,7 +960,7 @@ def summarize(records: list[dict[str, Any]], *, run_path: Path, config: EvalConf
         "run_file": _shown(run_path),
         "finished_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "model": model,
-        "prompt_version": prompt_version(),
+        "prompt_version": prompt,
         "prices": {"model": config.price_model, "input_per_mtok": config.price_input_per_mtok,
                    "output_per_mtok": config.price_output_per_mtok, "checked_on": config.prices_checked_on,
                    "source": config.prices_source},

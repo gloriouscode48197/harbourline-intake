@@ -116,6 +116,9 @@ class AgentConfig(BaseSettings):
     step_budget: int = Field(default=8, ge=1)
     # How many times the graph asks a person for a corrected policy number.
     max_policy_corrections: int = Field(default=2, ge=0)
+    # Week 4: which answer prompt the draft step uses (prompts/answer_<v>.md). v1 keeps week 3
+    # as it was; v2 uses the plan and keeps agent notes out of the reply. Rolling back = set v1.
+    prompt_version: Literal["v1", "v2"] = "v1"
 
 
 # ------------------------------------------------------------------ results

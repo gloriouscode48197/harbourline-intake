@@ -204,6 +204,7 @@ def ticket_note(customer: dict[str, Any], draft: dict[str, Any], category: str =
         f"{category.capitalize()} question. Customer: {customer['name']}, policy {customer['policy_number']}, "
         f"plan {customer['plan']}, status {customer['status']}.",
         f"Evidence: {draft['evidence']}. Citations: {citations}.",
+        *([f"Agent note: {draft['agent_note']}"] if draft.get("agent_note") else []),
         "Reply draft approved by a person (the pilot sends nothing):",
         "",
         draft["customer_message"],
@@ -402,7 +403,8 @@ def build_graph(
             drafted = answer(result.query, result.customer_id, result=result, config=config,
                              retrieval_config=tools.retrieval_config, client=budget,
                              raw_dir=raw_dir, trace=trace,
-                             reply_guard=reply_guard(state["task_scope"]["customer_id"]))
+                             reply_guard=reply_guard(state["task_scope"]["customer_id"]),
+                             prompt_version=settings.prompt_version, customer=state["customer"])
         except StepBudgetExceeded as exc:
             return _fail(state, "draft", started, "step_budget", str(exc),
                          update={"model_turns": budget.used}, model_calls=trace.model_calls)
@@ -422,7 +424,8 @@ def build_graph(
         return _go(state, "draft", started, f"draft ready, evidence {drafted.evidence}", "approval",
                    {"draft": draft, "proposed_ticket": proposed, "model_turns": budget.used},
                    evidence=drafted.evidence, citations=drafted.citations,
-                   model_calls=trace.model_calls, stop_reason=trace.stop_reason)
+                   model_calls=trace.model_calls, stop_reason=trace.stop_reason,
+                   prompt=trace.prompt_version)
 
     # ---------------------------------------------------------------- approval
     def approval_node(state: TaskState) -> dict[str, Any]:

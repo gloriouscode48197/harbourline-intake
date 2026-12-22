@@ -4,6 +4,7 @@
   python scripts/run_evals.py --label case1 --cases 1      # one case
   python scripts/run_evals.py --label safety --tag safety  # one tag
   python scripts/run_evals.py --list                       # show the cases; nothing runs, nothing is paid
+  PROMPT_VERSION=v2 python scripts/run_evals.py --label v2 # the answer prompt (default v1, from .env)
 
 Writes:
   runs/<date>-<label>.jsonl                  one line per case: checks, tokens, cost, latency, trace id
@@ -81,7 +82,8 @@ def main(argv: list[str] | None = None) -> int:
         print(f"Note: MODEL is {model_config.model} but the prices are for {config.price_model}; "
               "cost will show n/a.", file=sys.stderr)
 
-    print(f"Running {len(cases)} case(s) with {model_config.model}, effort {model_config.effort}. "
+    print(f"Running {len(cases)} case(s) with {model_config.model}, effort {model_config.effort}, "
+          f"answer prompt {agent_config.prompt_version}. "
           f"Paid: about {2 * len(cases)} Claude calls.", file=sys.stderr)
     try:
         summary = run_suite(cases, harness, label=args.label, config=config, scan_cases=all_cases,
@@ -91,6 +93,7 @@ def main(argv: list[str] | None = None) -> int:
             default_index().close()
 
     print()
+    print(f"Answer prompt: {summary['prompt_version']}")
     print(f"Passed {summary['passed']} of {summary['cases']} ({summary['pass_rate']:.0%})")
     for tag, t in summary["by_tag"].items():
         print(f"  {tag:<8} {t['passed']}/{t['total']}")

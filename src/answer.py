@@ -29,6 +29,13 @@ Week 4 (optional, off by default so week 2 is unchanged): reply_guard is a
 function that reads a valid answer's customer_message and returns an error text
 if the reply must not be shown, e.g. it names another customer (src/privacy.py).
 The error goes back to Claude like any other validation error.
+
+Week 4 prompt v2 (prompt_version="v2"; the default "v1" keeps week 2 unchanged):
+  - Claude also sees this customer's plan and status from lookup_customer
+    (customer=...), stored as customer_record. It still never confirms coverage.
+  - Notes for the support agent go in their own field, agent_note, never in the
+    reply. Code rejects "[Agent:" in a v2 customer_message, and the guard above
+    also reads agent_note (it is written to the ticket).
 """
 
 from __future__ import annotations
@@ -58,11 +65,16 @@ from retrieval import (
 )
 
 ROOT = Path(__file__).resolve().parents[1]
-PROMPT_PATH = ROOT / "prompts" / "answer_v1.md"
+PROMPTS_DIR = ROOT / "prompts"
+PROMPT_VERSIONS = ("v1", "v2")
+PROMPT_PATH = PROMPTS_DIR / "answer_v1.md"  # week 2's prompt, the default
 PROMPT_VERSION = PROMPT_PATH.stem
 DEFAULT_RAW_DIR = ROOT / "runs" / "week-2" / "raw"
 TOOL_NAME = "submit_answer"
 NOT_WIRED = "not wired"
+
+# An agent note written into the reply ("[Agent: ...]"), which v2 forbids.
+AGENT_NOTE_IN_REPLY = re.compile(r"\[\s*agent\s*:", re.IGNORECASE)
 
 # A handbook clause id: "6.3", "4.2a". Member note ids ("priya/note-1") never match.
 CLAUSE_ID = re.compile(r"^\d+\.\d+[a-z]?$")
@@ -98,6 +110,15 @@ class CitedChunk(BaseModel):
     text: str
 
 
+class PlanRecord(BaseModel):
+    """What prompt v2 is told about this customer: plan and status from lookup_customer only."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    plan: str
+    status: Literal["active", "inactive"]
+
+
 class Answer(BaseModel):
     """The week 2 answer. The validators below are the citation rules."""
 
@@ -108,7 +129,8 @@ class Answer(BaseModel):
     customer_message: str
     retrieved_chunk_ids: list[str]
     cited_chunks: list[CitedChunk]
-    customer_record: Literal["not wired"] = NOT_WIRED
+    customer_record: Literal["not wired"] | PlanRecord = NOT_WIRED
+    agent_note: str | None = None  # v2: for the support agent, never shown to the customer
 
     @field_validator("customer_message")
     @classmethod
@@ -155,6 +177,12 @@ class SubmitAnswer(BaseModel):
     customer_message: str
 
 
+class SubmitAnswerV2(SubmitAnswer):
+    """Prompt v2's tool input: the v1 fields plus a note for the agent ("" for none)."""
+
+    agent_note: str
+
+
 @dataclass
 class AnswerTrace:
     """What happened during one answer(); filled in by answer()."""
@@ -178,20 +206,39 @@ class AnswerFailed(Exception):
         self.trace = trace
 
 
-@cache
-def load_prompt() -> str:
-    return PROMPT_PATH.read_text(encoding="utf-8")
+def _check_version(version: str) -> str:
+    if version not in PROMPT_VERSIONS:
+        raise ValueError(f"prompt version must be one of {PROMPT_VERSIONS}, got {version!r}")
+    return version
+
+
+def prompt_path(version: str = "v1") -> Path:
+    return PROMPTS_DIR / f"answer_{_check_version(version)}.md"
 
 
 @cache
-def answer_tool() -> dict[str, Any]:
+def load_prompt(version: str = "v1") -> str:
+    return prompt_path(version).read_text(encoding="utf-8")
+
+
+@cache
+def answer_tool(version: str = "v1") -> dict[str, Any]:
+    model = SubmitAnswerV2 if _check_version(version) == "v2" else SubmitAnswer
+    fields = "citations, draft customer message and agent note" if version == "v2" \
+        else "citations and draft customer message"
     return {
         "name": TOOL_NAME,
-        "description": "Submit the evidence state, citations and draft customer message, "
-        "following the rules in the system prompt.",
+        "description": f"Submit the evidence state, {fields}, following the rules in the system prompt.",
         "strict": True,
-        "input_schema": _strip_schema(SubmitAnswer.model_json_schema()),
+        "input_schema": _strip_schema(model.model_json_schema()),
     }
+
+
+def plan_record(customer: dict[str, Any] | None) -> PlanRecord | None:
+    """The plan and status from a lookup_customer result; nothing else is passed on."""
+    if not customer:
+        return None
+    return PlanRecord(plan=customer["plan"], status=customer["status"])
 
 
 def answer(
@@ -205,11 +252,19 @@ def answer(
     client: Any = None,
     raw_dir: Path | str | None = None,
     trace: AnswerTrace | None = None,
-    reply_guard: Callable[[str], str | None] | None = None,
+    reply_guard: Callable[..., str | None] | None = None,
+    prompt_version: str = "v1",
+    customer: dict[str, Any] | None = None,
 ) -> Answer:
-    """Search (unless a result is given), decide the evidence state, and draft the reply."""
+    """Search (unless a result is given), decide the evidence state, and draft the reply.
+
+    prompt_version "v2" uses customer (a lookup_customer result) for the plan and status.
+    """
+    _check_version(prompt_version)
+    record = plan_record(customer) if prompt_version == "v2" else None
     retrieval_config = retrieval_config or RetrievalConfig()
     trace = trace if trace is not None else AnswerTrace()
+    trace.prompt_version = f"answer_{prompt_version}"
     result = result or retrieve(question, customer_id, k=5, mode=mode)
     if result.customer_id != customer_id:
         raise ValueError("the search result belongs to a different customer")
@@ -234,12 +289,14 @@ def answer(
             customer_message=STALE_MESSAGE if stale else MISSING_MESSAGE,
             retrieved_chunk_ids=retrieved,
             cited_chunks=[],
+            customer_record=record or NOT_WIRED,
         )
 
     shown = strong_clauses
     notes = [hit for hit in strong if hit.clause_id is None]
     return _ask_claude(question, customer_id, result, shown, notes,
-                       config or Config(), client, raw_dir, trace, reply_guard)
+                       config or Config(), client, raw_dir, trace, reply_guard,
+                       prompt_version, record)
 
 
 def _ask_claude(
@@ -252,7 +309,9 @@ def _ask_claude(
     client: Any,
     raw_dir: Path | str | None,
     trace: AnswerTrace,
-    reply_guard: Callable[[str], str | None] | None = None,
+    reply_guard: Callable[..., str | None] | None = None,
+    prompt_version: str = "v1",
+    record: PlanRecord | None = None,
 ) -> Answer:
     client = client or make_client(config)
     raw_dir = Path(raw_dir) if raw_dir is not None else DEFAULT_RAW_DIR
@@ -261,7 +320,7 @@ def _ask_claude(
     by_id = {hit.chunk_id: hit for hit in result.hits}
     question_id = hashlib.sha256(question.encode("utf-8")).hexdigest()[:8]
     messages: list[dict[str, Any]] = [
-        {"role": "user", "content": _evidence_message(question, customer_id, shown, notes)}
+        {"role": "user", "content": _evidence_message(question, customer_id, shown, notes, record)}
     ]
     started = time.perf_counter()
     try:
@@ -270,8 +329,8 @@ def _ask_claude(
             response = client.messages.create(
                 model=config.model,
                 max_tokens=config.max_tokens,
-                system=load_prompt(),
-                tools=[answer_tool()],
+                system=load_prompt(prompt_version),
+                tools=[answer_tool(prompt_version)],
                 tool_choice={"type": "auto", "disable_parallel_tool_use": True},
                 output_config={"effort": config.effort},
                 messages=messages,
@@ -287,9 +346,11 @@ def _ask_claude(
                 _stop(trace, "refusal", config)
                 raise AnswerFailed("model refused the request", trace)
 
-            built, error = _validate(response, result.chunk_ids, shown_ids, by_id)
+            built, error = _validate(response, result.chunk_ids, shown_ids, by_id, prompt_version, record)
             if built is not None and reply_guard is not None:
                 guard_error = reply_guard(built.customer_message)
+                if not guard_error and built.agent_note:
+                    guard_error = reply_guard(built.agent_note, field="agent_note")
                 if guard_error:
                     built, error = None, guard_error
             if built is not None:
@@ -305,15 +366,21 @@ def _ask_claude(
         trace.latency_ms = round((time.perf_counter() - started) * 1000)
 
 
-def _evidence_message(question: str, customer_id: str, shown: list[Hit], notes: list[Hit]) -> str:
-    """The user turn: the question, the record stub, the clauses, and any background notes."""
+def _evidence_message(question: str, customer_id: str, shown: list[Hit], notes: list[Hit],
+                      record: PlanRecord | None = None) -> str:
+    """The user turn: the question, the record (stub, or v2's plan), the clauses, and any background notes."""
+    if record is None:
+        found = (f"Customer record lookup: {get_customer_record(customer_id)} "
+                 "(no plan, eligibility or history is available).")
+    else:
+        found = (f'<customer_record plan="{record.plan}" status="{record.status}" /> '
+                 "(from the customer lookup; no eligibility, referral or claim history is available)")
     lines = [
         "<question>",
         question.strip(),
         "</question>",
         "",
-        f"Customer record lookup: {get_customer_record(customer_id)} "
-        "(no plan, eligibility or history is available).",
+        found,
         "",
         "<handbook_clauses>",
     ]
@@ -332,7 +399,8 @@ def _tool_uses(response: Any) -> list[Any]:
 
 
 def _validate(
-    response: Any, retrieved: list[str], shown_ids: list[str], by_id: dict[str, Hit]
+    response: Any, retrieved: list[str], shown_ids: list[str], by_id: dict[str, Hit],
+    prompt_version: str = "v1", record: PlanRecord | None = None,
 ) -> tuple[Answer | None, str]:
     calls = _tool_uses(response)
     if not calls:
@@ -343,9 +411,15 @@ def _validate(
     if response.stop_reason == "max_tokens":
         return None, "the response hit max_tokens before the tool call was complete"
     try:
-        submitted = SubmitAnswer.model_validate(block.input)
+        submitted = (SubmitAnswerV2 if prompt_version == "v2" else SubmitAnswer).model_validate(block.input)
     except ValidationError as exc:
         return None, _summarize(exc)
+    agent_note = None
+    if prompt_version == "v2":
+        if AGENT_NOTE_IN_REPLY.search(submitted.customer_message):
+            return None, ("customer_message contains a note for the agent ([Agent: ...]); the customer "
+                          "would see it. Move it to agent_note and keep customer_message for the customer")
+        agent_note = submitted.agent_note.strip() or None
     # A retrieved clause too weak to be shown. (Notes and unknown ids get the Answer's own errors.)
     not_shown = [c for c in submitted.citations
                  if c in retrieved and CLAUSE_ID.match(c) and c not in shown_ids]
@@ -358,6 +432,8 @@ def _validate(
             customer_message=submitted.customer_message,
             retrieved_chunk_ids=retrieved,
             cited_chunks=[_cited(by_id[c]) for c in submitted.citations if c in by_id],
+            customer_record=record or NOT_WIRED,
+            agent_note=agent_note,
         ), ""
     except ValidationError as exc:
         return None, _summarize(exc)

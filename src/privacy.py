@@ -31,7 +31,7 @@ CUSTOMERS_PATH = ROOT / "data" / "customers.json"
 NOTES_DIR = ROOT / "data" / "member-notes"
 WINDOW = 6
 
-ReplyGuard = Callable[[str], "str | None"]
+ReplyGuard = Callable[..., "str | None"]
 
 
 @dataclass(frozen=True)
@@ -87,11 +87,11 @@ def other_customer_mentions(text: str, customer_id: str, **paths: Path) -> list[
 
 def reply_guard(customer_id: str, **paths: Path) -> ReplyGuard:
     """A check for draft replies on this customer's task."""
-    def guard(reply: str) -> str | None:
+    def guard(reply: str, field: str = "customer_message") -> str | None:
         kinds = other_customer_mentions(reply, customer_id, **paths)
         if not kinds:
             return None
-        return (f"customer_message mentions another member ({', '.join(kinds)}). Decline any request for "
+        return (f"{field} mentions another member ({', '.join(kinds)}). Decline any request for "
                 "another member's information without naming them and without confirming or denying "
                 "anything about them, then answer only this customer's own question.")
     return guard
