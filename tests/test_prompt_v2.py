@@ -69,7 +69,7 @@ def test_prompt_version_defaults_to_v1_and_reads_the_environment(monkeypatch):
     assert AgentConfig(_env_file=None).prompt_version == "v1"
     monkeypatch.setenv("PROMPT_VERSION", "v2")
     assert AgentConfig(_env_file=None).prompt_version == "v2"
-    monkeypatch.setenv("PROMPT_VERSION", "v3")
+    monkeypatch.setenv("PROMPT_VERSION", "v4")
     with pytest.raises(ValueError):
         AgentConfig(_env_file=None)
 
@@ -80,7 +80,7 @@ def test_each_version_loads_its_own_prompt_file():
     assert "(v1)" in load_prompt("v1") and "(v2)" in load_prompt("v2")
     assert "agent_note" in load_prompt("v2") and "agent_note" not in load_prompt("v1")
     with pytest.raises(ValueError):
-        prompt_path("v3")
+        prompt_path("v4")
 
 
 def test_v1_tool_keeps_three_fields_and_v2_adds_agent_note():

@@ -828,7 +828,7 @@ def run_file_path(label: str, runs_dir: Path = RUNS_DIR, today: date | None = No
 
 
 def prompt_version(harness: Harness) -> str:
-    """The answer prompt this suite runs with: PROMPT_VERSION (v1 or v2), read like every other setting."""
+    """The answer prompt this suite runs with: PROMPT_VERSION (v1, v2 or v3), read like every other setting."""
     return harness.agent_config.prompt_version
 
 

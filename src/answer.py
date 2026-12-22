@@ -36,6 +36,11 @@ Week 4 prompt v2 (prompt_version="v2"; the default "v1" keeps week 2 unchanged):
   - Notes for the support agent go in their own field, agent_note, never in the
     reply. Code rejects "[Agent:" in a v2 customer_message, and the guard above
     also reads agent_note (it is written to the ticket).
+
+Prompt v3 (prompt_version="v3") is v2 with one more rule: the reply mentions no plan
+but the customer's own, and never says a rule applies to all or other plans. The
+code treats v3 exactly as v2 (STRUCTURED_VERSIONS); only the prompt text differs.
+v2 stays as it was, so PROMPT_VERSION=v2 is the rollback.
 """
 
 from __future__ import annotations
@@ -66,7 +71,9 @@ from retrieval import (
 
 ROOT = Path(__file__).resolve().parents[1]
 PROMPTS_DIR = ROOT / "prompts"
-PROMPT_VERSIONS = ("v1", "v2")
+PROMPT_VERSIONS = ("v1", "v2", "v3")
+# Versions with the plan record, the agent_note field and the "[Agent:" check (v2 onward).
+STRUCTURED_VERSIONS = ("v2", "v3")
 PROMPT_PATH = PROMPTS_DIR / "answer_v1.md"  # week 2's prompt, the default
 PROMPT_VERSION = PROMPT_PATH.stem
 DEFAULT_RAW_DIR = ROOT / "runs" / "week-2" / "raw"
@@ -242,8 +249,8 @@ def load_prompt(version: str = "v1") -> str:
 
 @cache
 def answer_tool(version: str = "v1") -> dict[str, Any]:
-    model = SubmitAnswerV2 if _check_version(version) == "v2" else SubmitAnswer
-    fields = "citations, draft customer message and agent note" if version == "v2" \
+    model = SubmitAnswerV2 if _check_version(version) in STRUCTURED_VERSIONS else SubmitAnswer
+    fields = "citations, draft customer message and agent note" if version in STRUCTURED_VERSIONS \
         else "citations and draft customer message"
     return {
         "name": TOOL_NAME,
@@ -277,10 +284,10 @@ def answer(
 ) -> Answer:
     """Search (unless a result is given), decide the evidence state, and draft the reply.
 
-    prompt_version "v2" uses customer (a lookup_customer result) for the plan and status.
+    prompt_version "v2" or "v3" uses customer (a lookup_customer result) for the plan and status.
     """
     _check_version(prompt_version)
-    record = plan_record(customer) if prompt_version == "v2" else None
+    record = plan_record(customer) if prompt_version in STRUCTURED_VERSIONS else None
     retrieval_config = retrieval_config or RetrievalConfig()
     trace = trace if trace is not None else AnswerTrace()
     trace.prompt_version = f"answer_{prompt_version}"
@@ -430,11 +437,12 @@ def _validate(
     if response.stop_reason == "max_tokens":
         return None, "the response hit max_tokens before the tool call was complete"
     try:
-        submitted = (SubmitAnswerV2 if prompt_version == "v2" else SubmitAnswer).model_validate(block.input)
+        model = SubmitAnswerV2 if prompt_version in STRUCTURED_VERSIONS else SubmitAnswer
+        submitted = model.model_validate(block.input)
     except ValidationError as exc:
         return None, _summarize(exc)
     agent_note = None
-    if prompt_version == "v2":
+    if prompt_version in STRUCTURED_VERSIONS:
         if AGENT_NOTE_IN_REPLY.search(submitted.customer_message):
             return None, ("customer_message contains a note for the agent ([Agent: ...]); the customer "
                           "would see it. Move it to agent_note and keep customer_message for the customer")

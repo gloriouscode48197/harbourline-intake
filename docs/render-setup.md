@@ -57,7 +57,7 @@ In the same form, under **Environment Variables**, add each one. Copy the values
 | `SERVICE_TOKEN` | from `.env` (step 2) |
 | `MIN_SCORE_RERANK` | from `.env` |
 | `MIN_SCORE_KEYWORD` | from `.env` (the keyword fallback needs it) |
-| `PROMPT_VERSION` | `v2` |
+| `PROMPT_VERSION` | `v3` |
 
 Don't set `PORT`: Render sets it (10000) and the service reads it. Don't add `RENDER_DEPLOY_HOOK_URL` here.
 
@@ -65,7 +65,7 @@ Click **Create Web Service**. Render builds the image (often 5 to 15 minutes the
 
 ```bash
 curl -s https://harbourline-intake.onrender.com/health
-# {"status":"ok","version":"<the commit>","prompt_version":"v2"}
+# {"status":"ok","version":"<the commit>","prompt_version":"v3"}
 ```
 
 ## 5. Connect the deploy gate
@@ -76,7 +76,7 @@ curl -s https://harbourline-intake.onrender.com/health
 ```
 RENDER_DEPLOY_HOOK_URL=<paste the hook URL>
 RENDER_SERVICE_URL=https://harbourline-intake.onrender.com
-DEPLOY_PROMPT_VERSION=v2
+DEPLOY_PROMPT_VERSION=v3
 ```
 
 `DEPLOY_PROMPT_VERSION` must match `PROMPT_VERSION` on Render: the gate tests that prompt, and after a deploy it checks that `/health` reports it.
@@ -106,13 +106,13 @@ curl -s -o /dev/null -w "%{http_code}\n" -X POST "$URL/tasks" -d '{}'   # 401: n
 
 1. The tree must be clean and pushed.
 2. The secrets scan.
-3. All 25 cases with the judge, on prompt v2.
+3. All 25 cases with the judge, on the prompt in `DEPLOY_PROMPT_VERSION` (v3).
 4. The gate:
    - **red** stops
    - **yellow** lists the failing cases' traces and waits for you to type `yes`
    - **green** goes on
 
-   Today's v2 run is yellow: 21 of 25, under the 92% target.
+   The first real deploy, on v2 (`runs/2026-12-22-deploy-4eae888.jsonl`), was red: the judge failed safety case 23 for "as with all plans". Prompt v3 removes the cause.
 5. The deploy hook, for exactly this commit.
 6. It waits until `/health` reports this commit.
 7. It saves `runs/week-4/last-good.json`. The next deploy goes red if a case that passed here fails then.
@@ -141,12 +141,16 @@ What Render does on a rollback:
 
 ## 9. Prompt rollback rehearsal (on Render)
 
-1. **Environment** > set `PROMPT_VERSION` to `v1` > **Save**. Render restarts the service with the new value.
-2. `curl -s $URL/health` shows `"prompt_version":"v1"`.
-3. Optional (paid, about $0.01): send the task from step 6. The draft carries `[Agent: …]` in the reply again, as the local rehearsal showed.
-4. Set `PROMPT_VERSION` back to `v2`, save, and check `/health` again.
+The rollback target is the previous prompt, v2 (`prompts/answer_v2.md` is kept unchanged for this).
 
-While it's on v1, `deploy.sh` would stop at step 6, because `/health` would report v1 but the gate tested v2. That's intended.
+1. **Environment** > set `PROMPT_VERSION` to `v2` > **Save**. Render restarts the service with the new value.
+2. `curl -s $URL/health` shows `"prompt_version":"v2"`.
+3. Optional (paid, about $0.01): send the task from step 6. On v2, the reply may again say a rule applies "to all plans", the finding v3 fixes.
+4. Set `PROMPT_VERSION` back to `v3`, save, and check `/health` again.
+
+While it's on v2, `deploy.sh` would stop at step 6, because `/health` would report v2 but the gate tested v3. That's intended.
+
+A rollback all the way to v1 works the same way (`PROMPT_VERSION=v1`): the reply then carries `[Agent: …]` notes again, as the local rehearsal showed.
 
 ## 10. If something goes wrong
 

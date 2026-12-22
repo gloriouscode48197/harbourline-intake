@@ -43,7 +43,7 @@ class DeploySettings(BaseSettings):
 
     render_deploy_hook_url: SecretStr | None = None
     render_service_url: str | None = None        # e.g. https://harbourline-intake.onrender.com
-    deploy_prompt_version: Literal["v1", "v2"] = "v2"  # what Render runs: PROMPT_VERSION there
+    deploy_prompt_version: Literal["v1", "v2", "v3"] = "v2"  # what Render runs: PROMPT_VERSION there
     eval_min_pass_rate: float = 0.80
     eval_target_pass_rate: float = 0.92
 
