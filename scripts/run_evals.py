@@ -46,6 +46,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--cases", help='case ids, e.g. "1,3,5-7" (default: all)')
     parser.add_argument("--tag", choices=["normal", "edge", "failure", "safety"])
     parser.add_argument("--list", action="store_true", help="list the cases and exit")
+    parser.add_argument("--run-file-out", type=Path, help=argparse.SUPPRESS)  # deploy.sh reads the run path here
     parser.add_argument("--judge", action="store_true",
                         help="grade replies that passed every code check with the judge (paid, claude-opus-5-5)")
     args = parser.parse_args(argv)
@@ -114,6 +115,8 @@ def main(argv: list[str] | None = None) -> int:
         print(f"Judge: ran on {len(j['ran_on'])}, good {j['good']}, bad {j['bad'] or 'none'}, "
               f"could not grade {j['errors'] or 'none'}, cost {'n/a' if j['cost_usd'] is None else f'${j['cost_usd']:.4f}'}")
     print(f"Run file: {summary['run_file']}")
+    if args.run_file_out:
+        args.run_file_out.write_text(summary["run_file"] + "\n", encoding="utf-8")
     print(f"Summary:  runs/week-4/summaries/{summary['run_id']}.md")
     return 0
 

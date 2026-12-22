@@ -18,12 +18,15 @@ from types import SimpleNamespace
 import pytest
 
 from evals import EvalConfig
+from gate import DeploySettings
 from intake import Config
 from retrieval import RetrievalConfig
+from service import ServiceSettings
 from ticket_sandbox import Faults, create_app, running
 from tools import AgentConfig, Toolbox
 
-SETTINGS_ENV_VARS = sorted({name for cls in (Config, RetrievalConfig, AgentConfig, EvalConfig)
+SETTINGS_ENV_VARS = sorted({name for cls in (Config, RetrievalConfig, AgentConfig, EvalConfig, DeploySettings,
+                                              ServiceSettings)
                             for name in cls.model_fields})
 
 TEST_TOKEN = "test-" + secrets.token_hex(16)

@@ -224,20 +224,25 @@ def acknowledgement_note(draft: dict[str, Any]) -> str:
     return note if len(note) <= NOTE_LIMIT else note[: NOTE_LIMIT - 3] + "..."
 
 
-def new_task(email_file: str | Path, scope: TaskScope, *, run_id: str | None = None) -> TaskState:
+def new_task(email_file: str | Path, scope: TaskScope, *, run_id: str | None = None,
+             email_text: str | None = None) -> TaskState:
     """The starting state for one task. scope comes from Toolbox.start_task(ticket_id).
 
     The run id is the Toolbox's, so the trace and the audit lines share it.
+    email_text (week 4 service): the email itself; email_file is then only a label.
     """
     path = Path(email_file)
-    try:
-        shown = str(path.resolve().relative_to(ROOT))
-    except ValueError:
-        shown = str(path)
+    if email_text is not None:
+        shown = str(email_file)
+    else:
+        try:
+            shown = str(path.resolve().relative_to(ROOT))
+        except ValueError:
+            shown = str(path)
     return TaskState(
         run_id=run_id or scope.run_id or f"run-{uuid.uuid4().hex[:12]}",
         email_file=shown,
-        email=path.read_text(encoding="utf-8"),
+        email=email_text if email_text is not None else path.read_text(encoding="utf-8"),
         ticket_id=scope.ticket_id,
         task_scope=scope.model_dump(),
         intake=None, policy_number=None, policy_source=None, corrections=0, customer=None,

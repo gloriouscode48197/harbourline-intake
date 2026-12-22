@@ -1,0 +1,16 @@
+# Never in the image: secrets, local environments, git history, run outputs.
+.env
+.env.*
+!.env.example
+.venv/
+.git/
+.github/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+# Built at startup on Render (its disk is ephemeral); a local copy may hold the query cache.
+index/
+# Eval runs, traces and audit logs stay out of the image.
+runs/
+tests/

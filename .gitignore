@@ -3,3 +3,6 @@
 __pycache__/
 .pytest_cache/
 index/
+
+# The local service: its audit log (tool calls, email text redacted)
+runs/service/
