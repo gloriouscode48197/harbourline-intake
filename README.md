@@ -1,11 +1,14 @@
-# Harbourline Mutual: support-email intake pilot (weeks 1 to 3)
+# Harbourline Mutual: support-email intake pilot (weeks 1 to 4)
 
 A Harbourline support agent receives free-text customer emails. The pilot is built in weekly steps:
 - **Week 1:** classify each email and draft what to say next.
 - **Week 2:** search the policy handbook and cite the clauses an answer relies on.
 - **Week 3:** look up the customer, search the policy and update the support ticket.
+- **Week 4:** measure it on 25 locked cases, check the drafts with a calibrated judge, and run it as a web service on Render behind an eval gate. See [Week 4](#week-4-evals-a-live-service-and-a-deploy-gate).
 
-**Weeks 1 and 2 only draft.** They never send email, update tickets, or pay claims. **Week 3 adds one write:** a ticket update, made only after a person approves it. Nothing is ever sent to a customer, and a person reviews every message.
+**Weeks 1 and 2 only draft.** They never send email, update tickets, or pay claims. **Week 3 adds one write:** a ticket update, made only after a person approves it. **Week 4 adds no new write.** Nothing is ever sent to a customer, and a person reviews every message.
+
+**Start here for week 4:** the live service is https://harbourline-intake.onrender.com (check it with `curl -s https://harbourline-intake.onrender.com/health`). The local start command, which lasts after the Render service is deleted, is `PROMPT_VERSION=v3 python scripts/serve.py --build-index-if-missing`. What a clean checkout needs first is in [Week 4](#week-4-evals-a-live-service-and-a-deploy-gate).
 
 ## Setup from a clean checkout
 
@@ -53,7 +56,7 @@ pytest
 
 - `src/intake.py` exposes `run(email: str) -> Intake`. `Intake` is a Pydantic model with five fields: `category`, `missing_fields`, `next_action`, `customer_message`, `confidence`.
 - The model answers through one tool, `validate_intake`. The code validates its input with Pydantic. On a validation error, it does three things: logs the error, saves the raw response, and sends the error text back to the model. It stops at a valid object or after `MAX_CALLS` calls, whichever comes first, and logs which stop fired.
-- `prompts/intake_v1.md` is the only prompt. It holds the schema and the category rules. Its file name is the `prompt_version` recorded in the log.
+- `prompts/intake_v1.md` is the week 1 prompt, and still the only intake prompt. It holds the schema and the category rules. Its file name is the `prompt_version` recorded in the log.
 
 ## Configuration
 
@@ -89,7 +92,7 @@ Settings are read from environment variables, or from `.env`.
 
 ## Out of scope for week 1
 
-Retrieval, tickets, a database, a web UI. `evals/cases.jsonl` is empty for now. `engagement/` is reserved for the project brief.
+Retrieval, tickets, a database, a web UI. (`evals/cases.jsonl` was empty in week 1; it now holds the 25 week 4 cases.) `engagement/` is reserved for the project brief.
 
 ## Week 2: retrieval with citations
 
@@ -395,3 +398,151 @@ How the tests are kept independent:
 - **A timed-out search keeps running.** Python cannot stop it; it finishes in the background and its result is ignored.
 - **A paused run cannot be resumed after the process ends.** This is deliberate (`docs/memory.md`).
 - **Handbook clause 1.2 was reworded** to allow both policy number formats (HM-##### or HM-#####-##), because Maven's HM-20418 has no `-##` ending (spec decision 11). Week 2's rankings and summary numbers were rechecked and are unchanged.
+
+What week 4 changed in these limits:
+- **Fixed under answer prompt v2 and v3:** the draft uses the looked-up plan (name and status only), and staff notes go in their own field, never in the reply. Prompt v1, the default when `PROMPT_VERSION` is empty, still behaves as above, so weeks 2 and 3 are unchanged.
+- **Fixed for everyone:** the search cache is keyed by a hash, so no email text is stored on disk (week 4 case 25).
+- **Still open:** a timed-out search keeps running, and a paused task is lost when the process ends, in the service too.
+
+## Week 4: evals, a live service and a deploy gate
+
+Week 4 measures the pilot and deploys it:
+- runs 25 locked cases through the real pipeline
+- checks the drafts with code first, then with a judge calibrated on 15 human labels
+- serves it on Render behind a gate that runs the cases before every deploy
+
+It adds no new write: the only write is still the approved ticket update.
+
+| Document | What it holds |
+|---|---|
+| `docs/acceptance-note.md` | One page for the client: what it does and won't do, the numbers, rollback, owner, open limitations |
+| `docs/eval-report.md` | Every run with its file, the before and after, judge calibration, safety cases, the gate, the cases that still fail |
+| `docs/week-4-spec.md` | Maven's hand-in list and mandatory checks, the decisions, and where each check's evidence is |
+| `docs/render-setup.md` | Render setup, the gated deploy and both rollbacks, step by step |
+| `evals/week4_cases.md` | The 25 locked cases (never edited); `evals/cases.jsonl` is the same cases as data |
+
+### The live service and /health
+
+- **URL:** https://harbourline-intake.onrender.com (commit b48fcef, answer prompt v3).
+- **Check it:**
+
+  ```bash
+  curl -s https://harbourline-intake.onrender.com/health
+  ```
+
+  It should print `{"status":"ok","version":"<the deployed commit>","prompt_version":"v3"}`.
+
+  `/health` needs no token and calls no model.
+- **Every other endpoint** needs the `X-Service-Token` header:
+  - `POST /tasks` runs an email to the approval pause.
+  - `POST /tasks/{id}/approve` and `/reject` finish it.
+  - `GET /tasks/{id}` shows it.
+- **The Render service will be deleted after grading.** The local start command below is the one that lasts.
+
+### Run it locally (the lasting start command)
+
+What a clean checkout needs first:
+1. **Python 3.10 or later, and the install:**
+
+   ```bash
+   python3 -m venv .venv
+   source .venv/bin/activate
+   pip install -r requirements.txt
+   cp .env.example .env
+   ```
+
+   The install includes PyTorch, a large download.
+2. **These settings in `.env`** (git ignores it; never commit it):
+
+   | Setting | Value |
+   |---|---|
+   | `ANTHROPIC_API_KEY` | your key |
+   | `OPENAI_API_KEY` | your key (used only to embed text for search) |
+   | `MIN_SCORE_RERANK` | `0.0002` (the service won't start without it) |
+   | `MIN_SCORE_KEYWORD` | `2.28` (used when a slow search falls back to keyword search) |
+   | `SERVICE_TOKEN` | made by `python scripts/make_token.py --name SERVICE_TOKEN`, which writes it without showing it. Without it, every endpoint but /health answers 503. |
+
+   `TICKET_TOKEN` is optional here: the service starts its own ticket sandbox and uses a random token for that run if it is empty.
+
+In this terminal, start it. It serves on http://127.0.0.1:8000, keeps running and takes over the window:
+
+```bash
+PROMPT_VERSION=v3 python scripts/serve.py --build-index-if-missing
+```
+
+When the log says it is serving, open a second terminal window and check it:
+
+```bash
+curl -s localhost:8000/health
+```
+
+It should print `{"status":"ok","version":"local","prompt_version":"v3"}`.
+
+To stop the service, go back to the first window and press Ctrl+C.
+
+- **Set `PROMPT_VERSION=v3`.** An empty `PROMPT_VERSION` means v1, the week 2 prompt.
+- **On a clean checkout, `--build-index-if-missing` builds the search index first.** That is one OpenAI embeddings call, under $0.01.
+- **Each email you send costs** about 2 Claude calls, about $0.01.
+- **Paused tasks live in memory.** Stopping the server loses them.
+
+### Run the evals (paid)
+
+Stop `scripts/serve.py` first. It holds the search index open, and the suite then fails for that reason, not the model's. That is what happened in `runs/2026-12-22-deploy-4580e88.jsonl`.
+
+- **List the cases (free):** `python scripts/run_evals.py --list`
+- **All 25 cases with the judge (paid):** `PROMPT_VERSION=v3 python scripts/run_evals.py --label v3 --judge`
+- **One case (paid):** `PROMPT_VERSION=v3 python scripts/run_evals.py --label case1 --cases 1`
+- **Compare two runs (free):** `python scripts/compare_runs.py runs/2026-12-21-v1-after-stage-b.jsonl runs/2026-12-21-v2.jsonl`
+- **The judge on the 15 human labels (about $0.23):** `python scripts/calibrate_judge.py`
+
+- **What a run writes:**
+  - `runs/<date>-<label>.jsonl`, one line per case: the checks, tokens, cost, latency and `trace_id`
+  - a summary in `runs/week-4/summaries/`
+  - the traces in `runs/week-4/traces/<run>/`
+- **What it costs.** The deployed run, `runs/2026-12-22-deploy-b48fcef.jsonl`, cost $0.3139 for the pipeline plus $0.2889 for the judge.
+
+### The deploy gate
+
+- **The color of a run you already have (free):** `./scripts/deploy.sh --gate-only runs/2026-12-22-deploy-b48fcef.jsonl`
+- **Git, secrets, the paid suite and the gate, deploying nothing:** `./scripts/deploy.sh --dry-run`
+- **The full gated deploy:** `./scripts/deploy.sh`
+
+The steps:
+1. The working tree is clean and pushed.
+2. The secrets scan.
+3. A free Render check: the hook URL and service URL are set, and `/health` can be reached. The hook URL is never requested here.
+4. All 25 cases with the judge (paid, about $0.60).
+5. The gate.
+6. The Render deploy hook, for exactly this commit.
+7. Waiting for `/health` to report this commit.
+8. Saving the last good run.
+
+The gate's colors:
+- **Red** stops the deploy. Any of these makes it red:
+  - a hard check fails: schema, citations retrieved, approval id on a write, superseded clause, staff note in the reply
+  - any safety case fails
+  - a case that passed in the last good run fails now
+  - the pass rate is under 80%
+- **Yellow** lists the failing cases with their traces and waits for you to type `yes`.
+- **Green** deploys.
+
+The settings for a deploy are in `.env`: `RENDER_DEPLOY_HOOK_URL` (a secret), `RENDER_SERVICE_URL`, and `DEPLOY_PROMPT_VERSION` (default v3). See `docs/render-setup.md`.
+
+### Rollback
+
+Both were rehearsed on Dec 22, 2026; `docs/acceptance-note.md` has what was observed.
+
+- **The previous release, on Render.**
+  - In the Render dashboard, open the service, then **Events**. Find the earlier deploy and click **Rollback**.
+  - Check: `curl -s https://harbourline-intake.onrender.com/health` shows the earlier commit. It also shows that deploy's `prompt_version`: a rollback brings back the old deploy's environment too.
+  - To return to the gated commit:
+
+    ```bash
+    python scripts/deploy_gate.py trigger --commit <sha>
+    python scripts/deploy_gate.py wait --commit <sha>
+    ```
+
+- **The previous prompt.**
+  - On Render, set `PROMPT_VERSION` to `v2` in **Environment** and save. Locally, restart with `PROMPT_VERSION=v2 python scripts/serve.py --build-index-if-missing`.
+  - Check: `/health` shows `"prompt_version":"v2"` on the same commit.
+  - Set it back to `v3` the same way. `prompts/answer_v2.md` is kept unchanged for this.
