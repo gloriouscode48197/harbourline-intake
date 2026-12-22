@@ -45,6 +45,12 @@ and the service pass ALL_CATEGORIES:
   other             intake ─> acknowledge ─> approval (PAUSE). No lookup, no search and
                     no extra Claude call: the draft is the week 1 intake's own reply.
                     The acknowledge node exists only when "other" is turned on.
+                    If that reply mentions another customer, it escalates instead.
+
+Week 4 privacy guard (src/privacy.py, case 24): every draft is checked for
+another customer's name, policy number, claim number or note text. In the draft
+step the problem goes back to Claude to redraft (a decline without naming or
+confirming anyone); if it is still there after MAX_CALLS, the run escalates.
 """
 
 from __future__ import annotations
@@ -65,6 +71,7 @@ from pydantic import ValidationError
 from answer import AnswerFailed, AnswerTrace, answer
 from emails import email_query, policy_numbers_in
 from intake import Config, IntakeFailed, RunTrace, make_client, run
+from privacy import reply_guard
 from retrieval import RetrievalResult
 from tools import AgentConfig, Approval, LookupOk, SearchOk, TaskScope, TicketOk, Toolbox, ToolError
 
@@ -314,6 +321,9 @@ def build_graph(
     def acknowledge_node(state: TaskState) -> dict[str, Any]:
         """An "other" email: the reply is the week 1 intake's own draft. No tool, no Claude call."""
         started = time.perf_counter()
+        problem = reply_guard(state["task_scope"]["customer_id"])(state["intake"]["customer_message"])
+        if problem:  # no Claude retry on this path: a person takes it, and the reply is not kept
+            return _fail(state, "acknowledge", started, "names_other_customer", problem)
         draft = {"source": INTAKE_DRAFT, "evidence": None, "citations": [],
                  "customer_message": state["intake"]["customer_message"],
                  "retrieved_chunk_ids": [], "cited_chunks": []}
@@ -391,7 +401,8 @@ def build_graph(
         try:
             drafted = answer(result.query, result.customer_id, result=result, config=config,
                              retrieval_config=tools.retrieval_config, client=budget,
-                             raw_dir=raw_dir, trace=trace)
+                             raw_dir=raw_dir, trace=trace,
+                             reply_guard=reply_guard(state["task_scope"]["customer_id"]))
         except StepBudgetExceeded as exc:
             return _fail(state, "draft", started, "step_budget", str(exc),
                          update={"model_turns": budget.used}, model_calls=trace.model_calls)
@@ -521,7 +532,7 @@ def build_graph(
         "update": ("end", "escalate"),
     }
     if "other" in categories:
-        edges["acknowledge"] = ("approval",)
+        edges["acknowledge"] = ("approval", "escalate")
     for node, targets in edges.items():
         graph.add_conditional_edges(node, by_route, {t: END if t == "end" else t for t in targets})
     graph.add_edge("escalate", END)

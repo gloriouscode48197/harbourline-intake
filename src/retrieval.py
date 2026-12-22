@@ -18,6 +18,7 @@ Nothing in this module calls Claude.
 
 from __future__ import annotations
 
+import hashlib
 import json
 import logging
 import math
@@ -289,7 +290,15 @@ class CrossEncoderReranker:
 
 
 class CachedEmbedder:
-    """Remembers query embeddings in index/query_cache.json, so a rerun makes no API call."""
+    """Remembers query embeddings in index/query_cache.json, so a rerun makes no API call.
+
+    Each entry is keyed by a SHA-256 hash of "<embedding model>\n<text>", never by
+    the text itself: in week 3 the text is the customer's email, and it must not
+    sit on disk (week 4, case 25). A hash cannot be turned back into the text.
+    An older cache keyed by the plain text is converted when it is opened: each
+    key is replaced by its hash, the vectors are kept (no new embedding call),
+    and the file is rewritten at once.
+    """
 
     def __init__(self, make_inner: Callable[[], Embedder], model: str, path: Path | None):
         self._make_inner = make_inner
@@ -298,19 +307,40 @@ class CachedEmbedder:
         self._path = path
         self._cache: dict[str, list[float]] = {}
         if path is not None and path.exists():
-            self._cache = json.loads(path.read_text(encoding="utf-8"))
+            stored = json.loads(path.read_text(encoding="utf-8"))
+            self._cache = {key if _is_hash(key) else cache_key(key): vector for key, vector in stored.items()}
+            if len(self._cache) != len(stored) or any(not _is_hash(key) for key in stored):
+                self._save()
+
+    def key(self, text: str) -> str:
+        return cache_key(f"{self.model}\n{text}")
 
     def embed(self, texts: Sequence[str]) -> list[list[float]]:
-        keys = [f"{self.model}\n{text}" for text in texts]
+        keys = [self.key(text) for text in texts]
         todo = [text for key, text in zip(keys, texts) if key not in self._cache]
         if todo:
             if self._inner is None:
                 self._inner = self._make_inner()
             for text, vector in zip(todo, self._inner.embed(todo)):
-                self._cache[f"{self.model}\n{text}"] = vector
-            if self._path is not None:
-                self._path.write_text(json.dumps(self._cache), encoding="utf-8")
+                self._cache[self.key(text)] = vector
+            self._save()
         return [self._cache[key] for key in keys]
+
+    def _save(self) -> None:
+        if self._path is not None:
+            self._path.write_text(json.dumps(self._cache), encoding="utf-8")
+
+
+_HASH = re.compile(r"^[0-9a-f]{64}$")
+
+
+def cache_key(model_and_text: str) -> str:
+    """The cache key for "<model>\n<text>": its SHA-256 hash, in hex."""
+    return hashlib.sha256(model_and_text.encode("utf-8")).hexdigest()
+
+
+def _is_hash(key: str) -> bool:
+    return bool(_HASH.match(key))
 
 
 class SearchIndex:

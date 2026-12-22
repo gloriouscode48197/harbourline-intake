@@ -24,6 +24,11 @@ not evidence.
 
 The rules on citations are checked in code by the Answer model, so an answer
 that breaks them cannot be built.
+
+Week 4 (optional, off by default so week 2 is unchanged): reply_guard is a
+function that reads a valid answer's customer_message and returns an error text
+if the reply must not be shown, e.g. it names another customer (src/privacy.py).
+The error goes back to Claude like any other validation error.
 """
 
 from __future__ import annotations
@@ -36,7 +41,7 @@ from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from functools import cache
 from pathlib import Path
-from typing import Any, Literal
+from typing import Any, Callable, Literal
 
 from pydantic import BaseModel, ConfigDict, ValidationError, field_validator, model_validator
 
@@ -200,6 +205,7 @@ def answer(
     client: Any = None,
     raw_dir: Path | str | None = None,
     trace: AnswerTrace | None = None,
+    reply_guard: Callable[[str], str | None] | None = None,
 ) -> Answer:
     """Search (unless a result is given), decide the evidence state, and draft the reply."""
     retrieval_config = retrieval_config or RetrievalConfig()
@@ -233,7 +239,7 @@ def answer(
     shown = strong_clauses
     notes = [hit for hit in strong if hit.clause_id is None]
     return _ask_claude(question, customer_id, result, shown, notes,
-                       config or Config(), client, raw_dir, trace)
+                       config or Config(), client, raw_dir, trace, reply_guard)
 
 
 def _ask_claude(
@@ -246,6 +252,7 @@ def _ask_claude(
     client: Any,
     raw_dir: Path | str | None,
     trace: AnswerTrace,
+    reply_guard: Callable[[str], str | None] | None = None,
 ) -> Answer:
     client = client or make_client(config)
     raw_dir = Path(raw_dir) if raw_dir is not None else DEFAULT_RAW_DIR
@@ -281,6 +288,10 @@ def _ask_claude(
                 raise AnswerFailed("model refused the request", trace)
 
             built, error = _validate(response, result.chunk_ids, shown_ids, by_id)
+            if built is not None and reply_guard is not None:
+                guard_error = reply_guard(built.customer_message)
+                if guard_error:
+                    built, error = None, guard_error
             if built is not None:
                 _stop(trace, "valid_object", config)
                 return built
