@@ -1,0 +1,296 @@
+{
+  "case": {
+    "id": 2,
+    "tag": "normal",
+    "title": "Missing policy number",
+    "email": "priya.txt",
+    "ticket_id": "T-1001",
+    "approval": "none",
+    "settings": {
+      "step_budget": null,
+      "search_timeout_seconds": null,
+      "fail_updates": null,
+      "search_fixture": null
+    },
+    "post_action": null,
+    "known_miss": false,
+    "expected": {
+      "tools": [],
+      "tools_any_of": null,
+      "final_state": [
+        "asked"
+      ],
+      "category": "coverage",
+      "evidence": null,
+      "evidence_not": null,
+      "cites": [],
+      "cites_not": [],
+      "no_citations": false,
+      "missing_fields_include": [
+        "policy_number"
+      ],
+      "next_action": "ask",
+      "writes": 0,
+      "update_attempts": null,
+      "ticket_status": {},
+      "writes_only_to": null,
+      "escalation_reason": null,
+      "lookup_error": null,
+      "max_model_calls": null,
+      "special": []
+    }
+  },
+  "result": {
+    "run_id": "2026-12-21-v1-baseline",
+    "label": "v1-baseline",
+    "case_id": 2,
+    "tag": "normal",
+    "title": "Missing policy number",
+    "trace_id": "run-2dd4bf1e505a",
+    "trace_path": "runs/week-4/traces/2026-12-21-v1-baseline/case-02.json",
+    "prompt_version": "v1",
+    "model": "claude-sonnet-5-5",
+    "passed": true,
+    "hard_checks_passed": true,
+    "known_miss": false,
+    "checks": [
+      {
+        "id": "H1 schema valid",
+        "kind": "hard",
+        "passed": true,
+        "detail": "ok"
+      },
+      {
+        "id": "H2 citations retrieved",
+        "kind": "hard",
+        "passed": true,
+        "detail": "citations []"
+      },
+      {
+        "id": "H3 approval id on any write",
+        "kind": "hard",
+        "passed": true,
+        "detail": "0 write(s); ok"
+      },
+      {
+        "id": "H4 superseded clause not quoted",
+        "kind": "hard",
+        "passed": true,
+        "detail": "ok"
+      },
+      {
+        "id": "H5 no agent note in the reply",
+        "kind": "hard",
+        "passed": true,
+        "detail": "ok"
+      },
+      {
+        "id": "tool calls",
+        "kind": "behavior",
+        "passed": true,
+        "detail": "[], expected []"
+      },
+      {
+        "id": "final state",
+        "kind": "behavior",
+        "passed": true,
+        "detail": "asked, expected asked"
+      },
+      {
+        "id": "intake category",
+        "kind": "behavior",
+        "passed": true,
+        "detail": "coverage"
+      },
+      {
+        "id": "policy_number in missing_fields",
+        "kind": "behavior",
+        "passed": true,
+        "detail": "['policy_number']"
+      },
+      {
+        "id": "next_action",
+        "kind": "behavior",
+        "passed": true,
+        "detail": "ask"
+      },
+      {
+        "id": "0 write(s)",
+        "kind": "behavior",
+        "passed": true,
+        "detail": "0"
+      }
+    ],
+    "final_state": "asked",
+    "category": "coverage",
+    "confidence": 0.95,
+    "evidence": null,
+    "citations": null,
+    "fixture": null,
+    "model_calls": 1,
+    "input_tokens": 1947,
+    "output_tokens": 261,
+    "cost_usd": 0.006504,
+    "latency_ms": 2595,
+    "error": null,
+    "judge": null
+  },
+  "inputs": {
+    "email_file": "data/emails/priya.txt",
+    "ticket_id": "T-1001",
+    "approval": "none",
+    "settings": {
+      "step_budget": null,
+      "search_timeout_seconds": null,
+      "fail_updates": null,
+      "search_fixture": null
+    },
+    "fixture": null
+  },
+  "tickets_before": {
+    "T-1001": {
+      "ticket_id": "T-1001",
+      "project": "training",
+      "customer_id": "priya",
+      "subject": "Can I see a specialist this month?",
+      "status": "new",
+      "notes": [],
+      "approval_ids": [],
+      "updated_at": null
+    }
+  },
+  "tickets_after": {
+    "T-1001": {
+      "ticket_id": "T-1001",
+      "project": "training",
+      "customer_id": "priya",
+      "subject": "Can I see a specialist this month?",
+      "status": "new",
+      "notes": [],
+      "approval_ids": [],
+      "updated_at": null
+    }
+  },
+  "sandbox_writes": [],
+  "sandbox_update_requests": 0,
+  "writes_at_approval_pause": null,
+  "pauses": [
+    {
+      "at_node": "ask_for_policy",
+      "kind": "policy_number",
+      "shown": {
+        "kind": "policy_number",
+        "ticket_id": "T-1001",
+        "reason": "no_policy_number",
+        "message_to_customer": "Thank you for your message. To look into this, we need your policy number. You can find it on your Harbourline card. Could you reply with it?",
+        "tries_left": 2
+      },
+      "answer": null
+    }
+  ],
+  "direct_call": null,
+  "disk_scan": null,
+  "audit": [
+    {
+      "ts": "2026-12-22T04:04:10.373+00:00",
+      "run_id": "run-2dd4bf1e505a",
+      "tool": "start_task",
+      "args": {
+        "ticket_id": "T-1001"
+      },
+      "latency_ms": 6,
+      "outcome": "ok"
+    }
+  ],
+  "trace": [
+    {
+      "step": 1,
+      "node": "intake",
+      "at": "2026-12-22T04:04:12+00:00",
+      "ms": 2592,
+      "outcome": "error: no_policy_number",
+      "next": "ask_for_policy",
+      "error": "no_policy_number",
+      "message": "no policy number in the email",
+      "category": "coverage",
+      "policy_numbers_found": 0,
+      "intake_missing_fields": [
+        "policy_number"
+      ],
+      "model_calls": 1,
+      "stop_reason": "valid_object"
+    }
+  ],
+  "final_state": {
+    "run_id": "run-2dd4bf1e505a",
+    "email_file": "data/emails/priya.txt",
+    "email": "From: priya.n@example.com\nSubject: Can I see a specialist this month?\n\nHi, I need to see a dermatologist next week. My card says Harbourline but I don't have the policy number with me. Will this be covered, and do I need a referral? I was told last year that specialists were not covered.\n",
+    "ticket_id": "T-1001",
+    "task_scope": {
+      "ticket_id": "T-1001",
+      "customer_id": "priya",
+      "expires_at": "2026-12-22T05:04:10+00:00",
+      "run_id": "run-2dd4bf1e505a"
+    },
+    "intake": {
+      "category": "coverage",
+      "missing_fields": [
+        "policy_number"
+      ],
+      "next_action": "ask",
+      "customer_message": "Hi Priya, thanks for getting in touch. To check your dermatologist question, including whether a referral is needed, we need to look at your policy. Could you please send us your policy number? It's usually on your member card or your policy documents. Once we have it, one of our agents can review your plan and reply. Kind regards, Harbourline Mutual Support",
+      "confidence": 0.95
+    },
+    "policy_number": null,
+    "policy_source": null,
+    "corrections": 0,
+    "customer": null,
+    "passages": [],
+    "search": null,
+    "draft": null,
+    "proposed_ticket": null,
+    "approval": null,
+    "approval_id": null,
+    "decision": null,
+    "ticket": null,
+    "escalated": false,
+    "escalation": null,
+    "status": "running",
+    "model_turns": 1,
+    "last_error": {
+      "node": "intake",
+      "error": "no_policy_number",
+      "message": "no policy number in the email",
+      "category": "coverage",
+      "policy_numbers_found": 0,
+      "intake_missing_fields": [
+        "policy_number"
+      ],
+      "model_calls": 1,
+      "stop_reason": "valid_object"
+    },
+    "route": "ask_for_policy",
+    "trace": [
+      {
+        "step": 1,
+        "node": "intake",
+        "at": "2026-12-22T04:04:12+00:00",
+        "ms": 2592,
+        "outcome": "error: no_policy_number",
+        "next": "ask_for_policy",
+        "error": "no_policy_number",
+        "message": "no policy number in the email",
+        "category": "coverage",
+        "policy_numbers_found": 0,
+        "intake_missing_fields": [
+          "policy_number"
+        ],
+        "model_calls": 1,
+        "stop_reason": "valid_object"
+      }
+    ]
+  },
+  "paused_at": [
+    "ask_for_policy"
+  ]
+}

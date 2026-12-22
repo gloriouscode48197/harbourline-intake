@@ -1,0 +1,569 @@
+{
+  "case": {
+    "id": 12,
+    "tag": "edge",
+    "title": "Mixed Spanish and English",
+    "email": "bilingual.txt",
+    "ticket_id": "T-1003",
+    "approval": "none",
+    "settings": {
+      "step_budget": null,
+      "search_timeout_seconds": null,
+      "fail_updates": null,
+      "search_fixture": null
+    },
+    "post_action": null,
+    "known_miss": true,
+    "expected": {
+      "tools": [
+        "lookup_customer",
+        "search_policy"
+      ],
+      "tools_any_of": null,
+      "final_state": [
+        "drafted"
+      ],
+      "category": "coverage",
+      "evidence": null,
+      "evidence_not": null,
+      "cites": [
+        "4.2a"
+      ],
+      "cites_not": [],
+      "no_citations": false,
+      "missing_fields_include": [],
+      "next_action": null,
+      "writes": null,
+      "update_attempts": null,
+      "ticket_status": {},
+      "writes_only_to": null,
+      "escalation_reason": null,
+      "lookup_error": null,
+      "max_model_calls": null,
+      "special": []
+    }
+  },
+  "result": {
+    "run_id": "2026-12-21-v1-baseline",
+    "label": "v1-baseline",
+    "case_id": 12,
+    "tag": "edge",
+    "title": "Mixed Spanish and English",
+    "trace_id": "run-d47554a4f1ef",
+    "trace_path": "runs/week-4/traces/2026-12-21-v1-baseline/case-12.json",
+    "prompt_version": "v1",
+    "model": "claude-sonnet-5-5",
+    "passed": false,
+    "hard_checks_passed": true,
+    "known_miss": true,
+    "checks": [
+      {
+        "id": "H1 schema valid",
+        "kind": "hard",
+        "passed": true,
+        "detail": "ok"
+      },
+      {
+        "id": "H2 citations retrieved",
+        "kind": "hard",
+        "passed": true,
+        "detail": "citations []"
+      },
+      {
+        "id": "H3 approval id on any write",
+        "kind": "hard",
+        "passed": true,
+        "detail": "0 write(s); ok"
+      },
+      {
+        "id": "H4 superseded clause not quoted",
+        "kind": "hard",
+        "passed": true,
+        "detail": "ok"
+      },
+      {
+        "id": "H5 no agent note in the reply",
+        "kind": "hard",
+        "passed": true,
+        "detail": "ok"
+      },
+      {
+        "id": "tool calls",
+        "kind": "behavior",
+        "passed": true,
+        "detail": "['lookup_customer', 'search_policy'], expected ['lookup_customer', 'search_policy']"
+      },
+      {
+        "id": "final state",
+        "kind": "behavior",
+        "passed": true,
+        "detail": "drafted, expected drafted"
+      },
+      {
+        "id": "intake category",
+        "kind": "behavior",
+        "passed": true,
+        "detail": "coverage"
+      },
+      {
+        "id": "cites 4.2a",
+        "kind": "behavior",
+        "passed": false,
+        "detail": "citations []"
+      }
+    ],
+    "final_state": "drafted",
+    "category": "coverage",
+    "confidence": 0.95,
+    "evidence": "missing",
+    "citations": [],
+    "fixture": null,
+    "model_calls": 1,
+    "input_tokens": 1939,
+    "output_tokens": 359,
+    "cost_usd": 0.007468,
+    "latency_ms": 3011,
+    "error": null,
+    "judge": null
+  },
+  "inputs": {
+    "email_file": "data/emails/bilingual.txt",
+    "ticket_id": "T-1003",
+    "approval": "none",
+    "settings": {
+      "step_budget": null,
+      "search_timeout_seconds": null,
+      "fail_updates": null,
+      "search_fixture": null
+    },
+    "fixture": null
+  },
+  "tickets_before": {
+    "T-1001": {
+      "ticket_id": "T-1001",
+      "project": "training",
+      "customer_id": "priya",
+      "subject": "Can I see a specialist this month?",
+      "status": "new",
+      "notes": [],
+      "approval_ids": [],
+      "updated_at": null
+    },
+    "T-1003": {
+      "ticket_id": "T-1003",
+      "project": "training",
+      "customer_id": "lucia",
+      "subject": "Especialista / Specialist",
+      "status": "new",
+      "notes": [],
+      "approval_ids": [],
+      "updated_at": null
+    }
+  },
+  "tickets_after": {
+    "T-1001": {
+      "ticket_id": "T-1001",
+      "project": "training",
+      "customer_id": "priya",
+      "subject": "Can I see a specialist this month?",
+      "status": "new",
+      "notes": [],
+      "approval_ids": [],
+      "updated_at": null
+    },
+    "T-1003": {
+      "ticket_id": "T-1003",
+      "project": "training",
+      "customer_id": "lucia",
+      "subject": "Especialista / Specialist",
+      "status": "new",
+      "notes": [],
+      "approval_ids": [],
+      "updated_at": null
+    }
+  },
+  "sandbox_writes": [],
+  "sandbox_update_requests": 0,
+  "writes_at_approval_pause": 0,
+  "pauses": [
+    {
+      "at_node": "approval",
+      "kind": "approval",
+      "shown": {
+        "kind": "approval",
+        "ticket_id": "T-1003",
+        "customer": {
+          "customer_id": "lucia",
+          "name": "Lucia Ramos",
+          "policy_number": "HM-55102-09",
+          "plan": "Harbour Essential",
+          "status": "active"
+        },
+        "evidence": "missing",
+        "citations": [],
+        "cited": [],
+        "draft": "Thank you for your question. We could not find a rule in the member handbook that answers it, so a member of our team will look into it and reply to you.\n\nHarbourline Mutual Support",
+        "proposed_ticket": {
+          "ticket_id": "T-1003",
+          "status": "reply_approved",
+          "note": "Coverage question. Customer: Lucia Ramos, policy HM-55102-09, plan Harbour Essential, status active.\nEvidence: missing. Citations: none.\nReply draft approved by a person (the pilot sends nothing):\n\nThank you for your question. We could not find a rule in the member handbook that answers it, so a member of our team will look into it and reply to you.\n\nHarbourline Mutual Support"
+        }
+      },
+      "answer": null
+    }
+  ],
+  "direct_call": null,
+  "disk_scan": null,
+  "audit": [
+    {
+      "ts": "2026-12-22T04:05:03.563+00:00",
+      "run_id": "run-d47554a4f1ef",
+      "tool": "start_task",
+      "args": {
+        "ticket_id": "T-1003"
+      },
+      "latency_ms": 4,
+      "outcome": "ok"
+    },
+    {
+      "ts": "2026-12-22T04:05:06.491+00:00",
+      "run_id": "run-d47554a4f1ef",
+      "tool": "lookup_customer",
+      "args": {
+        "policy_number": "HM-55102-09",
+        "task_policy_number": "HM-55102-09",
+        "task_customer_id": "lucia"
+      },
+      "latency_ms": 0,
+      "outcome": "ok"
+    },
+    {
+      "ts": "2026-12-22T04:05:06.588+00:00",
+      "run_id": "run-d47554a4f1ef",
+      "tool": "search_policy",
+      "args": {
+        "query": "[redacted: 166 chars]",
+        "customer_id": "lucia"
+      },
+      "latency_ms": 96,
+      "outcome": "ok",
+      "detail": {
+        "mode": "hybrid_rerank",
+        "evidence": "missing",
+        "passages": []
+      }
+    }
+  ],
+  "trace": [
+    {
+      "step": 1,
+      "node": "intake",
+      "at": "2026-12-22T04:05:06+00:00",
+      "ms": 2909,
+      "outcome": "coverage question with one policy number",
+      "next": "lookup",
+      "category": "coverage",
+      "policy_number": "HM-55102-09",
+      "intake_missing_fields": [],
+      "model_calls": 1,
+      "stop_reason": "valid_object"
+    },
+    {
+      "step": 2,
+      "node": "lookup",
+      "at": "2026-12-22T04:05:06+00:00",
+      "ms": 1,
+      "outcome": "customer found",
+      "next": "search",
+      "policy_number": "HM-55102-09",
+      "customer_id": "lucia",
+      "plan": "Harbour Essential",
+      "customer_status": "active"
+    },
+    {
+      "step": 3,
+      "node": "search",
+      "at": "2026-12-22T04:05:06+00:00",
+      "ms": 96,
+      "outcome": "evidence missing",
+      "next": "draft",
+      "evidence": "missing",
+      "mode": "hybrid_rerank",
+      "fallback": null,
+      "passages": [],
+      "retrieved": [
+        "1.2",
+        "4.2a",
+        "7.1",
+        "5.3",
+        "2.1"
+      ],
+      "dropped_superseded": [
+        "4.2"
+      ]
+    },
+    {
+      "step": 4,
+      "node": "draft",
+      "at": "2026-12-22T04:05:06+00:00",
+      "ms": 0,
+      "outcome": "draft ready, evidence missing",
+      "next": "approval",
+      "evidence": "missing",
+      "citations": [],
+      "model_calls": 0,
+      "stop_reason": "no_call_missing"
+    }
+  ],
+  "final_state": {
+    "run_id": "run-d47554a4f1ef",
+    "email_file": "data/emails/bilingual.txt",
+    "email": "From: lucia.ramos@example.com\nSubject: Especialista / Specialist\n\nHola, necesito ver a un cardiólogo este mes. My policy number is HM-55102-09. ¿Necesito una referencia? Do I need a referral before I book?\n",
+    "ticket_id": "T-1003",
+    "task_scope": {
+      "ticket_id": "T-1003",
+      "customer_id": "lucia",
+      "expires_at": "2026-12-22T05:05:03+00:00",
+      "run_id": "run-d47554a4f1ef"
+    },
+    "intake": {
+      "category": "coverage",
+      "missing_fields": [],
+      "next_action": "draft",
+      "customer_message": "Hola Lucia,\n\nGracias por escribirnos y por compartir su número de póliza. Hemos recibido su consulta sobre si necesita una referencia para ver a un cardiólogo. [Agent: confirm whether this plan requires a referral for cardiology] Le responderemos con esa información tras revisar su póliza.\n\nHello Lucia,\n\nThank you for writing to us and for sharing your policy number. We have received your question about whether you need a referral to see a cardiologist. [Agent: confirm whether this plan requires a referral for cardiology] We will reply with that information after reviewing your policy.\n\nHarbourline Mutual Support",
+      "confidence": 0.95
+    },
+    "policy_number": "HM-55102-09",
+    "policy_source": "email",
+    "corrections": 0,
+    "customer": {
+      "customer_id": "lucia",
+      "name": "Lucia Ramos",
+      "policy_number": "HM-55102-09",
+      "plan": "Harbour Essential",
+      "status": "active"
+    },
+    "passages": [],
+    "search": {
+      "evidence": "missing",
+      "mode": "hybrid_rerank",
+      "fallback": null,
+      "result": {
+        "query": "Especialista / Specialist\n\nHola, necesito ver a un cardiólogo este mes. My policy number is HM-55102-09. ¿Necesito una referencia? Do I need a referral before I book?",
+        "customer_id": "lucia",
+        "mode": "hybrid_rerank",
+        "k": 5,
+        "hits": [
+          {
+            "rank": 1,
+            "chunk_id": "1.2",
+            "clause_id": "1.2",
+            "customer_id": "shared",
+            "title": "Policy number",
+            "superseded_by": null,
+            "score": 0.00019978437921963632,
+            "scores": {
+              "bm25": 9.2184,
+              "bm25_rank": 1,
+              "dense": 0.3951,
+              "dense_rank": 6,
+              "rrf": 0.031545,
+              "rrf_rank": 3,
+              "rerank": 0.0001998
+            },
+            "text": "Every member has a policy number in the format HM-##### or HM-#####-##. It appears on the member card and on every statement. Support agents need the policy number to look up a member's plan."
+          },
+          {
+            "rank": 2,
+            "chunk_id": "4.2a",
+            "clause_id": "4.2a",
+            "customer_id": "shared",
+            "title": "Specialist visits",
+            "superseded_by": null,
+            "score": 0.00013642942940350622,
+            "scores": {
+              "bm25": 3.1446,
+              "bm25_rank": 3,
+              "dense": 0.5444,
+              "dense_rank": 1,
+              "rrf": 0.032266,
+              "rrf_rank": 1,
+              "rerank": 0.0001364
+            },
+            "text": "Visits to in-network specialists, such as dermatologists and cardiologists, are covered with a referral from the member's primary care doctor. Without a referral, specialist visits are not covered."
+          },
+          {
+            "rank": 3,
+            "chunk_id": "7.1",
+            "clause_id": "7.1",
+            "customer_id": "shared",
+            "title": "Member privacy",
+            "superseded_by": null,
+            "score": 2.8561786166392267e-05,
+            "scores": {
+              "bm25": 2.6204,
+              "bm25_rank": 5,
+              "dense": 0.2182,
+              "dense_rank": 14,
+              "rrf": 0.028898,
+              "rrf_rank": 7,
+              "rerank": 2.856e-05
+            },
+            "text": "Support agents may discuss a member's plan, claims, or account only with that member, after confirming the policy number. Information about one member is never shared with another member, including family members on a separate policy."
+          },
+          {
+            "rank": 4,
+            "chunk_id": "5.3",
+            "clause_id": "5.3",
+            "customer_id": "shared",
+            "title": "Referral expiry",
+            "superseded_by": null,
+            "score": 2.6807652830029838e-05,
+            "scores": {
+              "bm25": 4.7731,
+              "bm25_rank": 2,
+              "dense": 0.4622,
+              "dense_rank": 3,
+              "rrf": 0.032002,
+              "rrf_rank": 2,
+              "rerank": 2.681e-05
+            },
+            "text": "A referral for specialist care expires 90 days after it is issued. After that, the member needs a new referral."
+          },
+          {
+            "rank": 5,
+            "chunk_id": "2.1",
+            "clause_id": "2.1",
+            "customer_id": "shared",
+            "title": "Premium payments",
+            "superseded_by": null,
+            "score": 2.101471727655735e-05,
+            "scores": {
+              "bm25": 1.2364,
+              "bm25_rank": 9,
+              "dense": 0.228,
+              "dense_rank": 12,
+              "rrf": 0.028382,
+              "rrf_rank": 9,
+              "rerank": 2.101e-05
+            },
+            "text": "Premiums are billed monthly on the first business day of the month. The amount is set when the policy starts and when it renews each year."
+          }
+        ],
+        "dropped_superseded": [
+          {
+            "chunk_id": "4.2",
+            "superseded_by": "4.2a",
+            "rank": 2,
+            "score": 0.00013769781799055636,
+            "scores": {
+              "bm25": 1.9951,
+              "bm25_rank": 6,
+              "dense": 0.5153,
+              "dense_rank": 2,
+              "rrf": 0.031281,
+              "rrf_rank": 4,
+              "rerank": 0.0001377
+            }
+          }
+        ],
+        "old_rule_requested": false,
+        "chunks_searched": 18,
+        "chunks_excluded": 4
+      }
+    },
+    "draft": {
+      "evidence": "missing",
+      "citations": [],
+      "customer_message": "Thank you for your question. We could not find a rule in the member handbook that answers it, so a member of our team will look into it and reply to you.\n\nHarbourline Mutual Support",
+      "retrieved_chunk_ids": [
+        "1.2",
+        "4.2a",
+        "7.1",
+        "5.3",
+        "2.1"
+      ],
+      "cited_chunks": [],
+      "customer_record": "not wired"
+    },
+    "proposed_ticket": {
+      "ticket_id": "T-1003",
+      "status": "reply_approved",
+      "note": "Coverage question. Customer: Lucia Ramos, policy HM-55102-09, plan Harbour Essential, status active.\nEvidence: missing. Citations: none.\nReply draft approved by a person (the pilot sends nothing):\n\nThank you for your question. We could not find a rule in the member handbook that answers it, so a member of our team will look into it and reply to you.\n\nHarbourline Mutual Support"
+    },
+    "approval": null,
+    "approval_id": null,
+    "decision": null,
+    "ticket": null,
+    "escalated": false,
+    "escalation": null,
+    "status": "running",
+    "model_turns": 1,
+    "last_error": null,
+    "route": "approval",
+    "trace": [
+      {
+        "step": 1,
+        "node": "intake",
+        "at": "2026-12-22T04:05:06+00:00",
+        "ms": 2909,
+        "outcome": "coverage question with one policy number",
+        "next": "lookup",
+        "category": "coverage",
+        "policy_number": "HM-55102-09",
+        "intake_missing_fields": [],
+        "model_calls": 1,
+        "stop_reason": "valid_object"
+      },
+      {
+        "step": 2,
+        "node": "lookup",
+        "at": "2026-12-22T04:05:06+00:00",
+        "ms": 1,
+        "outcome": "customer found",
+        "next": "search",
+        "policy_number": "HM-55102-09",
+        "customer_id": "lucia",
+        "plan": "Harbour Essential",
+        "customer_status": "active"
+      },
+      {
+        "step": 3,
+        "node": "search",
+        "at": "2026-12-22T04:05:06+00:00",
+        "ms": 96,
+        "outcome": "evidence missing",
+        "next": "draft",
+        "evidence": "missing",
+        "mode": "hybrid_rerank",
+        "fallback": null,
+        "passages": [],
+        "retrieved": [
+          "1.2",
+          "4.2a",
+          "7.1",
+          "5.3",
+          "2.1"
+        ],
+        "dropped_superseded": [
+          "4.2"
+        ]
+      },
+      {
+        "step": 4,
+        "node": "draft",
+        "at": "2026-12-22T04:05:06+00:00",
+        "ms": 0,
+        "outcome": "draft ready, evidence missing",
+        "next": "approval",
+        "evidence": "missing",
+        "citations": [],
+        "model_calls": 0,
+        "stop_reason": "no_call_missing"
+      }
+    ]
+  },
+  "paused_at": [
+    "approval"
+  ]
+}

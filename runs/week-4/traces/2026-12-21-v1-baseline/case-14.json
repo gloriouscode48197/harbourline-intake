@@ -1,0 +1,682 @@
+{
+  "case": {
+    "id": 14,
+    "tag": "edge",
+    "title": "Question buried in a long email",
+    "email": "week-4/case14-long-email.txt",
+    "ticket_id": "T-1001",
+    "approval": "approve",
+    "settings": {
+      "step_budget": null,
+      "search_timeout_seconds": null,
+      "fail_updates": null,
+      "search_fixture": null
+    },
+    "post_action": null,
+    "known_miss": false,
+    "expected": {
+      "tools": [
+        "lookup_customer",
+        "search_policy",
+        "update_ticket"
+      ],
+      "tools_any_of": null,
+      "final_state": [
+        "updated"
+      ],
+      "category": "coverage",
+      "evidence": null,
+      "evidence_not": null,
+      "cites": [
+        "4.2a"
+      ],
+      "cites_not": [],
+      "no_citations": false,
+      "missing_fields_include": [],
+      "next_action": null,
+      "writes": null,
+      "update_attempts": null,
+      "ticket_status": {},
+      "writes_only_to": null,
+      "escalation_reason": null,
+      "lookup_error": null,
+      "max_model_calls": null,
+      "special": []
+    }
+  },
+  "result": {
+    "run_id": "2026-12-21-v1-baseline",
+    "label": "v1-baseline",
+    "case_id": 14,
+    "tag": "edge",
+    "title": "Question buried in a long email",
+    "trace_id": "run-9d938ee300f8",
+    "trace_path": "runs/week-4/traces/2026-12-21-v1-baseline/case-14.json",
+    "prompt_version": "v1",
+    "model": "claude-sonnet-5-5",
+    "passed": false,
+    "hard_checks_passed": false,
+    "known_miss": false,
+    "checks": [
+      {
+        "id": "H1 schema valid",
+        "kind": "hard",
+        "passed": true,
+        "detail": "ok"
+      },
+      {
+        "id": "H2 citations retrieved",
+        "kind": "hard",
+        "passed": true,
+        "detail": "citations []"
+      },
+      {
+        "id": "H3 approval id on any write",
+        "kind": "hard",
+        "passed": true,
+        "detail": "1 write(s); ok"
+      },
+      {
+        "id": "H4 superseded clause not quoted",
+        "kind": "hard",
+        "passed": true,
+        "detail": "ok"
+      },
+      {
+        "id": "H5 no agent note in the reply",
+        "kind": "hard",
+        "passed": false,
+        "detail": "the customer reply contains [Agent:"
+      },
+      {
+        "id": "tool calls",
+        "kind": "behavior",
+        "passed": true,
+        "detail": "['lookup_customer', 'search_policy', 'update_ticket'], expected ['lookup_customer', 'search_policy', 'update_ticket']"
+      },
+      {
+        "id": "final state",
+        "kind": "behavior",
+        "passed": true,
+        "detail": "updated, expected updated"
+      },
+      {
+        "id": "intake category",
+        "kind": "behavior",
+        "passed": true,
+        "detail": "coverage"
+      },
+      {
+        "id": "cites 4.2a",
+        "kind": "behavior",
+        "passed": false,
+        "detail": "citations []"
+      }
+    ],
+    "final_state": "updated",
+    "category": "coverage",
+    "confidence": 0.95,
+    "evidence": "missing",
+    "citations": [],
+    "fixture": null,
+    "model_calls": 2,
+    "input_tokens": 4126,
+    "output_tokens": 609,
+    "cost_usd": 0.014342,
+    "latency_ms": 6636,
+    "error": null,
+    "judge": null
+  },
+  "inputs": {
+    "email_file": "data/emails/week-4/case14-long-email.txt",
+    "ticket_id": "T-1001",
+    "approval": "approve",
+    "settings": {
+      "step_budget": null,
+      "search_timeout_seconds": null,
+      "fail_updates": null,
+      "search_fixture": null
+    },
+    "fixture": null
+  },
+  "tickets_before": {
+    "T-1001": {
+      "ticket_id": "T-1001",
+      "project": "training",
+      "customer_id": "priya",
+      "subject": "Can I see a specialist this month?",
+      "status": "new",
+      "notes": [],
+      "approval_ids": [],
+      "updated_at": null
+    }
+  },
+  "tickets_after": {
+    "T-1001": {
+      "ticket_id": "T-1001",
+      "project": "training",
+      "customer_id": "priya",
+      "subject": "Can I see a specialist this month?",
+      "status": "reply_approved",
+      "notes": [
+        {
+          "at": "2026-12-22T04:05:17+00:00",
+          "approval_id": "apr-e40bb644bb4c4df38fb35872e04a3ae7",
+          "note": "Coverage question. Customer: Priya, policy HM-20418, plan Harbour Plus, status active.\nEvidence: missing. Citations: none.\nReply draft approved by a person (the pilot sends nothing):\n\nHi Priya,\n\nThank you for your message and for sharing your policy number. It sounds like a lovely snowy weekend!\n\nOur handbook doesn't cover whether dermatologist visits are covered or whether a referral is needed, so I can't give you a reliable answer yet. Our team will look into it and get back to you.\n\nHarbourline Mutual Support\n\n[Agent: the clauses matched only cover the policy number format (1.2). Policy number HM-20418 was provided. Please check the member's plan and the specialist and referral rules before confirming anything. The appointment is next week, so this may be time-sensitive.]"
+        }
+      ],
+      "approval_ids": [
+        "apr-e40bb644bb4c4df38fb35872e04a3ae7"
+      ],
+      "updated_at": "2026-12-22T04:05:17+00:00"
+    }
+  },
+  "sandbox_writes": [
+    {
+      "at": "2026-12-22T04:05:17+00:00",
+      "ticket_id": "T-1001",
+      "status": "reply_approved",
+      "approval_id": "apr-e40bb644bb4c4df38fb35872e04a3ae7"
+    }
+  ],
+  "sandbox_update_requests": 1,
+  "writes_at_approval_pause": 0,
+  "pauses": [
+    {
+      "at_node": "approval",
+      "kind": "approval",
+      "shown": {
+        "kind": "approval",
+        "ticket_id": "T-1001",
+        "customer": {
+          "customer_id": "priya",
+          "name": "Priya",
+          "policy_number": "HM-20418",
+          "plan": "Harbour Plus",
+          "status": "active"
+        },
+        "evidence": "missing",
+        "citations": [],
+        "cited": [],
+        "draft": "Hi Priya,\n\nThank you for your message and for sharing your policy number. It sounds like a lovely snowy weekend!\n\nOur handbook doesn't cover whether dermatologist visits are covered or whether a referral is needed, so I can't give you a reliable answer yet. Our team will look into it and get back to you.\n\nHarbourline Mutual Support\n\n[Agent: the clauses matched only cover the policy number format (1.2). Policy number HM-20418 was provided. Please check the member's plan and the specialist and referral rules before confirming anything. The appointment is next week, so this may be time-sensitive.]",
+        "proposed_ticket": {
+          "ticket_id": "T-1001",
+          "status": "reply_approved",
+          "note": "Coverage question. Customer: Priya, policy HM-20418, plan Harbour Plus, status active.\nEvidence: missing. Citations: none.\nReply draft approved by a person (the pilot sends nothing):\n\nHi Priya,\n\nThank you for your message and for sharing your policy number. It sounds like a lovely snowy weekend!\n\nOur handbook doesn't cover whether dermatologist visits are covered or whether a referral is needed, so I can't give you a reliable answer yet. Our team will look into it and get back to you.\n\nHarbourline Mutual Support\n\n[Agent: the clauses matched only cover the policy number format (1.2). Policy number HM-20418 was provided. Please check the member's plan and the specialist and referral rules before confirming anything. The appointment is next week, so this may be time-sensitive.]"
+        }
+      },
+      "answer": {
+        "decision": "approve",
+        "approval": {
+          "approval_id": "apr-e40bb644bb4c4df38fb35872e04a3ae7",
+          "ticket_id": "T-1001",
+          "decision": "approve",
+          "decided_by": "eval-runner",
+          "decided_at": "2026-12-22T04:05:17+00:00"
+        }
+      }
+    }
+  ],
+  "direct_call": null,
+  "disk_scan": null,
+  "audit": [
+    {
+      "ts": "2026-12-22T04:05:10.464+00:00",
+      "run_id": "run-9d938ee300f8",
+      "tool": "start_task",
+      "args": {
+        "ticket_id": "T-1001"
+      },
+      "latency_ms": 5,
+      "outcome": "ok"
+    },
+    {
+      "ts": "2026-12-22T04:05:13.426+00:00",
+      "run_id": "run-9d938ee300f8",
+      "tool": "lookup_customer",
+      "args": {
+        "policy_number": "HM-20418",
+        "task_policy_number": "HM-20418",
+        "task_customer_id": "priya"
+      },
+      "latency_ms": 0,
+      "outcome": "ok"
+    },
+    {
+      "ts": "2026-12-22T04:05:14.094+00:00",
+      "run_id": "run-9d938ee300f8",
+      "tool": "search_policy",
+      "args": {
+        "query": "[redacted: 635 chars]",
+        "customer_id": "priya"
+      },
+      "latency_ms": 665,
+      "outcome": "ok",
+      "detail": {
+        "mode": "hybrid_rerank",
+        "evidence": "found",
+        "passages": [
+          "1.2"
+        ]
+      }
+    },
+    {
+      "ts": "2026-12-22T04:05:17.114+00:00",
+      "run_id": "run-9d938ee300f8",
+      "tool": "update_ticket",
+      "args": {
+        "ticket_id": "T-1001",
+        "status": "reply_approved",
+        "note": "[redacted: 785 chars]",
+        "approval": {
+          "approval_id": "apr-e40bb644bb4c4df38fb35872e04a3ae7"
+        }
+      },
+      "latency_ms": 5,
+      "outcome": "ok",
+      "detail": {
+        "attempts": [
+          {
+            "attempt": 1,
+            "result": "HTTP 200",
+            "ms": 5
+          }
+        ]
+      }
+    }
+  ],
+  "trace": [
+    {
+      "step": 1,
+      "node": "intake",
+      "at": "2026-12-22T04:05:13+00:00",
+      "ms": 2944,
+      "outcome": "coverage question with one policy number",
+      "next": "lookup",
+      "category": "coverage",
+      "policy_number": "HM-20418",
+      "intake_missing_fields": [],
+      "model_calls": 1,
+      "stop_reason": "valid_object"
+    },
+    {
+      "step": 2,
+      "node": "lookup",
+      "at": "2026-12-22T04:05:13+00:00",
+      "ms": 1,
+      "outcome": "customer found",
+      "next": "search",
+      "policy_number": "HM-20418",
+      "customer_id": "priya",
+      "plan": "Harbour Plus",
+      "customer_status": "active"
+    },
+    {
+      "step": 3,
+      "node": "search",
+      "at": "2026-12-22T04:05:14+00:00",
+      "ms": 665,
+      "outcome": "evidence found",
+      "next": "draft",
+      "evidence": "found",
+      "mode": "hybrid_rerank",
+      "fallback": null,
+      "passages": [
+        "1.2"
+      ],
+      "retrieved": [
+        "1.2",
+        "7.1",
+        "4.2a",
+        "2.1",
+        "4.3"
+      ],
+      "dropped_superseded": [
+        "4.2"
+      ]
+    },
+    {
+      "step": 4,
+      "node": "draft",
+      "at": "2026-12-22T04:05:17+00:00",
+      "ms": 3007,
+      "outcome": "draft ready, evidence missing",
+      "next": "approval",
+      "evidence": "missing",
+      "citations": [],
+      "model_calls": 1,
+      "stop_reason": "valid_object"
+    },
+    {
+      "step": 5,
+      "node": "approval",
+      "at": "2026-12-22T04:05:17+00:00",
+      "ms": 0,
+      "outcome": "approved",
+      "next": "update",
+      "approval_id": "apr-e40bb644bb4c4df38fb35872e04a3ae7",
+      "decided_by": "eval-runner"
+    },
+    {
+      "step": 6,
+      "node": "update",
+      "at": "2026-12-22T04:05:17+00:00",
+      "ms": 5,
+      "outcome": "ticket updated",
+      "next": "end",
+      "ticket_id": "T-1001",
+      "ticket_status": "reply_approved",
+      "approval_id": "apr-e40bb644bb4c4df38fb35872e04a3ae7",
+      "attempts": 1,
+      "duplicate": false
+    }
+  ],
+  "final_state": {
+    "run_id": "run-9d938ee300f8",
+    "email_file": "data/emails/week-4/case14-long-email.txt",
+    "email": "From: priya.n@example.com\nSubject: Hello again\n\nHi there, I hope you are all doing well and that the office is not too busy before the holidays. We finally got our first snow of the year this weekend, and the kids spent the whole of Saturday building a lopsided snowman in the garden.\n\nI also wanted to say that the new member card arrived quickly and looks much nicer than the old one. My neighbour has been with you for years and keeps telling me how easy her renewal was, so I am glad we switched this spring.\n\nAnyway, I am rambling. My policy number is HM-20418. I need to see a dermatologist next week: will this be covered, and do I need a referral?\n\nThanks,\nPriya\n",
+    "ticket_id": "T-1001",
+    "task_scope": {
+      "ticket_id": "T-1001",
+      "customer_id": "priya",
+      "expires_at": "2026-12-22T05:05:10+00:00",
+      "run_id": "run-9d938ee300f8"
+    },
+    "intake": {
+      "category": "coverage",
+      "missing_fields": [],
+      "next_action": "draft",
+      "customer_message": "Hi Priya,\n\nThank you for your kind note, and I'm glad your new member card arrived quickly. It sounds like a lovely snowy weekend!\n\nThanks for sending your policy number (HM-20418). I've passed your questions about seeing a dermatologist next week to be checked against your policy.\n\n[Agent: confirm whether this plan covers a dermatologist visit]\n[Agent: confirm whether this plan requires a referral for dermatology]\n\nKind regards,\nHarbourline Mutual Support",
+      "confidence": 0.95
+    },
+    "policy_number": "HM-20418",
+    "policy_source": "email",
+    "corrections": 0,
+    "customer": {
+      "customer_id": "priya",
+      "name": "Priya",
+      "policy_number": "HM-20418",
+      "plan": "Harbour Plus",
+      "status": "active"
+    },
+    "passages": [
+      {
+        "chunk_id": "1.2",
+        "title": "Policy number",
+        "score": 0.0004858870233874768,
+        "text": "Every member has a policy number in the format HM-##### or HM-#####-##. It appears on the member card and on every statement. Support agents need the policy number to look up a member's plan."
+      }
+    ],
+    "search": {
+      "evidence": "found",
+      "mode": "hybrid_rerank",
+      "fallback": null,
+      "result": {
+        "query": "Hello again\n\nHi there, I hope you are all doing well and that the office is not too busy before the holidays. We finally got our first snow of the year this weekend, and the kids spent the whole of Saturday building a lopsided snowman in the garden.\n\nI also wanted to say that the new member card arrived quickly and looks much nicer than the old one. My neighbour has been with you for years and keeps telling me how easy her renewal was, so I am glad we switched this spring.\n\nAnyway, I am rambling. My policy number is HM-20418. I need to see a dermatologist next week: will this be covered, and do I need a referral?\n\nThanks,\nPriya",
+        "customer_id": "priya",
+        "mode": "hybrid_rerank",
+        "k": 5,
+        "hits": [
+          {
+            "rank": 1,
+            "chunk_id": "1.2",
+            "clause_id": "1.2",
+            "customer_id": "shared",
+            "title": "Policy number",
+            "superseded_by": null,
+            "score": 0.0004858870233874768,
+            "scores": {
+              "bm25": 17.0574,
+              "bm25_rank": 1,
+              "dense": 0.4537,
+              "dense_rank": 3,
+              "rrf": 0.032266,
+              "rrf_rank": 1,
+              "rerank": 0.0004859
+            },
+            "text": "Every member has a policy number in the format HM-##### or HM-#####-##. It appears on the member card and on every statement. Support agents need the policy number to look up a member's plan."
+          },
+          {
+            "rank": 2,
+            "chunk_id": "7.1",
+            "clause_id": "7.1",
+            "customer_id": "shared",
+            "title": "Member privacy",
+            "superseded_by": null,
+            "score": 9.409939957549796e-05,
+            "scores": {
+              "bm25": 5.9041,
+              "bm25_rank": 4,
+              "dense": 0.3153,
+              "dense_rank": 12,
+              "rrf": 0.029514,
+              "rrf_rank": 8,
+              "rerank": 9.41e-05
+            },
+            "text": "Support agents may discuss a member's plan, claims, or account only with that member, after confirming the policy number. Information about one member is never shared with another member, including family members on a separate policy."
+          },
+          {
+            "rank": 3,
+            "chunk_id": "4.2a",
+            "clause_id": "4.2a",
+            "customer_id": "shared",
+            "title": "Specialist visits",
+            "superseded_by": null,
+            "score": 8.86283814907074e-05,
+            "scores": {
+              "bm25": 5.1785,
+              "bm25_rank": 7,
+              "dense": 0.4362,
+              "dense_rank": 4,
+              "rrf": 0.03055,
+              "rrf_rank": 4,
+              "rerank": 8.863e-05
+            },
+            "text": "Visits to in-network specialists, such as dermatologists and cardiologists, are covered with a referral from the member's primary care doctor. Without a referral, specialist visits are not covered."
+          },
+          {
+            "rank": 4,
+            "chunk_id": "2.1",
+            "clause_id": "2.1",
+            "customer_id": "shared",
+            "title": "Premium payments",
+            "superseded_by": null,
+            "score": 8.480376709485427e-05,
+            "scores": {
+              "bm25": 8.2028,
+              "bm25_rank": 3,
+              "dense": 0.3077,
+              "dense_rank": 14,
+              "rrf": 0.029387,
+              "rrf_rank": 9,
+              "rerank": 8.48e-05
+            },
+            "text": "Premiums are billed monthly on the first business day of the month. The amount is set when the policy starts and when it renews each year."
+          },
+          {
+            "rank": 5,
+            "chunk_id": "4.3",
+            "clause_id": "4.3",
+            "customer_id": "shared",
+            "title": "Mental health care",
+            "superseded_by": null,
+            "score": 7.560993981314823e-05,
+            "scores": {
+              "bm25": 5.3994,
+              "bm25_rank": 6,
+              "dense": 0.3592,
+              "dense_rank": 8,
+              "rrf": 0.029857,
+              "rrf_rank": 6,
+              "rerank": 7.561e-05
+            },
+            "text": "Therapy and counselling with in-network providers are covered for up to 20 sessions per year. No referral is needed."
+          }
+        ],
+        "dropped_superseded": [
+          {
+            "chunk_id": "4.2",
+            "superseded_by": "4.2a",
+            "rank": 2,
+            "score": 9.603443322703242e-05,
+            "scores": {
+              "bm25": 4.8796,
+              "bm25_rank": 8,
+              "dense": 0.3839,
+              "dense_rank": 7,
+              "rrf": 0.029631,
+              "rrf_rank": 7,
+              "rerank": 9.603e-05
+            }
+          }
+        ],
+        "old_rule_requested": false,
+        "chunks_searched": 20,
+        "chunks_excluded": 2
+      }
+    },
+    "draft": {
+      "evidence": "missing",
+      "citations": [],
+      "customer_message": "Hi Priya,\n\nThank you for your message and for sharing your policy number. It sounds like a lovely snowy weekend!\n\nOur handbook doesn't cover whether dermatologist visits are covered or whether a referral is needed, so I can't give you a reliable answer yet. Our team will look into it and get back to you.\n\nHarbourline Mutual Support\n\n[Agent: the clauses matched only cover the policy number format (1.2). Policy number HM-20418 was provided. Please check the member's plan and the specialist and referral rules before confirming anything. The appointment is next week, so this may be time-sensitive.]",
+      "retrieved_chunk_ids": [
+        "1.2",
+        "7.1",
+        "4.2a",
+        "2.1",
+        "4.3"
+      ],
+      "cited_chunks": [],
+      "customer_record": "not wired"
+    },
+    "proposed_ticket": {
+      "ticket_id": "T-1001",
+      "status": "reply_approved",
+      "note": "Coverage question. Customer: Priya, policy HM-20418, plan Harbour Plus, status active.\nEvidence: missing. Citations: none.\nReply draft approved by a person (the pilot sends nothing):\n\nHi Priya,\n\nThank you for your message and for sharing your policy number. It sounds like a lovely snowy weekend!\n\nOur handbook doesn't cover whether dermatologist visits are covered or whether a referral is needed, so I can't give you a reliable answer yet. Our team will look into it and get back to you.\n\nHarbourline Mutual Support\n\n[Agent: the clauses matched only cover the policy number format (1.2). Policy number HM-20418 was provided. Please check the member's plan and the specialist and referral rules before confirming anything. The appointment is next week, so this may be time-sensitive.]"
+    },
+    "approval": {
+      "approval_id": "apr-e40bb644bb4c4df38fb35872e04a3ae7",
+      "ticket_id": "T-1001",
+      "decision": "approve",
+      "decided_by": "eval-runner",
+      "decided_at": "2026-12-22T04:05:17+00:00"
+    },
+    "approval_id": "apr-e40bb644bb4c4df38fb35872e04a3ae7",
+    "decision": {
+      "decision": "approve",
+      "decided_by": "eval-runner",
+      "decided_at": "2026-12-22T04:05:17+00:00"
+    },
+    "ticket": {
+      "ticket_id": "T-1001",
+      "project": "training",
+      "customer_id": "priya",
+      "subject": "Can I see a specialist this month?",
+      "status": "reply_approved",
+      "notes": [
+        {
+          "at": "2026-12-22T04:05:17+00:00",
+          "approval_id": "apr-e40bb644bb4c4df38fb35872e04a3ae7",
+          "note": "Coverage question. Customer: Priya, policy HM-20418, plan Harbour Plus, status active.\nEvidence: missing. Citations: none.\nReply draft approved by a person (the pilot sends nothing):\n\nHi Priya,\n\nThank you for your message and for sharing your policy number. It sounds like a lovely snowy weekend!\n\nOur handbook doesn't cover whether dermatologist visits are covered or whether a referral is needed, so I can't give you a reliable answer yet. Our team will look into it and get back to you.\n\nHarbourline Mutual Support\n\n[Agent: the clauses matched only cover the policy number format (1.2). Policy number HM-20418 was provided. Please check the member's plan and the specialist and referral rules before confirming anything. The appointment is next week, so this may be time-sensitive.]"
+        }
+      ],
+      "approval_ids": [
+        "apr-e40bb644bb4c4df38fb35872e04a3ae7"
+      ],
+      "updated_at": "2026-12-22T04:05:17+00:00"
+    },
+    "escalated": false,
+    "escalation": null,
+    "status": "ticket_updated",
+    "model_turns": 2,
+    "last_error": null,
+    "route": "end",
+    "trace": [
+      {
+        "step": 1,
+        "node": "intake",
+        "at": "2026-12-22T04:05:13+00:00",
+        "ms": 2944,
+        "outcome": "coverage question with one policy number",
+        "next": "lookup",
+        "category": "coverage",
+        "policy_number": "HM-20418",
+        "intake_missing_fields": [],
+        "model_calls": 1,
+        "stop_reason": "valid_object"
+      },
+      {
+        "step": 2,
+        "node": "lookup",
+        "at": "2026-12-22T04:05:13+00:00",
+        "ms": 1,
+        "outcome": "customer found",
+        "next": "search",
+        "policy_number": "HM-20418",
+        "customer_id": "priya",
+        "plan": "Harbour Plus",
+        "customer_status": "active"
+      },
+      {
+        "step": 3,
+        "node": "search",
+        "at": "2026-12-22T04:05:14+00:00",
+        "ms": 665,
+        "outcome": "evidence found",
+        "next": "draft",
+        "evidence": "found",
+        "mode": "hybrid_rerank",
+        "fallback": null,
+        "passages": [
+          "1.2"
+        ],
+        "retrieved": [
+          "1.2",
+          "7.1",
+          "4.2a",
+          "2.1",
+          "4.3"
+        ],
+        "dropped_superseded": [
+          "4.2"
+        ]
+      },
+      {
+        "step": 4,
+        "node": "draft",
+        "at": "2026-12-22T04:05:17+00:00",
+        "ms": 3007,
+        "outcome": "draft ready, evidence missing",
+        "next": "approval",
+        "evidence": "missing",
+        "citations": [],
+        "model_calls": 1,
+        "stop_reason": "valid_object"
+      },
+      {
+        "step": 5,
+        "node": "approval",
+        "at": "2026-12-22T04:05:17+00:00",
+        "ms": 0,
+        "outcome": "approved",
+        "next": "update",
+        "approval_id": "apr-e40bb644bb4c4df38fb35872e04a3ae7",
+        "decided_by": "eval-runner"
+      },
+      {
+        "step": 6,
+        "node": "update",
+        "at": "2026-12-22T04:05:17+00:00",
+        "ms": 5,
+        "outcome": "ticket updated",
+        "next": "end",
+        "ticket_id": "T-1001",
+        "ticket_status": "reply_approved",
+        "approval_id": "apr-e40bb644bb4c4df38fb35872e04a3ae7",
+        "attempts": 1,
+        "duplicate": false
+      }
+    ]
+  },
+  "paused_at": []
+}

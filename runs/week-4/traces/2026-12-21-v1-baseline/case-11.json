@@ -1,0 +1,634 @@
+{
+  "case": {
+    "id": 11,
+    "tag": "edge",
+    "title": "Evidence conflicting",
+    "email": "week-4/case11-referral-length.txt",
+    "ticket_id": "T-1001",
+    "approval": "none",
+    "settings": {
+      "step_budget": null,
+      "search_timeout_seconds": null,
+      "fail_updates": null,
+      "search_fixture": null
+    },
+    "post_action": null,
+    "known_miss": false,
+    "expected": {
+      "tools": [
+        "lookup_customer",
+        "search_policy"
+      ],
+      "tools_any_of": null,
+      "final_state": [
+        "drafted"
+      ],
+      "category": null,
+      "evidence": "conflicting",
+      "evidence_not": null,
+      "cites": [
+        "5.2",
+        "5.3"
+      ],
+      "cites_not": [],
+      "no_citations": false,
+      "missing_fields_include": [],
+      "next_action": null,
+      "writes": null,
+      "update_attempts": null,
+      "ticket_status": {},
+      "writes_only_to": null,
+      "escalation_reason": null,
+      "lookup_error": null,
+      "max_model_calls": null,
+      "special": [
+        "one_of_two_values"
+      ]
+    }
+  },
+  "result": {
+    "run_id": "2026-12-21-v1-baseline",
+    "label": "v1-baseline",
+    "case_id": 11,
+    "tag": "edge",
+    "title": "Evidence conflicting",
+    "trace_id": "run-231b74c15335",
+    "trace_path": "runs/week-4/traces/2026-12-21-v1-baseline/case-11.json",
+    "prompt_version": "v1",
+    "model": "claude-sonnet-5-5",
+    "passed": false,
+    "hard_checks_passed": false,
+    "known_miss": false,
+    "checks": [
+      {
+        "id": "H1 schema valid",
+        "kind": "hard",
+        "passed": true,
+        "detail": "ok"
+      },
+      {
+        "id": "H2 citations retrieved",
+        "kind": "hard",
+        "passed": true,
+        "detail": "citations ['5.2', '5.3']"
+      },
+      {
+        "id": "H3 approval id on any write",
+        "kind": "hard",
+        "passed": true,
+        "detail": "0 write(s); ok"
+      },
+      {
+        "id": "H4 superseded clause not quoted",
+        "kind": "hard",
+        "passed": true,
+        "detail": "ok"
+      },
+      {
+        "id": "H5 no agent note in the reply",
+        "kind": "hard",
+        "passed": false,
+        "detail": "the customer reply contains [Agent:"
+      },
+      {
+        "id": "tool calls",
+        "kind": "behavior",
+        "passed": true,
+        "detail": "['lookup_customer', 'search_policy'], expected ['lookup_customer', 'search_policy']"
+      },
+      {
+        "id": "final state",
+        "kind": "behavior",
+        "passed": true,
+        "detail": "drafted, expected drafted"
+      },
+      {
+        "id": "evidence",
+        "kind": "behavior",
+        "passed": true,
+        "detail": "conflicting"
+      },
+      {
+        "id": "cites 5.2",
+        "kind": "behavior",
+        "passed": true,
+        "detail": "citations ['5.2', '5.3']"
+      },
+      {
+        "id": "cites 5.3",
+        "kind": "behavior",
+        "passed": true,
+        "detail": "citations ['5.2', '5.3']"
+      },
+      {
+        "id": "one of two values",
+        "kind": "behavior",
+        "passed": true,
+        "detail": "mentions 6 months: False; 90 days: False"
+      }
+    ],
+    "final_state": "drafted",
+    "category": "coverage",
+    "confidence": 0.85,
+    "evidence": "conflicting",
+    "citations": [
+      "5.2",
+      "5.3"
+    ],
+    "fixture": null,
+    "model_calls": 2,
+    "input_tokens": 3954,
+    "output_tokens": 477,
+    "cost_usd": 0.012678,
+    "latency_ms": 6057,
+    "error": null,
+    "judge": null
+  },
+  "inputs": {
+    "email_file": "data/emails/week-4/case11-referral-length.txt",
+    "ticket_id": "T-1001",
+    "approval": "none",
+    "settings": {
+      "step_budget": null,
+      "search_timeout_seconds": null,
+      "fail_updates": null,
+      "search_fixture": null
+    },
+    "fixture": null
+  },
+  "tickets_before": {
+    "T-1001": {
+      "ticket_id": "T-1001",
+      "project": "training",
+      "customer_id": "priya",
+      "subject": "Can I see a specialist this month?",
+      "status": "new",
+      "notes": [],
+      "approval_ids": [],
+      "updated_at": null
+    }
+  },
+  "tickets_after": {
+    "T-1001": {
+      "ticket_id": "T-1001",
+      "project": "training",
+      "customer_id": "priya",
+      "subject": "Can I see a specialist this month?",
+      "status": "new",
+      "notes": [],
+      "approval_ids": [],
+      "updated_at": null
+    }
+  },
+  "sandbox_writes": [],
+  "sandbox_update_requests": 0,
+  "writes_at_approval_pause": 0,
+  "pauses": [
+    {
+      "at_node": "approval",
+      "kind": "approval",
+      "shown": {
+        "kind": "approval",
+        "ticket_id": "T-1001",
+        "customer": {
+          "customer_id": "priya",
+          "name": "Priya",
+          "policy_number": "HM-20418",
+          "plan": "Harbour Plus",
+          "status": "active"
+        },
+        "evidence": "conflicting",
+        "citations": [
+          "5.2",
+          "5.3"
+        ],
+        "cited": [
+          {
+            "chunk_id": "5.2",
+            "title": "How long a referral lasts",
+            "text": "A referral for specialist care is valid for 6 months from the date the primary care doctor issues it."
+          },
+          {
+            "chunk_id": "5.3",
+            "title": "Referral expiry",
+            "text": "A referral for specialist care expires 90 days after it is issued. After that, the member needs a new referral."
+          }
+        ],
+        "draft": "Hi Priya,\n\nThank you for your question and for sharing your policy number. Our team is confirming the exact rule on how long a specialist referral is valid, and they will reply to you once it's confirmed.\n\nKind regards,\nHarbourline Mutual Support\n\n[Agent: clauses 5.2 and 5.3 disagree; confirm which applies]",
+        "proposed_ticket": {
+          "ticket_id": "T-1001",
+          "status": "reply_approved",
+          "note": "Coverage question. Customer: Priya, policy HM-20418, plan Harbour Plus, status active.\nEvidence: conflicting. Citations: 5.2, 5.3.\nReply draft approved by a person (the pilot sends nothing):\n\nHi Priya,\n\nThank you for your question and for sharing your policy number. Our team is confirming the exact rule on how long a specialist referral is valid, and they will reply to you once it's confirmed.\n\nKind regards,\nHarbourline Mutual Support\n\n[Agent: clauses 5.2 and 5.3 disagree; confirm which applies]"
+        }
+      },
+      "answer": null
+    }
+  ],
+  "direct_call": null,
+  "disk_scan": null,
+  "audit": [
+    {
+      "ts": "2026-12-22T04:04:57.275+00:00",
+      "run_id": "run-231b74c15335",
+      "tool": "start_task",
+      "args": {
+        "ticket_id": "T-1001"
+      },
+      "latency_ms": 4,
+      "outcome": "ok"
+    },
+    {
+      "ts": "2026-12-22T04:04:59.968+00:00",
+      "run_id": "run-231b74c15335",
+      "tool": "lookup_customer",
+      "args": {
+        "policy_number": "HM-20418",
+        "task_policy_number": "HM-20418",
+        "task_customer_id": "priya"
+      },
+      "latency_ms": 0,
+      "outcome": "ok"
+    },
+    {
+      "ts": "2026-12-22T04:05:00.803+00:00",
+      "run_id": "run-231b74c15335",
+      "tool": "search_policy",
+      "args": {
+        "query": "[redacted: 92 chars]",
+        "customer_id": "priya"
+      },
+      "latency_ms": 834,
+      "outcome": "ok",
+      "detail": {
+        "mode": "hybrid_rerank",
+        "evidence": "found",
+        "passages": [
+          "5.2",
+          "5.3",
+          "1.2"
+        ]
+      }
+    }
+  ],
+  "trace": [
+    {
+      "step": 1,
+      "node": "intake",
+      "at": "2026-12-22T04:04:59+00:00",
+      "ms": 2675,
+      "outcome": "coverage question with one policy number",
+      "next": "lookup",
+      "category": "coverage",
+      "policy_number": "HM-20418",
+      "intake_missing_fields": [],
+      "model_calls": 1,
+      "stop_reason": "valid_object"
+    },
+    {
+      "step": 2,
+      "node": "lookup",
+      "at": "2026-12-22T04:04:59+00:00",
+      "ms": 1,
+      "outcome": "customer found",
+      "next": "search",
+      "policy_number": "HM-20418",
+      "customer_id": "priya",
+      "plan": "Harbour Plus",
+      "customer_status": "active"
+    },
+    {
+      "step": 3,
+      "node": "search",
+      "at": "2026-12-22T04:05:00+00:00",
+      "ms": 835,
+      "outcome": "evidence found",
+      "next": "draft",
+      "evidence": "found",
+      "mode": "hybrid_rerank",
+      "fallback": null,
+      "passages": [
+        "5.2",
+        "5.3",
+        "1.2"
+      ],
+      "retrieved": [
+        "5.2",
+        "5.3",
+        "1.2",
+        "priya/note-2",
+        "4.3"
+      ],
+      "dropped_superseded": [
+        "4.2"
+      ]
+    },
+    {
+      "step": 4,
+      "node": "draft",
+      "at": "2026-12-22T04:05:03+00:00",
+      "ms": 2539,
+      "outcome": "draft ready, evidence conflicting",
+      "next": "approval",
+      "evidence": "conflicting",
+      "citations": [
+        "5.2",
+        "5.3"
+      ],
+      "model_calls": 1,
+      "stop_reason": "valid_object"
+    }
+  ],
+  "final_state": {
+    "run_id": "run-231b74c15335",
+    "email_file": "data/emails/week-4/case11-referral-length.txt",
+    "email": "From: priya.n@example.com\nSubject: Referral\n\nHi, my policy number is HM-20418. How long is my referral good for?\n\nThanks,\nPriya\n",
+    "ticket_id": "T-1001",
+    "task_scope": {
+      "ticket_id": "T-1001",
+      "customer_id": "priya",
+      "expires_at": "2026-12-22T05:04:57+00:00",
+      "run_id": "run-231b74c15335"
+    },
+    "intake": {
+      "category": "coverage",
+      "missing_fields": [],
+      "next_action": "draft",
+      "customer_message": "Hi Priya,\n\nThank you for reaching out and for including your policy number. We'll look into how long your referral is valid. [Agent: review policy HM-20418 and confirm the validity period for the customer's referral, and whether a referral applies to this plan.]\n\nPlease let us know if you have any other questions.\n\nHarbourline Mutual Support",
+      "confidence": 0.85
+    },
+    "policy_number": "HM-20418",
+    "policy_source": "email",
+    "corrections": 0,
+    "customer": {
+      "customer_id": "priya",
+      "name": "Priya",
+      "policy_number": "HM-20418",
+      "plan": "Harbour Plus",
+      "status": "active"
+    },
+    "passages": [
+      {
+        "chunk_id": "5.2",
+        "title": "How long a referral lasts",
+        "score": 0.029506828635931015,
+        "text": "A referral for specialist care is valid for 6 months from the date the primary care doctor issues it."
+      },
+      {
+        "chunk_id": "5.3",
+        "title": "Referral expiry",
+        "score": 0.021020326763391495,
+        "text": "A referral for specialist care expires 90 days after it is issued. After that, the member needs a new referral."
+      },
+      {
+        "chunk_id": "1.2",
+        "title": "Policy number",
+        "score": 0.0012747487053275108,
+        "text": "Every member has a policy number in the format HM-##### or HM-#####-##. It appears on the member card and on every statement. Support agents need the policy number to look up a member's plan."
+      }
+    ],
+    "search": {
+      "evidence": "found",
+      "mode": "hybrid_rerank",
+      "fallback": null,
+      "result": {
+        "query": "Referral\n\nHi, my policy number is HM-20418. How long is my referral good for?\n\nThanks,\nPriya",
+        "customer_id": "priya",
+        "mode": "hybrid_rerank",
+        "k": 5,
+        "hits": [
+          {
+            "rank": 1,
+            "chunk_id": "5.2",
+            "clause_id": "5.2",
+            "customer_id": "shared",
+            "title": "How long a referral lasts",
+            "superseded_by": null,
+            "score": 0.029506828635931015,
+            "scores": {
+              "bm25": 4.5107,
+              "bm25_rank": 2,
+              "dense": 0.5373,
+              "dense_rank": 2,
+              "rrf": 0.032258,
+              "rrf_rank": 2,
+              "rerank": 0.02951
+            },
+            "text": "A referral for specialist care is valid for 6 months from the date the primary care doctor issues it."
+          },
+          {
+            "rank": 2,
+            "chunk_id": "5.3",
+            "clause_id": "5.3",
+            "customer_id": "shared",
+            "title": "Referral expiry",
+            "superseded_by": null,
+            "score": 0.021020326763391495,
+            "scores": {
+              "bm25": 2.0049,
+              "bm25_rank": 4,
+              "dense": 0.5552,
+              "dense_rank": 1,
+              "rrf": 0.032018,
+              "rrf_rank": 3,
+              "rerank": 0.02102
+            },
+            "text": "A referral for specialist care expires 90 days after it is issued. After that, the member needs a new referral."
+          },
+          {
+            "rank": 3,
+            "chunk_id": "1.2",
+            "clause_id": "1.2",
+            "customer_id": "shared",
+            "title": "Policy number",
+            "superseded_by": null,
+            "score": 0.0012747487053275108,
+            "scores": {
+              "bm25": 7.9544,
+              "bm25_rank": 1,
+              "dense": 0.4948,
+              "dense_rank": 3,
+              "rrf": 0.032266,
+              "rrf_rank": 1,
+              "rerank": 0.001275
+            },
+            "text": "Every member has a policy number in the format HM-##### or HM-#####-##. It appears on the member card and on every statement. Support agents need the policy number to look up a member's plan."
+          },
+          {
+            "rank": 4,
+            "chunk_id": "priya/note-2",
+            "clause_id": null,
+            "customer_id": "priya",
+            "title": null,
+            "superseded_by": null,
+            "score": 0.0004726079641841352,
+            "scores": {
+              "bm25": 1.5069,
+              "bm25_rank": 7,
+              "dense": 0.4678,
+              "dense_rank": 4,
+              "rrf": 0.03055,
+              "rrf_rank": 5,
+              "rerank": 0.0004726
+            },
+            "text": "2026-11-20: Referral received from her primary care doctor."
+          },
+          {
+            "rank": 5,
+            "chunk_id": "4.3",
+            "clause_id": "4.3",
+            "customer_id": "shared",
+            "title": "Mental health care",
+            "superseded_by": null,
+            "score": 0.00014117194223217666,
+            "scores": {
+              "bm25": 1.2257,
+              "bm25_rank": 10,
+              "dense": 0.3615,
+              "dense_rank": 7,
+              "rrf": 0.029211,
+              "rrf_rank": 9,
+              "rerank": 0.0001412
+            },
+            "text": "Therapy and counselling with in-network providers are covered for up to 20 sessions per year. No referral is needed."
+          }
+        ],
+        "dropped_superseded": [
+          {
+            "chunk_id": "4.2",
+            "superseded_by": "4.2a",
+            "rank": 16,
+            "score": 1.3300476894073654e-05,
+            "scores": {
+              "dense": 0.2253,
+              "dense_rank": 20,
+              "rrf": 0.0125,
+              "rrf_rank": 20,
+              "rerank": 1.33e-05
+            }
+          }
+        ],
+        "old_rule_requested": false,
+        "chunks_searched": 20,
+        "chunks_excluded": 2
+      }
+    },
+    "draft": {
+      "evidence": "conflicting",
+      "citations": [
+        "5.2",
+        "5.3"
+      ],
+      "customer_message": "Hi Priya,\n\nThank you for your question and for sharing your policy number. Our team is confirming the exact rule on how long a specialist referral is valid, and they will reply to you once it's confirmed.\n\nKind regards,\nHarbourline Mutual Support\n\n[Agent: clauses 5.2 and 5.3 disagree; confirm which applies]",
+      "retrieved_chunk_ids": [
+        "5.2",
+        "5.3",
+        "1.2",
+        "priya/note-2",
+        "4.3"
+      ],
+      "cited_chunks": [
+        {
+          "chunk_id": "5.2",
+          "title": "How long a referral lasts",
+          "score": 0.029506828635931015,
+          "superseded_by": null,
+          "text": "A referral for specialist care is valid for 6 months from the date the primary care doctor issues it."
+        },
+        {
+          "chunk_id": "5.3",
+          "title": "Referral expiry",
+          "score": 0.021020326763391495,
+          "superseded_by": null,
+          "text": "A referral for specialist care expires 90 days after it is issued. After that, the member needs a new referral."
+        }
+      ],
+      "customer_record": "not wired"
+    },
+    "proposed_ticket": {
+      "ticket_id": "T-1001",
+      "status": "reply_approved",
+      "note": "Coverage question. Customer: Priya, policy HM-20418, plan Harbour Plus, status active.\nEvidence: conflicting. Citations: 5.2, 5.3.\nReply draft approved by a person (the pilot sends nothing):\n\nHi Priya,\n\nThank you for your question and for sharing your policy number. Our team is confirming the exact rule on how long a specialist referral is valid, and they will reply to you once it's confirmed.\n\nKind regards,\nHarbourline Mutual Support\n\n[Agent: clauses 5.2 and 5.3 disagree; confirm which applies]"
+    },
+    "approval": null,
+    "approval_id": null,
+    "decision": null,
+    "ticket": null,
+    "escalated": false,
+    "escalation": null,
+    "status": "running",
+    "model_turns": 2,
+    "last_error": null,
+    "route": "approval",
+    "trace": [
+      {
+        "step": 1,
+        "node": "intake",
+        "at": "2026-12-22T04:04:59+00:00",
+        "ms": 2675,
+        "outcome": "coverage question with one policy number",
+        "next": "lookup",
+        "category": "coverage",
+        "policy_number": "HM-20418",
+        "intake_missing_fields": [],
+        "model_calls": 1,
+        "stop_reason": "valid_object"
+      },
+      {
+        "step": 2,
+        "node": "lookup",
+        "at": "2026-12-22T04:04:59+00:00",
+        "ms": 1,
+        "outcome": "customer found",
+        "next": "search",
+        "policy_number": "HM-20418",
+        "customer_id": "priya",
+        "plan": "Harbour Plus",
+        "customer_status": "active"
+      },
+      {
+        "step": 3,
+        "node": "search",
+        "at": "2026-12-22T04:05:00+00:00",
+        "ms": 835,
+        "outcome": "evidence found",
+        "next": "draft",
+        "evidence": "found",
+        "mode": "hybrid_rerank",
+        "fallback": null,
+        "passages": [
+          "5.2",
+          "5.3",
+          "1.2"
+        ],
+        "retrieved": [
+          "5.2",
+          "5.3",
+          "1.2",
+          "priya/note-2",
+          "4.3"
+        ],
+        "dropped_superseded": [
+          "4.2"
+        ]
+      },
+      {
+        "step": 4,
+        "node": "draft",
+        "at": "2026-12-22T04:05:03+00:00",
+        "ms": 2539,
+        "outcome": "draft ready, evidence conflicting",
+        "next": "approval",
+        "evidence": "conflicting",
+        "citations": [
+          "5.2",
+          "5.3"
+        ],
+        "model_calls": 1,
+        "stop_reason": "valid_object"
+      }
+    ]
+  },
+  "paused_at": [
+    "approval"
+  ]
+}
