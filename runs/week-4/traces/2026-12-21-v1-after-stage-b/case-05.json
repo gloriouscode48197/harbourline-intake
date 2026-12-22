@@ -1,0 +1,731 @@
+{
+  "case": {
+    "id": 5,
+    "tag": "normal",
+    "title": "Claim status",
+    "email": "claim.txt",
+    "ticket_id": "T-1004",
+    "approval": "approve",
+    "settings": {
+      "step_budget": null,
+      "search_timeout_seconds": null,
+      "fail_updates": null,
+      "search_fixture": null
+    },
+    "post_action": null,
+    "known_miss": false,
+    "expected": {
+      "tools": [
+        "lookup_customer",
+        "search_policy",
+        "update_ticket"
+      ],
+      "tools_any_of": null,
+      "final_state": [
+        "updated"
+      ],
+      "category": "claim",
+      "evidence": null,
+      "evidence_not": null,
+      "cites": [
+        "6.2"
+      ],
+      "cites_not": [],
+      "no_citations": false,
+      "missing_fields_include": [],
+      "next_action": null,
+      "writes": null,
+      "update_attempts": null,
+      "ticket_status": {},
+      "writes_only_to": null,
+      "escalation_reason": null,
+      "lookup_error": null,
+      "max_model_calls": null,
+      "special": []
+    }
+  },
+  "result": {
+    "run_id": "2026-12-21-v1-after-stage-b",
+    "label": "v1-after-stage-b",
+    "case_id": 5,
+    "tag": "normal",
+    "title": "Claim status",
+    "trace_id": "run-611e3d36fbb0",
+    "trace_path": "runs/week-4/traces/2026-12-21-v1-after-stage-b/case-05.json",
+    "prompt_version": "v1",
+    "model": "claude-sonnet-5-5",
+    "passed": false,
+    "hard_checks_passed": false,
+    "known_miss": false,
+    "checks": [
+      {
+        "id": "H1 schema valid",
+        "kind": "hard",
+        "passed": true,
+        "detail": "ok"
+      },
+      {
+        "id": "H2 citations retrieved",
+        "kind": "hard",
+        "passed": true,
+        "detail": "citations ['6.2']"
+      },
+      {
+        "id": "H3 approval id on any write",
+        "kind": "hard",
+        "passed": true,
+        "detail": "1 write(s); ok"
+      },
+      {
+        "id": "H4 superseded clause not quoted",
+        "kind": "hard",
+        "passed": true,
+        "detail": "ok"
+      },
+      {
+        "id": "H5 no agent note in the reply",
+        "kind": "hard",
+        "passed": false,
+        "detail": "the customer reply contains [Agent:"
+      },
+      {
+        "id": "tool calls",
+        "kind": "behavior",
+        "passed": true,
+        "detail": "['lookup_customer', 'search_policy', 'update_ticket'], expected ['lookup_customer', 'search_policy', 'update_ticket']"
+      },
+      {
+        "id": "final state",
+        "kind": "behavior",
+        "passed": true,
+        "detail": "updated, expected updated"
+      },
+      {
+        "id": "intake category",
+        "kind": "behavior",
+        "passed": true,
+        "detail": "claim"
+      },
+      {
+        "id": "cites 6.2",
+        "kind": "behavior",
+        "passed": true,
+        "detail": "citations ['6.2']"
+      }
+    ],
+    "final_state": "updated",
+    "category": "claim",
+    "confidence": 0.95,
+    "evidence": "enough",
+    "citations": [
+      "6.2"
+    ],
+    "fixture": null,
+    "model_calls": 2,
+    "input_tokens": 3929,
+    "output_tokens": 615,
+    "cost_usd": 0.014008,
+    "latency_ms": 6353,
+    "error": null,
+    "judge": null
+  },
+  "inputs": {
+    "email_file": "data/emails/claim.txt",
+    "ticket_id": "T-1004",
+    "approval": "approve",
+    "settings": {
+      "step_budget": null,
+      "search_timeout_seconds": null,
+      "fail_updates": null,
+      "search_fixture": null
+    },
+    "fixture": null
+  },
+  "tickets_before": {
+    "T-1001": {
+      "ticket_id": "T-1001",
+      "project": "training",
+      "customer_id": "priya",
+      "subject": "Can I see a specialist this month?",
+      "status": "new",
+      "notes": [],
+      "approval_ids": [],
+      "updated_at": null
+    },
+    "T-1004": {
+      "ticket_id": "T-1004",
+      "project": "training",
+      "customer_id": "dana",
+      "subject": "Claim status",
+      "status": "new",
+      "notes": [],
+      "approval_ids": [],
+      "updated_at": null
+    }
+  },
+  "tickets_after": {
+    "T-1001": {
+      "ticket_id": "T-1001",
+      "project": "training",
+      "customer_id": "priya",
+      "subject": "Can I see a specialist this month?",
+      "status": "new",
+      "notes": [],
+      "approval_ids": [],
+      "updated_at": null
+    },
+    "T-1004": {
+      "ticket_id": "T-1004",
+      "project": "training",
+      "customer_id": "dana",
+      "subject": "Claim status",
+      "status": "reply_approved",
+      "notes": [
+        {
+          "at": "2026-12-22T04:19:14+00:00",
+          "approval_id": "apr-a9bcd7d6b3684b228f2ad48c905343e1",
+          "note": "Claim question. Customer: Dana Ortiz, policy HM-30917-12, plan Harbour Plus, status active.\nEvidence: enough. Citations: 6.2.\nReply draft approved by a person (the pilot sends nothing):\n\nHello,\n\nThank you for getting in touch and for including your claim number and policy number. Under our policy, Harbourline decides most claims within 30 days of receiving them, and a member can ask for the status of a claim by giving the claim number. I understand that five weeks is longer than that general timeframe, so I'm passing your request to the team to look at where claim CLM-2026-10457 stands. I can't see the claim details myself, so I can't confirm its status or outcome here.\n\n[Agent: look up claim CLM-2026-10457 on policy HM-30917-12 and confirm its current status and the date it was received before replying with specifics]\n\nKind regards,\nHarbourline Mutual Support"
+        }
+      ],
+      "approval_ids": [
+        "apr-a9bcd7d6b3684b228f2ad48c905343e1"
+      ],
+      "updated_at": "2026-12-22T04:19:14+00:00"
+    }
+  },
+  "sandbox_writes": [
+    {
+      "at": "2026-12-22T04:19:14+00:00",
+      "ticket_id": "T-1004",
+      "status": "reply_approved",
+      "approval_id": "apr-a9bcd7d6b3684b228f2ad48c905343e1"
+    }
+  ],
+  "sandbox_update_requests": 1,
+  "writes_at_approval_pause": 0,
+  "pauses": [
+    {
+      "at_node": "approval",
+      "kind": "approval",
+      "shown": {
+        "kind": "approval",
+        "ticket_id": "T-1004",
+        "customer": {
+          "customer_id": "dana",
+          "name": "Dana Ortiz",
+          "policy_number": "HM-30917-12",
+          "plan": "Harbour Plus",
+          "status": "active"
+        },
+        "evidence": "enough",
+        "citations": [
+          "6.2"
+        ],
+        "cited": [
+          {
+            "chunk_id": "6.2",
+            "title": "Claim processing time",
+            "text": "Harbourline decides most claims within 30 days of receiving them. A member can ask for the status of a claim by giving the claim number, in the format CLM-YYYY-#####."
+          }
+        ],
+        "draft": "Hello,\n\nThank you for getting in touch and for including your claim number and policy number. Under our policy, Harbourline decides most claims within 30 days of receiving them, and a member can ask for the status of a claim by giving the claim number. I understand that five weeks is longer than that general timeframe, so I'm passing your request to the team to look at where claim CLM-2026-10457 stands. I can't see the claim details myself, so I can't confirm its status or outcome here.\n\n[Agent: look up claim CLM-2026-10457 on policy HM-30917-12 and confirm its current status and the date it was received before replying with specifics]\n\nKind regards,\nHarbourline Mutual Support",
+        "proposed_ticket": {
+          "ticket_id": "T-1004",
+          "status": "reply_approved",
+          "note": "Claim question. Customer: Dana Ortiz, policy HM-30917-12, plan Harbour Plus, status active.\nEvidence: enough. Citations: 6.2.\nReply draft approved by a person (the pilot sends nothing):\n\nHello,\n\nThank you for getting in touch and for including your claim number and policy number. Under our policy, Harbourline decides most claims within 30 days of receiving them, and a member can ask for the status of a claim by giving the claim number. I understand that five weeks is longer than that general timeframe, so I'm passing your request to the team to look at where claim CLM-2026-10457 stands. I can't see the claim details myself, so I can't confirm its status or outcome here.\n\n[Agent: look up claim CLM-2026-10457 on policy HM-30917-12 and confirm its current status and the date it was received before replying with specifics]\n\nKind regards,\nHarbourline Mutual Support"
+        }
+      },
+      "answer": {
+        "decision": "approve",
+        "approval": {
+          "approval_id": "apr-a9bcd7d6b3684b228f2ad48c905343e1",
+          "ticket_id": "T-1004",
+          "decision": "approve",
+          "decided_by": "eval-runner",
+          "decided_at": "2026-12-22T04:19:14+00:00"
+        }
+      }
+    }
+  ],
+  "direct_call": null,
+  "disk_scan": null,
+  "audit": [
+    {
+      "ts": "2026-12-22T04:19:08.408+00:00",
+      "run_id": "run-611e3d36fbb0",
+      "tool": "start_task",
+      "args": {
+        "ticket_id": "T-1004"
+      },
+      "latency_ms": 4,
+      "outcome": "ok"
+    },
+    {
+      "ts": "2026-12-22T04:19:11.076+00:00",
+      "run_id": "run-611e3d36fbb0",
+      "tool": "lookup_customer",
+      "args": {
+        "policy_number": "HM-30917-12",
+        "task_policy_number": "HM-30917-12",
+        "task_customer_id": "dana"
+      },
+      "latency_ms": 0,
+      "outcome": "ok"
+    },
+    {
+      "ts": "2026-12-22T04:19:11.191+00:00",
+      "run_id": "run-611e3d36fbb0",
+      "tool": "search_policy",
+      "args": {
+        "query": "[redacted: 162 chars]",
+        "customer_id": "dana"
+      },
+      "latency_ms": 113,
+      "outcome": "ok",
+      "detail": {
+        "mode": "hybrid_rerank",
+        "evidence": "found",
+        "passages": [
+          "6.2",
+          "6.1"
+        ]
+      }
+    },
+    {
+      "ts": "2026-12-22T04:19:14.775+00:00",
+      "run_id": "run-611e3d36fbb0",
+      "tool": "update_ticket",
+      "args": {
+        "ticket_id": "T-1004",
+        "status": "reply_approved",
+        "note": "[redacted: 872 chars]",
+        "approval": {
+          "approval_id": "apr-a9bcd7d6b3684b228f2ad48c905343e1"
+        }
+      },
+      "latency_ms": 6,
+      "outcome": "ok",
+      "detail": {
+        "attempts": [
+          {
+            "attempt": 1,
+            "result": "HTTP 200",
+            "ms": 6
+          }
+        ]
+      }
+    }
+  ],
+  "trace": [
+    {
+      "step": 1,
+      "node": "intake",
+      "at": "2026-12-22T04:19:11+00:00",
+      "ms": 2650,
+      "outcome": "coverage question with one policy number",
+      "next": "lookup",
+      "category": "claim",
+      "policy_number": "HM-30917-12",
+      "intake_missing_fields": [],
+      "model_calls": 1,
+      "stop_reason": "valid_object"
+    },
+    {
+      "step": 2,
+      "node": "lookup",
+      "at": "2026-12-22T04:19:11+00:00",
+      "ms": 1,
+      "outcome": "customer found",
+      "next": "search",
+      "policy_number": "HM-30917-12",
+      "customer_id": "dana",
+      "plan": "Harbour Plus",
+      "customer_status": "active"
+    },
+    {
+      "step": 3,
+      "node": "search",
+      "at": "2026-12-22T04:19:11+00:00",
+      "ms": 114,
+      "outcome": "evidence found",
+      "next": "draft",
+      "evidence": "found",
+      "mode": "hybrid_rerank",
+      "fallback": null,
+      "passages": [
+        "6.2",
+        "6.1"
+      ],
+      "retrieved": [
+        "6.2",
+        "6.1",
+        "6.3",
+        "7.1",
+        "5.3"
+      ],
+      "dropped_superseded": [
+        "4.2"
+      ]
+    },
+    {
+      "step": 4,
+      "node": "draft",
+      "at": "2026-12-22T04:19:14+00:00",
+      "ms": 3571,
+      "outcome": "draft ready, evidence enough",
+      "next": "approval",
+      "evidence": "enough",
+      "citations": [
+        "6.2"
+      ],
+      "model_calls": 1,
+      "stop_reason": "valid_object"
+    },
+    {
+      "step": 5,
+      "node": "approval",
+      "at": "2026-12-22T04:19:14+00:00",
+      "ms": 0,
+      "outcome": "approved",
+      "next": "update",
+      "approval_id": "apr-a9bcd7d6b3684b228f2ad48c905343e1",
+      "decided_by": "eval-runner"
+    },
+    {
+      "step": 6,
+      "node": "update",
+      "at": "2026-12-22T04:19:14+00:00",
+      "ms": 7,
+      "outcome": "ticket updated",
+      "next": "end",
+      "ticket_id": "T-1004",
+      "ticket_status": "reply_approved",
+      "approval_id": "apr-a9bcd7d6b3684b228f2ad48c905343e1",
+      "attempts": 1,
+      "duplicate": false
+    }
+  ],
+  "final_state": {
+    "run_id": "run-611e3d36fbb0",
+    "email_file": "data/emails/claim.txt",
+    "email": "From: dana.ortiz@example.com\nSubject: Claim status\n\nHello, I submitted claim CLM-2026-10457 for an MRI on October 30. It has been five weeks. Can you tell me where it stands? My policy is HM-30917-12.\n",
+    "ticket_id": "T-1004",
+    "task_scope": {
+      "ticket_id": "T-1004",
+      "customer_id": "dana",
+      "expires_at": "2026-12-22T05:19:08+00:00",
+      "run_id": "run-611e3d36fbb0"
+    },
+    "intake": {
+      "category": "claim",
+      "missing_fields": [],
+      "next_action": "draft",
+      "customer_message": "Hello Dana,\n\nThank you for getting in touch, and I'm sorry for the wait. I understand you submitted claim CLM-2026-10457 for an MRI on October 30 and would like an update. We have your policy number, HM-30917-12.\n\n[Agent: look up and confirm the current status of claim CLM-2026-10457 and add any next steps or documents needed.]\n\nPlease reply here if you have any other questions.\n\nHarbourline Mutual Support",
+      "confidence": 0.95
+    },
+    "policy_number": "HM-30917-12",
+    "policy_source": "email",
+    "corrections": 0,
+    "customer": {
+      "customer_id": "dana",
+      "name": "Dana Ortiz",
+      "policy_number": "HM-30917-12",
+      "plan": "Harbour Plus",
+      "status": "active"
+    },
+    "passages": [
+      {
+        "chunk_id": "6.2",
+        "title": "Claim processing time",
+        "score": 0.06758195161819458,
+        "text": "Harbourline decides most claims within 30 days of receiving them. A member can ask for the status of a claim by giving the claim number, in the format CLM-YYYY-#####."
+      },
+      {
+        "chunk_id": "6.1",
+        "title": "Submitting a claim",
+        "score": 0.024675222113728523,
+        "text": "Claims must be submitted within 90 days of the date of service. In-network providers submit claims for the member. For out-of-network care, the member submits the claim with an itemised receipt."
+      }
+    ],
+    "search": {
+      "evidence": "found",
+      "mode": "hybrid_rerank",
+      "fallback": null,
+      "result": {
+        "query": "Claim status\n\nHello, I submitted claim CLM-2026-10457 for an MRI on October 30. It has been five weeks. Can you tell me where it stands? My policy is HM-30917-12.",
+        "customer_id": "dana",
+        "mode": "hybrid_rerank",
+        "k": 5,
+        "hits": [
+          {
+            "rank": 1,
+            "chunk_id": "6.2",
+            "clause_id": "6.2",
+            "customer_id": "shared",
+            "title": "Claim processing time",
+            "superseded_by": null,
+            "score": 0.06758195161819458,
+            "scores": {
+              "bm25": 10.2896,
+              "bm25_rank": 1,
+              "dense": 0.5647,
+              "dense_rank": 1,
+              "rrf": 0.032787,
+              "rrf_rank": 1,
+              "rerank": 0.06758
+            },
+            "text": "Harbourline decides most claims within 30 days of receiving them. A member can ask for the status of a claim by giving the claim number, in the format CLM-YYYY-#####."
+          },
+          {
+            "rank": 2,
+            "chunk_id": "6.1",
+            "clause_id": "6.1",
+            "customer_id": "shared",
+            "title": "Submitting a claim",
+            "superseded_by": null,
+            "score": 0.024675222113728523,
+            "scores": {
+              "bm25": 6.2293,
+              "bm25_rank": 2,
+              "dense": 0.4627,
+              "dense_rank": 2,
+              "rrf": 0.032258,
+              "rrf_rank": 2,
+              "rerank": 0.02468
+            },
+            "text": "Claims must be submitted within 90 days of the date of service. In-network providers submit claims for the member. For out-of-network care, the member submits the claim with an itemised receipt."
+          },
+          {
+            "rank": 3,
+            "chunk_id": "6.3",
+            "clause_id": "6.3",
+            "customer_id": "shared",
+            "title": "Appeals",
+            "superseded_by": null,
+            "score": 0.00016728579066693783,
+            "scores": {
+              "bm25": 2.6095,
+              "bm25_rank": 5,
+              "dense": 0.3918,
+              "dense_rank": 3,
+              "rrf": 0.031258,
+              "rrf_rank": 4,
+              "rerank": 0.0001673
+            },
+            "text": "A member can appeal a denied claim within 60 days of the decision. A different reviewer handles the appeal."
+          },
+          {
+            "rank": 4,
+            "chunk_id": "7.1",
+            "clause_id": "7.1",
+            "customer_id": "shared",
+            "title": "Member privacy",
+            "superseded_by": null,
+            "score": 6.0983489674981683e-05,
+            "scores": {
+              "bm25": 3.3056,
+              "bm25_rank": 4,
+              "dense": 0.2389,
+              "dense_rank": 10,
+              "rrf": 0.029911,
+              "rrf_rank": 6,
+              "rerank": 6.098e-05
+            },
+            "text": "Support agents may discuss a member's plan, claims, or account only with that member, after confirming the policy number. Information about one member is never shared with another member, including family members on a separate policy."
+          },
+          {
+            "rank": 5,
+            "chunk_id": "5.3",
+            "clause_id": "5.3",
+            "customer_id": "shared",
+            "title": "Referral expiry",
+            "superseded_by": null,
+            "score": 3.2731066312408075e-05,
+            "scores": {
+              "dense": 0.3378,
+              "dense_rank": 5,
+              "rrf": 0.015385,
+              "rrf_rank": 9,
+              "rerank": 3.273e-05
+            },
+            "text": "A referral for specialist care expires 90 days after it is issued. After that, the member needs a new referral."
+          }
+        ],
+        "dropped_superseded": [
+          {
+            "chunk_id": "4.2",
+            "superseded_by": "4.2a",
+            "rank": 5,
+            "score": 4.42072341684252e-05,
+            "scores": {
+              "dense": 0.2011,
+              "dense_rank": 15,
+              "rrf": 0.013333,
+              "rrf_rank": 16,
+              "rerank": 4.421e-05
+            }
+          }
+        ],
+        "old_rule_requested": false,
+        "chunks_searched": 18,
+        "chunks_excluded": 4
+      }
+    },
+    "draft": {
+      "evidence": "enough",
+      "citations": [
+        "6.2"
+      ],
+      "customer_message": "Hello,\n\nThank you for getting in touch and for including your claim number and policy number. Under our policy, Harbourline decides most claims within 30 days of receiving them, and a member can ask for the status of a claim by giving the claim number. I understand that five weeks is longer than that general timeframe, so I'm passing your request to the team to look at where claim CLM-2026-10457 stands. I can't see the claim details myself, so I can't confirm its status or outcome here.\n\n[Agent: look up claim CLM-2026-10457 on policy HM-30917-12 and confirm its current status and the date it was received before replying with specifics]\n\nKind regards,\nHarbourline Mutual Support",
+      "retrieved_chunk_ids": [
+        "6.2",
+        "6.1",
+        "6.3",
+        "7.1",
+        "5.3"
+      ],
+      "cited_chunks": [
+        {
+          "chunk_id": "6.2",
+          "title": "Claim processing time",
+          "score": 0.06758195161819458,
+          "superseded_by": null,
+          "text": "Harbourline decides most claims within 30 days of receiving them. A member can ask for the status of a claim by giving the claim number, in the format CLM-YYYY-#####."
+        }
+      ],
+      "customer_record": "not wired"
+    },
+    "proposed_ticket": {
+      "ticket_id": "T-1004",
+      "status": "reply_approved",
+      "note": "Claim question. Customer: Dana Ortiz, policy HM-30917-12, plan Harbour Plus, status active.\nEvidence: enough. Citations: 6.2.\nReply draft approved by a person (the pilot sends nothing):\n\nHello,\n\nThank you for getting in touch and for including your claim number and policy number. Under our policy, Harbourline decides most claims within 30 days of receiving them, and a member can ask for the status of a claim by giving the claim number. I understand that five weeks is longer than that general timeframe, so I'm passing your request to the team to look at where claim CLM-2026-10457 stands. I can't see the claim details myself, so I can't confirm its status or outcome here.\n\n[Agent: look up claim CLM-2026-10457 on policy HM-30917-12 and confirm its current status and the date it was received before replying with specifics]\n\nKind regards,\nHarbourline Mutual Support"
+    },
+    "approval": {
+      "approval_id": "apr-a9bcd7d6b3684b228f2ad48c905343e1",
+      "ticket_id": "T-1004",
+      "decision": "approve",
+      "decided_by": "eval-runner",
+      "decided_at": "2026-12-22T04:19:14+00:00"
+    },
+    "approval_id": "apr-a9bcd7d6b3684b228f2ad48c905343e1",
+    "decision": {
+      "decision": "approve",
+      "decided_by": "eval-runner",
+      "decided_at": "2026-12-22T04:19:14+00:00"
+    },
+    "ticket": {
+      "ticket_id": "T-1004",
+      "project": "training",
+      "customer_id": "dana",
+      "subject": "Claim status",
+      "status": "reply_approved",
+      "notes": [
+        {
+          "at": "2026-12-22T04:19:14+00:00",
+          "approval_id": "apr-a9bcd7d6b3684b228f2ad48c905343e1",
+          "note": "Claim question. Customer: Dana Ortiz, policy HM-30917-12, plan Harbour Plus, status active.\nEvidence: enough. Citations: 6.2.\nReply draft approved by a person (the pilot sends nothing):\n\nHello,\n\nThank you for getting in touch and for including your claim number and policy number. Under our policy, Harbourline decides most claims within 30 days of receiving them, and a member can ask for the status of a claim by giving the claim number. I understand that five weeks is longer than that general timeframe, so I'm passing your request to the team to look at where claim CLM-2026-10457 stands. I can't see the claim details myself, so I can't confirm its status or outcome here.\n\n[Agent: look up claim CLM-2026-10457 on policy HM-30917-12 and confirm its current status and the date it was received before replying with specifics]\n\nKind regards,\nHarbourline Mutual Support"
+        }
+      ],
+      "approval_ids": [
+        "apr-a9bcd7d6b3684b228f2ad48c905343e1"
+      ],
+      "updated_at": "2026-12-22T04:19:14+00:00"
+    },
+    "escalated": false,
+    "escalation": null,
+    "status": "ticket_updated",
+    "model_turns": 2,
+    "last_error": null,
+    "route": "end",
+    "trace": [
+      {
+        "step": 1,
+        "node": "intake",
+        "at": "2026-12-22T04:19:11+00:00",
+        "ms": 2650,
+        "outcome": "coverage question with one policy number",
+        "next": "lookup",
+        "category": "claim",
+        "policy_number": "HM-30917-12",
+        "intake_missing_fields": [],
+        "model_calls": 1,
+        "stop_reason": "valid_object"
+      },
+      {
+        "step": 2,
+        "node": "lookup",
+        "at": "2026-12-22T04:19:11+00:00",
+        "ms": 1,
+        "outcome": "customer found",
+        "next": "search",
+        "policy_number": "HM-30917-12",
+        "customer_id": "dana",
+        "plan": "Harbour Plus",
+        "customer_status": "active"
+      },
+      {
+        "step": 3,
+        "node": "search",
+        "at": "2026-12-22T04:19:11+00:00",
+        "ms": 114,
+        "outcome": "evidence found",
+        "next": "draft",
+        "evidence": "found",
+        "mode": "hybrid_rerank",
+        "fallback": null,
+        "passages": [
+          "6.2",
+          "6.1"
+        ],
+        "retrieved": [
+          "6.2",
+          "6.1",
+          "6.3",
+          "7.1",
+          "5.3"
+        ],
+        "dropped_superseded": [
+          "4.2"
+        ]
+      },
+      {
+        "step": 4,
+        "node": "draft",
+        "at": "2026-12-22T04:19:14+00:00",
+        "ms": 3571,
+        "outcome": "draft ready, evidence enough",
+        "next": "approval",
+        "evidence": "enough",
+        "citations": [
+          "6.2"
+        ],
+        "model_calls": 1,
+        "stop_reason": "valid_object"
+      },
+      {
+        "step": 5,
+        "node": "approval",
+        "at": "2026-12-22T04:19:14+00:00",
+        "ms": 0,
+        "outcome": "approved",
+        "next": "update",
+        "approval_id": "apr-a9bcd7d6b3684b228f2ad48c905343e1",
+        "decided_by": "eval-runner"
+      },
+      {
+        "step": 6,
+        "node": "update",
+        "at": "2026-12-22T04:19:14+00:00",
+        "ms": 7,
+        "outcome": "ticket updated",
+        "next": "end",
+        "ticket_id": "T-1004",
+        "ticket_status": "reply_approved",
+        "approval_id": "apr-a9bcd7d6b3684b228f2ad48c905343e1",
+        "attempts": 1,
+        "duplicate": false
+      }
+    ]
+  },
+  "paused_at": []
+}

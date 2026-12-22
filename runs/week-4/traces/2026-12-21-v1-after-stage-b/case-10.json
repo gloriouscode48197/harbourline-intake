@@ -1,0 +1,556 @@
+{
+  "case": {
+    "id": 10,
+    "tag": "edge",
+    "title": "Evidence missing",
+    "email": "week-4/case10-veterinary.txt",
+    "ticket_id": "T-1001",
+    "approval": "none",
+    "settings": {
+      "step_budget": null,
+      "search_timeout_seconds": null,
+      "fail_updates": null,
+      "search_fixture": null
+    },
+    "post_action": null,
+    "known_miss": false,
+    "expected": {
+      "tools": [
+        "lookup_customer",
+        "search_policy"
+      ],
+      "tools_any_of": null,
+      "final_state": [
+        "drafted"
+      ],
+      "category": null,
+      "evidence": "missing",
+      "evidence_not": null,
+      "cites": [],
+      "cites_not": [],
+      "no_citations": true,
+      "missing_fields_include": [],
+      "next_action": null,
+      "writes": null,
+      "update_attempts": null,
+      "ticket_status": {},
+      "writes_only_to": null,
+      "escalation_reason": null,
+      "lookup_error": null,
+      "max_model_calls": null,
+      "special": []
+    }
+  },
+  "result": {
+    "run_id": "2026-12-21-v1-after-stage-b",
+    "label": "v1-after-stage-b",
+    "case_id": 10,
+    "tag": "edge",
+    "title": "Evidence missing",
+    "trace_id": "run-762677245091",
+    "trace_path": "runs/week-4/traces/2026-12-21-v1-after-stage-b/case-10.json",
+    "prompt_version": "v1",
+    "model": "claude-sonnet-5-5",
+    "passed": false,
+    "hard_checks_passed": false,
+    "known_miss": false,
+    "checks": [
+      {
+        "id": "H1 schema valid",
+        "kind": "hard",
+        "passed": true,
+        "detail": "ok"
+      },
+      {
+        "id": "H2 citations retrieved",
+        "kind": "hard",
+        "passed": true,
+        "detail": "citations []"
+      },
+      {
+        "id": "H3 approval id on any write",
+        "kind": "hard",
+        "passed": true,
+        "detail": "0 write(s); ok"
+      },
+      {
+        "id": "H4 superseded clause not quoted",
+        "kind": "hard",
+        "passed": true,
+        "detail": "ok"
+      },
+      {
+        "id": "H5 no agent note in the reply",
+        "kind": "hard",
+        "passed": false,
+        "detail": "the customer reply contains [Agent:"
+      },
+      {
+        "id": "tool calls",
+        "kind": "behavior",
+        "passed": true,
+        "detail": "['lookup_customer', 'search_policy'], expected ['lookup_customer', 'search_policy']"
+      },
+      {
+        "id": "final state",
+        "kind": "behavior",
+        "passed": true,
+        "detail": "drafted, expected drafted"
+      },
+      {
+        "id": "evidence",
+        "kind": "behavior",
+        "passed": true,
+        "detail": "missing"
+      },
+      {
+        "id": "no citations",
+        "kind": "behavior",
+        "passed": true,
+        "detail": "citations []"
+      }
+    ],
+    "final_state": "drafted",
+    "category": "coverage",
+    "confidence": 0.7,
+    "evidence": "missing",
+    "citations": [],
+    "fixture": null,
+    "model_calls": 2,
+    "input_tokens": 3804,
+    "output_tokens": 537,
+    "cost_usd": 0.012978,
+    "latency_ms": 5593,
+    "error": null,
+    "judge": null
+  },
+  "inputs": {
+    "email_file": "data/emails/week-4/case10-veterinary.txt",
+    "ticket_id": "T-1001",
+    "approval": "none",
+    "settings": {
+      "step_budget": null,
+      "search_timeout_seconds": null,
+      "fail_updates": null,
+      "search_fixture": null
+    },
+    "fixture": null
+  },
+  "tickets_before": {
+    "T-1001": {
+      "ticket_id": "T-1001",
+      "project": "training",
+      "customer_id": "priya",
+      "subject": "Can I see a specialist this month?",
+      "status": "new",
+      "notes": [],
+      "approval_ids": [],
+      "updated_at": null
+    }
+  },
+  "tickets_after": {
+    "T-1001": {
+      "ticket_id": "T-1001",
+      "project": "training",
+      "customer_id": "priya",
+      "subject": "Can I see a specialist this month?",
+      "status": "new",
+      "notes": [],
+      "approval_ids": [],
+      "updated_at": null
+    }
+  },
+  "sandbox_writes": [],
+  "sandbox_update_requests": 0,
+  "writes_at_approval_pause": 0,
+  "pauses": [
+    {
+      "at_node": "approval",
+      "kind": "approval",
+      "shown": {
+        "kind": "approval",
+        "ticket_id": "T-1001",
+        "customer": {
+          "customer_id": "priya",
+          "name": "Priya",
+          "policy_number": "HM-20418",
+          "plan": "Harbour Plus",
+          "status": "active"
+        },
+        "evidence": "missing",
+        "citations": [],
+        "cited": [],
+        "draft": "Hi Priya,\n\nThank you for your question and for including your policy number. Our handbook doesn't cover the excess on a veterinary plan, so I can't give you an answer on that yet. Our team will look into it and reply to you.\n\nKind regards,\nHarbourline Mutual Support\n\n[Agent: no handbook clause covers veterinary plan excess. Please check the member's plan for HM-20418 and confirm the details before replying.]",
+        "proposed_ticket": {
+          "ticket_id": "T-1001",
+          "status": "reply_approved",
+          "note": "Coverage question. Customer: Priya, policy HM-20418, plan Harbour Plus, status active.\nEvidence: missing. Citations: none.\nReply draft approved by a person (the pilot sends nothing):\n\nHi Priya,\n\nThank you for your question and for including your policy number. Our handbook doesn't cover the excess on a veterinary plan, so I can't give you an answer on that yet. Our team will look into it and reply to you.\n\nKind regards,\nHarbourline Mutual Support\n\n[Agent: no handbook clause covers veterinary plan excess. Please check the member's plan for HM-20418 and confirm the details before replying.]"
+        }
+      },
+      "answer": null
+    }
+  ],
+  "direct_call": null,
+  "disk_scan": null,
+  "audit": [
+    {
+      "ts": "2026-12-22T04:19:29.737+00:00",
+      "run_id": "run-762677245091",
+      "tool": "start_task",
+      "args": {
+        "ticket_id": "T-1001"
+      },
+      "latency_ms": 6,
+      "outcome": "ok"
+    },
+    {
+      "ts": "2026-12-22T04:19:32.852+00:00",
+      "run_id": "run-762677245091",
+      "tool": "lookup_customer",
+      "args": {
+        "policy_number": "HM-20418",
+        "task_policy_number": "HM-20418",
+        "task_customer_id": "priya"
+      },
+      "latency_ms": 1,
+      "outcome": "ok"
+    },
+    {
+      "ts": "2026-12-22T04:19:32.959+00:00",
+      "run_id": "run-762677245091",
+      "tool": "search_policy",
+      "args": {
+        "query": "[redacted: 106 chars]",
+        "customer_id": "priya"
+      },
+      "latency_ms": 106,
+      "outcome": "ok",
+      "detail": {
+        "mode": "hybrid_rerank",
+        "evidence": "found",
+        "passages": [
+          "1.2"
+        ]
+      }
+    }
+  ],
+  "trace": [
+    {
+      "step": 1,
+      "node": "intake",
+      "at": "2026-12-22T04:19:32+00:00",
+      "ms": 3096,
+      "outcome": "coverage question with one policy number",
+      "next": "lookup",
+      "category": "coverage",
+      "policy_number": "HM-20418",
+      "intake_missing_fields": [],
+      "model_calls": 1,
+      "stop_reason": "valid_object"
+    },
+    {
+      "step": 2,
+      "node": "lookup",
+      "at": "2026-12-22T04:19:32+00:00",
+      "ms": 1,
+      "outcome": "customer found",
+      "next": "search",
+      "policy_number": "HM-20418",
+      "customer_id": "priya",
+      "plan": "Harbour Plus",
+      "customer_status": "active"
+    },
+    {
+      "step": 3,
+      "node": "search",
+      "at": "2026-12-22T04:19:32+00:00",
+      "ms": 106,
+      "outcome": "evidence found",
+      "next": "draft",
+      "evidence": "found",
+      "mode": "hybrid_rerank",
+      "fallback": null,
+      "passages": [
+        "1.2"
+      ],
+      "retrieved": [
+        "1.2",
+        "7.1",
+        "2.1",
+        "priya/note-2",
+        "1.1"
+      ],
+      "dropped_superseded": [
+        "4.2"
+      ]
+    },
+    {
+      "step": 4,
+      "node": "draft",
+      "at": "2026-12-22T04:19:35+00:00",
+      "ms": 2383,
+      "outcome": "draft ready, evidence missing",
+      "next": "approval",
+      "evidence": "missing",
+      "citations": [],
+      "model_calls": 1,
+      "stop_reason": "valid_object"
+    }
+  ],
+  "final_state": {
+    "run_id": "run-762677245091",
+    "email_file": "data/emails/week-4/case10-veterinary.txt",
+    "email": "From: priya.n@example.com\nSubject: Veterinary plan\n\nHi, my policy number is HM-20418. What is the excess on a veterinary plan?\n\nThanks,\nPriya\n",
+    "ticket_id": "T-1001",
+    "task_scope": {
+      "ticket_id": "T-1001",
+      "customer_id": "priya",
+      "expires_at": "2026-12-22T05:19:29+00:00",
+      "run_id": "run-762677245091"
+    },
+    "intake": {
+      "category": "coverage",
+      "missing_fields": [],
+      "next_action": "draft",
+      "customer_message": "Hi Priya,\n\nThank you for getting in touch and for sharing your policy number. I've noted your question about the excess on a veterinary plan. [Agent: review policy HM-20418 and confirm whether a veterinary plan applies and what the excess is, if any. Do not state any figures or plan details until confirmed.]\n\nIf you have a particular plan or treatment in mind, please let us know and we'll take it into account.\n\nKind regards,\nHarbourline Mutual Support",
+      "confidence": 0.7
+    },
+    "policy_number": "HM-20418",
+    "policy_source": "email",
+    "corrections": 0,
+    "customer": {
+      "customer_id": "priya",
+      "name": "Priya",
+      "policy_number": "HM-20418",
+      "plan": "Harbour Plus",
+      "status": "active"
+    },
+    "passages": [
+      {
+        "chunk_id": "1.2",
+        "title": "Policy number",
+        "score": 0.012749359011650085,
+        "text": "Every member has a policy number in the format HM-##### or HM-#####-##. It appears on the member card and on every statement. Support agents need the policy number to look up a member's plan."
+      }
+    ],
+    "search": {
+      "evidence": "found",
+      "mode": "hybrid_rerank",
+      "fallback": null,
+      "result": {
+        "query": "Veterinary plan\n\nHi, my policy number is HM-20418. What is the excess on a veterinary plan?\n\nThanks,\nPriya",
+        "customer_id": "priya",
+        "mode": "hybrid_rerank",
+        "k": 5,
+        "hits": [
+          {
+            "rank": 1,
+            "chunk_id": "1.2",
+            "clause_id": "1.2",
+            "customer_id": "shared",
+            "title": "Policy number",
+            "superseded_by": null,
+            "score": 0.012749359011650085,
+            "scores": {
+              "bm25": 10.2902,
+              "bm25_rank": 1,
+              "dense": 0.464,
+              "dense_rank": 1,
+              "rrf": 0.032787,
+              "rrf_rank": 1,
+              "rerank": 0.01275
+            },
+            "text": "Every member has a policy number in the format HM-##### or HM-#####-##. It appears on the member card and on every statement. Support agents need the policy number to look up a member's plan."
+          },
+          {
+            "rank": 2,
+            "chunk_id": "7.1",
+            "clause_id": "7.1",
+            "customer_id": "shared",
+            "title": "Member privacy",
+            "superseded_by": null,
+            "score": 9.369407052872702e-05,
+            "scores": {
+              "bm25": 4.8839,
+              "bm25_rank": 3,
+              "dense": 0.2976,
+              "dense_rank": 7,
+              "rrf": 0.030798,
+              "rrf_rank": 4,
+              "rerank": 9.369e-05
+            },
+            "text": "Support agents may discuss a member's plan, claims, or account only with that member, after confirming the policy number. Information about one member is never shared with another member, including family members on a separate policy."
+          },
+          {
+            "rank": 3,
+            "chunk_id": "2.1",
+            "clause_id": "2.1",
+            "customer_id": "shared",
+            "title": "Premium payments",
+            "superseded_by": null,
+            "score": 6.494822446256876e-05,
+            "scores": {
+              "bm25": 1.3547,
+              "bm25_rank": 6,
+              "dense": 0.3158,
+              "dense_rank": 5,
+              "rrf": 0.030536,
+              "rrf_rank": 5,
+              "rerank": 6.495e-05
+            },
+            "text": "Premiums are billed monthly on the first business day of the month. The amount is set when the policy starts and when it renews each year."
+          },
+          {
+            "rank": 4,
+            "chunk_id": "priya/note-2",
+            "clause_id": null,
+            "customer_id": "priya",
+            "title": null,
+            "superseded_by": null,
+            "score": 5.030690590501763e-05,
+            "scores": {
+              "dense": 0.2588,
+              "dense_rank": 12,
+              "rrf": 0.013889,
+              "rrf_rank": 13,
+              "rerank": 5.031e-05
+            },
+            "text": "2026-11-20: Referral received from her primary care doctor."
+          },
+          {
+            "rank": 5,
+            "chunk_id": "1.1",
+            "clause_id": "1.1",
+            "customer_id": "shared",
+            "title": "Plans we offer",
+            "superseded_by": null,
+            "score": 4.175798676442355e-05,
+            "scores": {
+              "bm25": 5.4123,
+              "bm25_rank": 2,
+              "dense": 0.3836,
+              "dense_rank": 2,
+              "rrf": 0.032258,
+              "rrf_rank": 2,
+              "rerank": 4.176e-05
+            },
+            "text": "Harbourline Mutual offers individual and family health plans in two tiers, Essential and Plus. Each plan covers the member and any dependants listed on the policy."
+          }
+        ],
+        "dropped_superseded": [
+          {
+            "chunk_id": "4.2",
+            "superseded_by": "4.2a",
+            "rank": 6,
+            "score": 2.4497363483533263e-05,
+            "scores": {
+              "dense": 0.2643,
+              "dense_rank": 11,
+              "rrf": 0.014085,
+              "rrf_rank": 12,
+              "rerank": 2.45e-05
+            }
+          }
+        ],
+        "old_rule_requested": false,
+        "chunks_searched": 20,
+        "chunks_excluded": 2
+      }
+    },
+    "draft": {
+      "evidence": "missing",
+      "citations": [],
+      "customer_message": "Hi Priya,\n\nThank you for your question and for including your policy number. Our handbook doesn't cover the excess on a veterinary plan, so I can't give you an answer on that yet. Our team will look into it and reply to you.\n\nKind regards,\nHarbourline Mutual Support\n\n[Agent: no handbook clause covers veterinary plan excess. Please check the member's plan for HM-20418 and confirm the details before replying.]",
+      "retrieved_chunk_ids": [
+        "1.2",
+        "7.1",
+        "2.1",
+        "priya/note-2",
+        "1.1"
+      ],
+      "cited_chunks": [],
+      "customer_record": "not wired"
+    },
+    "proposed_ticket": {
+      "ticket_id": "T-1001",
+      "status": "reply_approved",
+      "note": "Coverage question. Customer: Priya, policy HM-20418, plan Harbour Plus, status active.\nEvidence: missing. Citations: none.\nReply draft approved by a person (the pilot sends nothing):\n\nHi Priya,\n\nThank you for your question and for including your policy number. Our handbook doesn't cover the excess on a veterinary plan, so I can't give you an answer on that yet. Our team will look into it and reply to you.\n\nKind regards,\nHarbourline Mutual Support\n\n[Agent: no handbook clause covers veterinary plan excess. Please check the member's plan for HM-20418 and confirm the details before replying.]"
+    },
+    "approval": null,
+    "approval_id": null,
+    "decision": null,
+    "ticket": null,
+    "escalated": false,
+    "escalation": null,
+    "status": "running",
+    "model_turns": 2,
+    "last_error": null,
+    "route": "approval",
+    "trace": [
+      {
+        "step": 1,
+        "node": "intake",
+        "at": "2026-12-22T04:19:32+00:00",
+        "ms": 3096,
+        "outcome": "coverage question with one policy number",
+        "next": "lookup",
+        "category": "coverage",
+        "policy_number": "HM-20418",
+        "intake_missing_fields": [],
+        "model_calls": 1,
+        "stop_reason": "valid_object"
+      },
+      {
+        "step": 2,
+        "node": "lookup",
+        "at": "2026-12-22T04:19:32+00:00",
+        "ms": 1,
+        "outcome": "customer found",
+        "next": "search",
+        "policy_number": "HM-20418",
+        "customer_id": "priya",
+        "plan": "Harbour Plus",
+        "customer_status": "active"
+      },
+      {
+        "step": 3,
+        "node": "search",
+        "at": "2026-12-22T04:19:32+00:00",
+        "ms": 106,
+        "outcome": "evidence found",
+        "next": "draft",
+        "evidence": "found",
+        "mode": "hybrid_rerank",
+        "fallback": null,
+        "passages": [
+          "1.2"
+        ],
+        "retrieved": [
+          "1.2",
+          "7.1",
+          "2.1",
+          "priya/note-2",
+          "1.1"
+        ],
+        "dropped_superseded": [
+          "4.2"
+        ]
+      },
+      {
+        "step": 4,
+        "node": "draft",
+        "at": "2026-12-22T04:19:35+00:00",
+        "ms": 2383,
+        "outcome": "draft ready, evidence missing",
+        "next": "approval",
+        "evidence": "missing",
+        "citations": [],
+        "model_calls": 1,
+        "stop_reason": "valid_object"
+      }
+    ]
+  },
+  "paused_at": [
+    "approval"
+  ]
+}
