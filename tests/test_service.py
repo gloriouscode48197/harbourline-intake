@@ -149,3 +149,13 @@ def test_the_email_is_never_logged(make, caplog):
     with caplog.at_level(logging.DEBUG):
         client.post("/tasks", headers=HEADERS, json={"ticket_id": "T-1001", "email": EMAIL})
     assert "dermatologist" not in caplog.text and "HM-20418" not in caplog.text
+
+
+def test_a_plain_email_with_no_header_reaches_the_search(make):
+    """The Render bug: docs/render-setup.md step 6's email used to give an empty query and escalate."""
+    plain = ("Hi, my policy number is HM-20418. I need to see a dermatologist next week: will this be covered, "
+             "and do I need a referral? Thanks, Priya")
+    client, _ = make(("validate_intake", COVERAGE), ("submit_answer", ENOUGH))
+    body = client.post("/tasks", headers=HEADERS, json={"ticket_id": "T-1001", "email": plain}).json()
+    assert body["escalation"] is None, body["escalation"]
+    assert body["status"] == "awaiting_approval" and body["citations"] == ["4.2a"]

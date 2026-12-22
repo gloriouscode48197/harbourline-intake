@@ -12,12 +12,28 @@ import re
 POLICY_IN_TEXT = re.compile(r"\bHM-\d{5}(?:-\d{2})?\b")
 
 
+# A mail header line at the top of an email: "From: ...", "Subject: ...". Only these names count,
+# so a body that starts "Hi, ..." or "Re: ..." is never mistaken for headers.
+HEADER_LINE = re.compile(r"^(from|to|cc|bcc|reply-to|sender|date|subject)[ \t]*:", re.IGNORECASE)
+
+
 def email_query(email: str) -> str:
-    """Subject and body, without the From:/Subject: header lines."""
-    head, _, body = email.partition("\n\n")
-    subject = next((line.split(":", 1)[1].strip() for line in head.splitlines()
-                    if line.lower().startswith("subject:")), "")
-    return "\n\n".join(part for part in (subject, body.strip()) if part)
+    """Subject and body, without the header lines (From:, To:, Subject:, ...).
+
+    The header block is the run of header lines at the very top (a line starting
+    with a space or tab continues the one above). The body is everything after
+    it, whether or not a blank line separates them. With no header lines at all,
+    the whole text is the body. The subject, if any, comes first.
+    """
+    lines = email.splitlines()
+    n = 0
+    while n < len(lines) and (HEADER_LINE.match(lines[n]) or (n and lines[n][:1] in (" ", "\t"))):
+        n += 1
+    header = "\n".join(lines[:n])
+    body = "\n".join(lines[n:]).strip()
+    match = re.search(r"^subject[ \t]*:(.*(?:\n[ \t].*)*)", header, re.IGNORECASE | re.MULTILINE)
+    subject = " ".join(match.group(1).split()) if match else ""
+    return "\n\n".join(part for part in (subject, body) if part)
 
 
 def policy_numbers_in(email: str) -> list[str]:
