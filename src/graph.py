@@ -68,7 +68,7 @@ from langgraph.graph import END, START, StateGraph
 from langgraph.types import interrupt
 from pydantic import ValidationError
 
-from answer import AnswerFailed, AnswerTrace, answer
+from answer import AnswerFailed, AnswerTrace, answer, split_agent_notes
 from emails import email_query, policy_numbers_in
 from intake import Config, IntakeFailed, RunTrace, make_client, run
 from privacy import reply_guard
@@ -216,6 +216,7 @@ def acknowledgement_note(draft: dict[str, Any]) -> str:
     """The note for an "other" email: no lookup and no policy search were run."""
     note = "\n".join([
         "Other message (not a coverage, billing or claim question). No customer lookup or policy search was run.",
+        *([f"Agent note: {draft['agent_note']}"] if draft.get("agent_note") else []),
         "Reply draft approved by a person (the pilot sends nothing):",
         "",
         draft["customer_message"],
@@ -320,13 +321,22 @@ def build_graph(
 
     # ------------------------------------------------------------- acknowledge
     def acknowledge_node(state: TaskState) -> dict[str, Any]:
-        """An "other" email: the reply is the week 1 intake's own draft. No tool, no Claude call."""
+        """An "other" email: the reply is the week 1 intake's own draft. No tool, no Claude call.
+
+        Any "[Agent: ...]" note in that draft moves to agent_note (and the ticket note),
+        as prompt v2 does, so the customer never sees it.
+        """
         started = time.perf_counter()
-        problem = reply_guard(state["task_scope"]["customer_id"])(state["intake"]["customer_message"])
+        reply, agent_note = split_agent_notes(state["intake"]["customer_message"])
+        guard = reply_guard(state["task_scope"]["customer_id"])
+        problem = guard(reply) or (agent_note and guard(agent_note, field="agent_note"))
         if problem:  # no Claude retry on this path: a person takes it, and the reply is not kept
             return _fail(state, "acknowledge", started, "names_other_customer", problem)
+        if not reply:
+            return _fail(state, "acknowledge", started, "empty_reply",
+                         "the intake draft held only notes for the agent, no reply")
         draft = {"source": INTAKE_DRAFT, "evidence": None, "citations": [],
-                 "customer_message": state["intake"]["customer_message"],
+                 "customer_message": reply, "agent_note": agent_note,
                  "retrieved_chunk_ids": [], "cited_chunks": []}
         proposed = {"ticket_id": state["ticket_id"], "status": "reply_approved",
                     "note": acknowledgement_note(draft)}

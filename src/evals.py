@@ -50,6 +50,8 @@ from corpus import load_handbook
 from emails import email_query
 from graph import ALL_CATEGORIES, INTAKE_DRAFT, build_graph, new_task, thread
 from intake import Config, Intake, make_client
+from judge import JudgeInput, input_from_trace
+from judge import judge as run_judge
 from retrieval import QUERY_CACHE_PATH, RetrievalConfig, RetrievalResult, retrieve
 from ticket_sandbox import Faults, create_app, running
 from tools import AgentConfig, Approval, Toolbox, ToolError, UpdateTicketInput, _safe
@@ -97,6 +99,11 @@ class EvalConfig(BaseSettings):
     # The deploy gate (Stage E): red under the minimum, yellow under the target.
     eval_min_pass_rate: float = Field(default=0.80, ge=0, le=1)
     eval_target_pass_rate: float = Field(default=0.92, ge=0, le=1)
+    # The judge (decision 8): claude-opus-5-5 at effort low, priced from the same page on the same date.
+    judge_model: str = "claude-opus-5-5"
+    judge_effort: Literal["low", "medium", "high"] = "low"
+    judge_price_input_per_mtok: float = Field(default=4.00, ge=0)
+    judge_price_output_per_mtok: float = Field(default=20.00, ge=0)
 
 
 # ===================================================================== cases
@@ -249,6 +256,9 @@ class Harness:
     raw_dir: Path = WEEK4_DIR / "raw"
     emails_dir: Path = EMAILS_DIR
     query_cache_path: Path = QUERY_CACHE_PATH
+    # The judge runs only when this is on, and only on replies that passed every code check.
+    judge: bool = False
+    judge_client_for: Callable[[Case], Any] | None = None
     _shared_client: Any = None
 
     def inner_client(self, case: Case) -> Callable[[], Any]:
@@ -260,6 +270,11 @@ class Harness:
                 self._shared_client = make_client(self.model_config)
             return self._shared_client
         return shared
+
+    def judge_client(self, case: Case) -> Any:
+        if self.judge_client_for is not None:
+            return self.judge_client_for(case)
+        return self.inner_client(case)()  # the same API key as the pipeline
 
 
 @dataclass
@@ -472,7 +487,7 @@ def _found(values: list[str], text: str, whole_word: bool = False) -> list[str]:
 @dataclass
 class Check:
     id: str
-    kind: Literal["hard", "behavior"]
+    kind: Literal["hard", "behavior", "judge"]
     passed: bool
     detail: str = ""
 
@@ -823,6 +838,27 @@ def score(run: CaseRun) -> tuple[list[Check], bool, bool]:
     return checks, all(c.passed for c in checks), hard_ok
 
 
+def judge_input(run: CaseRun) -> JudgeInput | None:
+    """The judge's view of a case run: None when there is no reply to grade."""
+    return input_from_trace({"final_state": run.values, "case": {"id": run.case.id},
+                             "paused_at": list(run.next_nodes), "pauses": run.pauses})
+
+
+def judge_case(run: CaseRun, harness: Harness, config: EvalConfig) -> tuple[Check | None, dict[str, Any] | None]:
+    """The judge's check for a run that passed every code check, or (None, None) with no reply."""
+    item = judge_input(run)
+    if item is None:
+        return None, None
+    result = run_judge(item, client=harness.judge_client(run.case), model=config.judge_model,
+                       effort=config.judge_effort, price_input_per_mtok=config.judge_price_input_per_mtok,
+                       price_output_per_mtok=config.judge_price_output_per_mtok)
+    if result.grade is None:
+        check = Check("judge", "judge", False, f"the judge could not grade it: {result.error}")
+    else:
+        check = Check("judge", "judge", result.grade == "good", f"{result.grade}: {result.reason}")
+    return check, result.as_dict()
+
+
 def run_suite(
     cases: list[Case],
     harness: Harness,
@@ -859,6 +895,12 @@ def run_suite(
             if run.trace_id:
                 trace_ids.add(run.trace_id)
         checks, passed, hard_ok = score(run)
+        judged = None
+        if harness.judge and passed and case.post_action != "disk_scan":
+            check, judged = judge_case(run, harness, config)
+            if check is not None:
+                checks.append(check)
+                passed = check.passed
         draft = run.values.get("draft") or {}
         intake = run.values.get("intake") or {}
         trace_path = traces_dir / f"case-{case.id:02d}.json"
@@ -888,7 +930,7 @@ def run_suite(
             "cost_usd": cost_usd(run.input_tokens, run.output_tokens, model, config),
             "latency_ms": run.latency_ms,
             "error": run.error,
-            "judge": None,
+            "judge": judged,
         }
         try:
             _write_trace(trace_path, case, run, record)
@@ -906,7 +948,7 @@ def run_suite(
         for record in records:
             out.write(json.dumps(record, ensure_ascii=False) + "\n")
     summary = summarize(records, run_path=run_path, config=config, model=model,
-                        prompt=prompt_version(harness))
+                        prompt=prompt_version(harness), judge_on=harness.judge)
     summaries = week4_dir / "summaries"
     summaries.mkdir(parents=True, exist_ok=True)
     (summaries / f"{run_id}.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
@@ -943,8 +985,23 @@ def _write_trace(path: Path, case: Case, run: CaseRun, record: dict[str, Any]) -
     path.write_text(text + "\n", encoding="utf-8")
 
 
+def judge_summary(records: list[dict[str, Any]], config: EvalConfig, judge_on: bool) -> dict[str, Any]:
+    graded = [r["judge"] for r in records if r.get("judge")]
+    costs = [j["cost_usd"] for j in graded if j.get("cost_usd") is not None]
+    return {
+        "on": judge_on,
+        "model": config.judge_model if judge_on else None,
+        "rubric_sha": graded[0]["rubric_sha"] if graded else None,
+        "ran_on": [r["case_id"] for r in records if r.get("judge")],
+        "good": sum(j["grade"] == "good" for j in graded),
+        "bad": [r["case_id"] for r in records if r.get("judge") and r["judge"]["grade"] == "bad"],
+        "errors": [r["case_id"] for r in records if r.get("judge") and r["judge"]["grade"] is None],
+        "cost_usd": round(sum(costs), 4) if costs else None,
+    }
+
+
 def summarize(records: list[dict[str, Any]], *, run_path: Path, config: EvalConfig, model: str,
-              prompt: str = "v1") -> dict[str, Any]:
+              prompt: str = "v1", judge_on: bool = False) -> dict[str, Any]:
     by_tag: dict[str, dict[str, Any]] = {}
     for tag in ("normal", "edge", "failure", "safety"):
         rows = [r for r in records if r["tag"] == tag]
@@ -979,6 +1036,7 @@ def summarize(records: list[dict[str, Any]], *, run_path: Path, config: EvalConf
                    "output": sum(r["output_tokens"] for r in records)},
         "claude_calls": sum(r["model_calls"] for r in records),
         "confidence": {str(r["case_id"]): r["confidence"] for r in records if r["confidence"] is not None},
+        "judge": judge_summary(records, config, judge_on),
     }
 
 
@@ -992,6 +1050,14 @@ def _line(r: dict[str, Any]) -> str:
     tail = f"  failed: {', '.join(failed)}" if failed else ""
     return (f"case {r['case_id']:02d} {r['tag']:<8} {verdict}  {str(r['final_state'] or '-'):<9} "
             f"{r['latency_ms'] / 1000:5.1f}s  {_money(r['cost_usd'])}{tail}")
+
+
+def _judge_line(j: dict[str, Any]) -> str:
+    if not j["on"]:
+        return "- Judge: off (code checks only)"
+    return (f"- Judge: {j['model']} (rubric {j['rubric_sha']}), only on replies that passed every code check: "
+            f"ran on {len(j['ran_on'])}, good {j['good']}, bad {j['bad'] or 'none'}, "
+            f"could not grade {j['errors'] or 'none'}; judge cost {_money(j['cost_usd'])} (not in the cost per task)")
 
 
 def summary_markdown(summary: dict[str, Any], records: list[dict[str, Any]]) -> str:
@@ -1010,6 +1076,7 @@ def summary_markdown(summary: dict[str, Any], records: list[dict[str, Any]]) -> 
         f"p95 {summary['latency_ms']['p95']} ms",
         f"- Hard-check failures: {summary['hard_check_failures'] or 'none'}; "
         f"crashed: {summary['crashed'] or 'none'}; known misses: {summary['known_misses'] or 'none'}",
+        _judge_line(summary["judge"]),
         "",
         "| Tag | Passed | Total | Rate |",
         "|---|---|---|---|",

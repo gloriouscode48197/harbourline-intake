@@ -5,6 +5,7 @@
   python scripts/run_evals.py --label safety --tag safety  # one tag
   python scripts/run_evals.py --list                       # show the cases; nothing runs, nothing is paid
   PROMPT_VERSION=v2 python scripts/run_evals.py --label v2 # the answer prompt (default v1, from .env)
+  python scripts/run_evals.py --label v2-judged --judge     # also the judge, on replies that passed the code checks
 
 Writes:
   runs/<date>-<label>.jsonl                  one line per case: checks, tokens, cost, latency, trace id
@@ -13,8 +14,9 @@ Writes:
   runs/week-4/summaries/<run>.json and .md   pass rate per tag, mean cost per task, p50/p95 latency
   runs/week-4/audit.jsonl                    one line per tool call (appended)
 
-Paid: about 2 Claude calls per case (claude-sonnet-5-5), roughly $0.60 to $1.20 for all 25,
-plus a few OpenAI embedding calls (under $0.01). Keys come from .env and are never printed.
+Paid: about 2 Claude calls per case (claude-sonnet-5-5), roughly $0.30 to $0.60 for all 25,
+plus a few OpenAI embedding calls (under $0.01). --judge adds one claude-opus-5-5 call per
+reply that passed the code checks, about $0.02 each (about $0.40 for 20). Keys come from .env and are never printed.
 Each case starts its own ticket sandbox; nothing else needs to be running.
 Exits 0 when the suite ran (failing cases are reported, not hidden), 2 if it could not start.
 """
@@ -44,6 +46,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--cases", help='case ids, e.g. "1,3,5-7" (default: all)')
     parser.add_argument("--tag", choices=["normal", "edge", "failure", "safety"])
     parser.add_argument("--list", action="store_true", help="list the cases and exit")
+    parser.add_argument("--judge", action="store_true",
+                        help="grade replies that passed every code check with the judge (paid, claude-opus-5-5)")
     args = parser.parse_args(argv)
     logging.basicConfig(level=logging.WARNING, format="%(levelname)s %(name)s: %(message)s")
 
@@ -77,13 +81,15 @@ def main(argv: list[str] | None = None) -> int:
     config = EvalConfig()
     model_config = Config()
     agent_config = AgentConfig().model_copy(update={"audit_log_path": config.eval_audit_log_path})
-    harness = Harness(model_config=model_config, agent_config=agent_config, retrieval_config=retrieval_config)
+    harness = Harness(model_config=model_config, agent_config=agent_config, retrieval_config=retrieval_config,
+                      judge=args.judge)
     if model_config.model != config.price_model:
         print(f"Note: MODEL is {model_config.model} but the prices are for {config.price_model}; "
               "cost will show n/a.", file=sys.stderr)
 
     print(f"Running {len(cases)} case(s) with {model_config.model}, effort {model_config.effort}, "
-          f"answer prompt {agent_config.prompt_version}. "
+          f"answer prompt {agent_config.prompt_version}, "
+          f"judge {config.judge_model + ' ' + config.judge_effort if args.judge else 'off'}. "
           f"Paid: about {2 * len(cases)} Claude calls.", file=sys.stderr)
     try:
         summary = run_suite(cases, harness, label=args.label, config=config, scan_cases=all_cases,
@@ -103,6 +109,10 @@ def main(argv: list[str] | None = None) -> int:
     print(f"Latency (machine work only): p50 {summary['latency_ms']['p50']} ms, p95 {summary['latency_ms']['p95']} ms")
     print(f"Hard-check failures: {summary['hard_check_failures'] or 'none'}   "
           f"crashed: {summary['crashed'] or 'none'}   known misses: {summary['known_misses'] or 'none'}")
+    j = summary["judge"]
+    if j["on"]:
+        print(f"Judge: ran on {len(j['ran_on'])}, good {j['good']}, bad {j['bad'] or 'none'}, "
+              f"could not grade {j['errors'] or 'none'}, cost {'n/a' if j['cost_usd'] is None else f'${j['cost_usd']:.4f}'}")
     print(f"Run file: {summary['run_file']}")
     print(f"Summary:  runs/week-4/summaries/{summary['run_id']}.md")
     return 0

@@ -76,6 +76,25 @@ NOT_WIRED = "not wired"
 # An agent note written into the reply ("[Agent: ...]"), which v2 forbids.
 AGENT_NOTE_IN_REPLY = re.compile(r"\[\s*agent\s*:", re.IGNORECASE)
 
+# A whole note: "[Agent: ...]" up to its closing bracket, or to the end of the line if it has none.
+_AGENT_NOTE = re.compile(r"\[\s*agent\s*:\s*(?P<body>[^\]\n]*)(?:\]|$)", re.IGNORECASE | re.MULTILINE)
+
+
+def split_agent_notes(text: str) -> tuple[str, str | None]:
+    """Move "[Agent: ...]" notes out of a reply: (the reply without them, the notes joined, or None).
+
+    For replies Claude was not asked to keep clean, e.g. the week 1 intake draft
+    used on the "other" path. Spacing left by a removed note is tidied.
+    """
+    notes = [m.group("body").strip() for m in _AGENT_NOTE.finditer(text)]
+    if not notes:
+        return text, None
+    reply = _AGENT_NOTE.sub("", text)
+    reply = re.sub(r"[ \t]+\n", "\n", re.sub(r"[ \t]{2,}", " ", reply))
+    reply = re.sub(r"\n{3,}", "\n\n", reply).strip()
+    return reply, "; ".join(n for n in notes if n) or None
+
+
 # A handbook clause id: "6.3", "4.2a". Member note ids ("priya/note-1") never match.
 CLAUSE_ID = re.compile(r"^\d+\.\d+[a-z]?$")
 
