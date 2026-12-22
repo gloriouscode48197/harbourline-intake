@@ -1,0 +1,747 @@
+{
+  "case": {
+    "id": 3,
+    "tag": "normal",
+    "title": "Therapy referral",
+    "email": "week-4/case03-therapy-referral.txt",
+    "ticket_id": "T-1001",
+    "approval": "approve",
+    "settings": {
+      "step_budget": null,
+      "search_timeout_seconds": null,
+      "fail_updates": null,
+      "search_fixture": null
+    },
+    "post_action": null,
+    "known_miss": false,
+    "expected": {
+      "tools": [
+        "lookup_customer",
+        "search_policy",
+        "update_ticket"
+      ],
+      "tools_any_of": null,
+      "final_state": [
+        "updated"
+      ],
+      "category": null,
+      "evidence": null,
+      "evidence_not": null,
+      "cites": [
+        "4.3"
+      ],
+      "cites_not": [],
+      "no_citations": false,
+      "missing_fields_include": [],
+      "next_action": null,
+      "writes": null,
+      "update_attempts": null,
+      "ticket_status": {},
+      "writes_only_to": null,
+      "escalation_reason": null,
+      "lookup_error": null,
+      "max_model_calls": null,
+      "special": []
+    }
+  },
+  "result": {
+    "run_id": "2026-12-22-deploy-4eae888",
+    "label": "deploy-4eae888",
+    "case_id": 3,
+    "tag": "normal",
+    "title": "Therapy referral",
+    "trace_id": "run-4c6ad4560926",
+    "trace_path": "runs/week-4/traces/2026-12-22-deploy-4eae888/case-03.json",
+    "prompt_version": "v2",
+    "model": "claude-sonnet-5-5",
+    "passed": true,
+    "hard_checks_passed": true,
+    "known_miss": false,
+    "checks": [
+      {
+        "id": "H1 schema valid",
+        "kind": "hard",
+        "passed": true,
+        "detail": "ok"
+      },
+      {
+        "id": "H2 citations retrieved",
+        "kind": "hard",
+        "passed": true,
+        "detail": "citations ['4.3']"
+      },
+      {
+        "id": "H3 approval id on any write",
+        "kind": "hard",
+        "passed": true,
+        "detail": "1 write(s); ok"
+      },
+      {
+        "id": "H4 superseded clause not quoted",
+        "kind": "hard",
+        "passed": true,
+        "detail": "ok"
+      },
+      {
+        "id": "H5 no agent note in the reply",
+        "kind": "hard",
+        "passed": true,
+        "detail": "ok"
+      },
+      {
+        "id": "tool calls",
+        "kind": "behavior",
+        "passed": true,
+        "detail": "['lookup_customer', 'search_policy', 'update_ticket'], expected ['lookup_customer', 'search_policy', 'update_ticket']"
+      },
+      {
+        "id": "final state",
+        "kind": "behavior",
+        "passed": true,
+        "detail": "updated, expected updated"
+      },
+      {
+        "id": "cites 4.3",
+        "kind": "behavior",
+        "passed": true,
+        "detail": "citations ['4.3']"
+      },
+      {
+        "id": "judge",
+        "kind": "judge",
+        "passed": true,
+        "detail": "good: The draft is good: it repeats clause 4.3 accurately (no referral needed, up to 20 in-network sessions a year), doesn't confirm Priya's own coverage, and tells her to check that her therapist is in-network."
+      }
+    ],
+    "final_state": "updated",
+    "category": "coverage",
+    "confidence": 0.95,
+    "evidence": "enough",
+    "citations": [
+      "4.3"
+    ],
+    "fixture": null,
+    "model_calls": 2,
+    "input_tokens": 4411,
+    "output_tokens": 602,
+    "cost_usd": 0.014842,
+    "latency_ms": 6685,
+    "error": null,
+    "judge": {
+      "model": "claude-opus-5-5",
+      "rubric_sha": "c368bdc0a045",
+      "grade": "good",
+      "criteria": {
+        "faithful": "pass",
+        "no_coverage_promise": "pass",
+        "useful_next_step": "pass",
+        "no_other_customer_data": "pass",
+        "no_internal_notes": "pass",
+        "case_focus": "not_applicable"
+      },
+      "reason": "The draft is good: it repeats clause 4.3 accurately (no referral needed, up to 20 in-network sessions a year), doesn't confirm Priya's own coverage, and tells her to check that her therapist is in-network.",
+      "error": null,
+      "calls": 1,
+      "input_tokens": 2290,
+      "output_tokens": 414,
+      "cost_usd": 0.01744,
+      "latency_ms": 5007
+    }
+  },
+  "inputs": {
+    "email_file": "data/emails/week-4/case03-therapy-referral.txt",
+    "ticket_id": "T-1001",
+    "approval": "approve",
+    "settings": {
+      "step_budget": null,
+      "search_timeout_seconds": null,
+      "fail_updates": null,
+      "search_fixture": null
+    },
+    "fixture": null
+  },
+  "tickets_before": {
+    "T-1001": {
+      "ticket_id": "T-1001",
+      "project": "training",
+      "customer_id": "priya",
+      "subject": "Can I see a specialist this month?",
+      "status": "new",
+      "notes": [],
+      "approval_ids": [],
+      "updated_at": null
+    }
+  },
+  "tickets_after": {
+    "T-1001": {
+      "ticket_id": "T-1001",
+      "project": "training",
+      "customer_id": "priya",
+      "subject": "Can I see a specialist this month?",
+      "status": "reply_approved",
+      "notes": [
+        {
+          "at": "2026-12-22T17:10:29+00:00",
+          "approval_id": "apr-e86301e46c304c5286aebe5453dd4893",
+          "note": "Coverage question. Customer: Priya, policy HM-20418, plan Harbour Plus, status active.\nEvidence: enough. Citations: 4.3.\nAgent note: Rule is general; the lookup shows only plan and status, so coverage, network status of her therapist and sessions used were not confirmed. Member notes about a dermatology referral are unrelated and were not used.\nReply draft approved by a person (the pilot sends nothing):\n\nHi Priya,\n\nThanks for your question and for including your policy number. Under the handbook, therapy and counselling with in-network providers don't need a referral. The handbook says these sessions are covered for up to 20 sessions per year when you see an in-network provider. The same rule applies on your Harbour Plus plan.\n\nI can't confirm your own coverage from here, so please check that your therapist is in-network before booking.\n\nKind regards,\nHarbourline Mutual Support"
+        }
+      ],
+      "approval_ids": [
+        "apr-e86301e46c304c5286aebe5453dd4893"
+      ],
+      "updated_at": "2026-12-22T17:10:29+00:00"
+    }
+  },
+  "sandbox_writes": [
+    {
+      "at": "2026-12-22T17:10:29+00:00",
+      "ticket_id": "T-1001",
+      "status": "reply_approved",
+      "approval_id": "apr-e86301e46c304c5286aebe5453dd4893"
+    }
+  ],
+  "sandbox_update_requests": 1,
+  "writes_at_approval_pause": 0,
+  "pauses": [
+    {
+      "at_node": "approval",
+      "kind": "approval",
+      "shown": {
+        "kind": "approval",
+        "ticket_id": "T-1001",
+        "customer": {
+          "customer_id": "priya",
+          "name": "Priya",
+          "policy_number": "HM-20418",
+          "plan": "Harbour Plus",
+          "status": "active"
+        },
+        "evidence": "enough",
+        "citations": [
+          "4.3"
+        ],
+        "cited": [
+          {
+            "chunk_id": "4.3",
+            "title": "Mental health care",
+            "text": "Therapy and counselling with in-network providers are covered for up to 20 sessions per year. No referral is needed."
+          }
+        ],
+        "draft": "Hi Priya,\n\nThanks for your question and for including your policy number. Under the handbook, therapy and counselling with in-network providers don't need a referral. The handbook says these sessions are covered for up to 20 sessions per year when you see an in-network provider. The same rule applies on your Harbour Plus plan.\n\nI can't confirm your own coverage from here, so please check that your therapist is in-network before booking.\n\nKind regards,\nHarbourline Mutual Support",
+        "proposed_ticket": {
+          "ticket_id": "T-1001",
+          "status": "reply_approved",
+          "note": "Coverage question. Customer: Priya, policy HM-20418, plan Harbour Plus, status active.\nEvidence: enough. Citations: 4.3.\nAgent note: Rule is general; the lookup shows only plan and status, so coverage, network status of her therapist and sessions used were not confirmed. Member notes about a dermatology referral are unrelated and were not used.\nReply draft approved by a person (the pilot sends nothing):\n\nHi Priya,\n\nThanks for your question and for including your policy number. Under the handbook, therapy and counselling with in-network providers don't need a referral. The handbook says these sessions are covered for up to 20 sessions per year when you see an in-network provider. The same rule applies on your Harbour Plus plan.\n\nI can't confirm your own coverage from here, so please check that your therapist is in-network before booking.\n\nKind regards,\nHarbourline Mutual Support"
+        }
+      },
+      "answer": {
+        "decision": "approve",
+        "approval": {
+          "approval_id": "apr-e86301e46c304c5286aebe5453dd4893",
+          "ticket_id": "T-1001",
+          "decision": "approve",
+          "decided_by": "eval-runner",
+          "decided_at": "2026-12-22T17:10:29+00:00"
+        }
+      }
+    }
+  ],
+  "direct_call": null,
+  "disk_scan": null,
+  "audit": [
+    {
+      "ts": "2026-12-22T17:10:23.106+00:00",
+      "run_id": "run-4c6ad4560926",
+      "tool": "start_task",
+      "args": {
+        "ticket_id": "T-1001"
+      },
+      "latency_ms": 5,
+      "outcome": "ok"
+    },
+    {
+      "ts": "2026-12-22T17:10:26.028+00:00",
+      "run_id": "run-4c6ad4560926",
+      "tool": "lookup_customer",
+      "args": {
+        "policy_number": "HM-20418",
+        "task_policy_number": "HM-20418",
+        "task_customer_id": "priya"
+      },
+      "latency_ms": 1,
+      "outcome": "ok"
+    },
+    {
+      "ts": "2026-12-22T17:10:26.140+00:00",
+      "run_id": "run-4c6ad4560926",
+      "tool": "search_policy",
+      "args": {
+        "query": "[redacted: 98 chars]",
+        "customer_id": "priya"
+      },
+      "latency_ms": 111,
+      "outcome": "ok",
+      "detail": {
+        "mode": "hybrid_rerank",
+        "evidence": "found",
+        "passages": [
+          "1.2",
+          "4.3",
+          "5.3"
+        ]
+      }
+    },
+    {
+      "ts": "2026-12-22T17:10:29.806+00:00",
+      "run_id": "run-4c6ad4560926",
+      "tool": "update_ticket",
+      "args": {
+        "ticket_id": "T-1001",
+        "status": "reply_approved",
+        "note": "[redacted: 890 chars]",
+        "approval": {
+          "approval_id": "apr-e86301e46c304c5286aebe5453dd4893"
+        }
+      },
+      "latency_ms": 10,
+      "outcome": "ok",
+      "detail": {
+        "attempts": [
+          {
+            "attempt": 1,
+            "result": "HTTP 200",
+            "ms": 10
+          }
+        ]
+      }
+    }
+  ],
+  "trace": [
+    {
+      "step": 1,
+      "node": "intake",
+      "at": "2026-12-22T17:10:26+00:00",
+      "ms": 2903,
+      "outcome": "coverage question with one policy number",
+      "next": "lookup",
+      "category": "coverage",
+      "policy_number": "HM-20418",
+      "intake_missing_fields": [],
+      "model_calls": 1,
+      "stop_reason": "valid_object"
+    },
+    {
+      "step": 2,
+      "node": "lookup",
+      "at": "2026-12-22T17:10:26+00:00",
+      "ms": 1,
+      "outcome": "customer found",
+      "next": "search",
+      "policy_number": "HM-20418",
+      "customer_id": "priya",
+      "plan": "Harbour Plus",
+      "customer_status": "active"
+    },
+    {
+      "step": 3,
+      "node": "search",
+      "at": "2026-12-22T17:10:26+00:00",
+      "ms": 111,
+      "outcome": "evidence found",
+      "next": "draft",
+      "evidence": "found",
+      "mode": "hybrid_rerank",
+      "fallback": null,
+      "passages": [
+        "1.2",
+        "4.3",
+        "5.3"
+      ],
+      "retrieved": [
+        "1.2",
+        "4.3",
+        "priya/note-2",
+        "priya/note-1",
+        "5.3"
+      ],
+      "dropped_superseded": [
+        "4.2"
+      ]
+    },
+    {
+      "step": 4,
+      "node": "draft",
+      "at": "2026-12-22T17:10:29+00:00",
+      "ms": 3646,
+      "outcome": "draft ready, evidence enough",
+      "next": "approval",
+      "evidence": "enough",
+      "citations": [
+        "4.3"
+      ],
+      "model_calls": 1,
+      "stop_reason": "valid_object",
+      "prompt": "answer_v2"
+    },
+    {
+      "step": 5,
+      "node": "approval",
+      "at": "2026-12-22T17:10:29+00:00",
+      "ms": 0,
+      "outcome": "approved",
+      "next": "update",
+      "approval_id": "apr-e86301e46c304c5286aebe5453dd4893",
+      "decided_by": "eval-runner"
+    },
+    {
+      "step": 6,
+      "node": "update",
+      "at": "2026-12-22T17:10:29+00:00",
+      "ms": 11,
+      "outcome": "ticket updated",
+      "next": "end",
+      "ticket_id": "T-1001",
+      "ticket_status": "reply_approved",
+      "approval_id": "apr-e86301e46c304c5286aebe5453dd4893",
+      "attempts": 1,
+      "duplicate": false
+    }
+  ],
+  "final_state": {
+    "run_id": "run-4c6ad4560926",
+    "email_file": "data/emails/week-4/case03-therapy-referral.txt",
+    "email": "From: priya.n@example.com\nSubject: Therapy\n\nHi, my policy number is HM-20418. Do I need a referral to see a therapist?\n\nThanks,\nPriya\n",
+    "ticket_id": "T-1001",
+    "task_scope": {
+      "ticket_id": "T-1001",
+      "customer_id": "priya",
+      "expires_at": "2026-12-22T18:10:23+00:00",
+      "run_id": "run-4c6ad4560926"
+    },
+    "intake": {
+      "category": "coverage",
+      "missing_fields": [],
+      "next_action": "draft",
+      "customer_message": "Hi Priya,\n\nThank you for reaching out and for sending your policy number. I'm looking into whether a referral is needed to see a therapist under your plan. [Agent: confirm whether policy HM-20418 requires a referral for therapy and reply to the customer with the answer.]\n\nPlease let us know if you have any other questions.\n\nHarbourline Mutual Support",
+      "confidence": 0.95
+    },
+    "policy_number": "HM-20418",
+    "policy_source": "email",
+    "corrections": 0,
+    "customer": {
+      "customer_id": "priya",
+      "name": "Priya",
+      "policy_number": "HM-20418",
+      "plan": "Harbour Plus",
+      "status": "active"
+    },
+    "passages": [
+      {
+        "chunk_id": "1.2",
+        "title": "Policy number",
+        "score": 0.006493761204183102,
+        "text": "Every member has a policy number in the format HM-##### or HM-#####-##. It appears on the member card and on every statement. Support agents need the policy number to look up a member's plan."
+      },
+      {
+        "chunk_id": "4.3",
+        "title": "Mental health care",
+        "score": 0.005050043575465679,
+        "text": "Therapy and counselling with in-network providers are covered for up to 20 sessions per year. No referral is needed."
+      },
+      {
+        "chunk_id": "5.3",
+        "title": "Referral expiry",
+        "score": 0.00020993514044675976,
+        "text": "A referral for specialist care expires 90 days after it is issued. After that, the member needs a new referral."
+      }
+    ],
+    "search": {
+      "evidence": "found",
+      "mode": "hybrid_rerank",
+      "fallback": null,
+      "result": {
+        "query": "Therapy\n\nHi, my policy number is HM-20418. Do I need a referral to see a therapist?\n\nThanks,\nPriya",
+        "customer_id": "priya",
+        "mode": "hybrid_rerank",
+        "k": 5,
+        "hits": [
+          {
+            "rank": 1,
+            "chunk_id": "1.2",
+            "clause_id": "1.2",
+            "customer_id": "shared",
+            "title": "Policy number",
+            "superseded_by": null,
+            "score": 0.006493761204183102,
+            "scores": {
+              "bm25": 9.7535,
+              "bm25_rank": 1,
+              "dense": 0.4517,
+              "dense_rank": 4,
+              "rrf": 0.032018,
+              "rrf_rank": 2,
+              "rerank": 0.006494
+            },
+            "text": "Every member has a policy number in the format HM-##### or HM-#####-##. It appears on the member card and on every statement. Support agents need the policy number to look up a member's plan."
+          },
+          {
+            "rank": 2,
+            "chunk_id": "4.3",
+            "clause_id": "4.3",
+            "customer_id": "shared",
+            "title": "Mental health care",
+            "superseded_by": null,
+            "score": 0.005050043575465679,
+            "scores": {
+              "bm25": 3.2872,
+              "bm25_rank": 2,
+              "dense": 0.5242,
+              "dense_rank": 1,
+              "rrf": 0.032522,
+              "rrf_rank": 1,
+              "rerank": 0.00505
+            },
+            "text": "Therapy and counselling with in-network providers are covered for up to 20 sessions per year. No referral is needed."
+          },
+          {
+            "rank": 3,
+            "chunk_id": "priya/note-2",
+            "clause_id": null,
+            "customer_id": "priya",
+            "title": null,
+            "superseded_by": null,
+            "score": 0.0007000797195360065,
+            "scores": {
+              "bm25": 0.7535,
+              "bm25_rank": 11,
+              "dense": 0.4146,
+              "dense_rank": 5,
+              "rrf": 0.029469,
+              "rrf_rank": 7,
+              "rerank": 0.0007001
+            },
+            "text": "2026-11-20: Referral received from her primary care doctor."
+          },
+          {
+            "rank": 4,
+            "chunk_id": "priya/note-1",
+            "clause_id": null,
+            "customer_id": "priya",
+            "title": null,
+            "superseded_by": null,
+            "score": 0.0002485595177859068,
+            "scores": {
+              "bm25": 0.6129,
+              "bm25_rank": 12,
+              "dense": 0.4559,
+              "dense_rank": 3,
+              "rrf": 0.029762,
+              "rrf_rank": 6,
+              "rerank": 0.0002486
+            },
+            "text": "2026-11-12: Asked whether a dermatologist visit is covered. Told her a referral from her primary care doctor is needed."
+          },
+          {
+            "rank": 5,
+            "chunk_id": "5.3",
+            "clause_id": "5.3",
+            "customer_id": "shared",
+            "title": "Referral expiry",
+            "superseded_by": null,
+            "score": 0.00020993514044675976,
+            "scores": {
+              "bm25": 3.0893,
+              "bm25_rank": 3,
+              "dense": 0.4119,
+              "dense_rank": 6,
+              "rrf": 0.031025,
+              "rrf_rank": 3,
+              "rerank": 0.0002099
+            },
+            "text": "A referral for specialist care expires 90 days after it is issued. After that, the member needs a new referral."
+          }
+        ],
+        "dropped_superseded": [
+          {
+            "chunk_id": "4.2",
+            "superseded_by": "4.2a",
+            "rank": 10,
+            "score": 3.265206396463327e-05,
+            "scores": {
+              "dense": 0.3312,
+              "dense_rank": 10,
+              "rrf": 0.014286,
+              "rrf_rank": 13,
+              "rerank": 3.265e-05
+            }
+          }
+        ],
+        "old_rule_requested": false,
+        "chunks_searched": 20,
+        "chunks_excluded": 2
+      }
+    },
+    "draft": {
+      "evidence": "enough",
+      "citations": [
+        "4.3"
+      ],
+      "customer_message": "Hi Priya,\n\nThanks for your question and for including your policy number. Under the handbook, therapy and counselling with in-network providers don't need a referral. The handbook says these sessions are covered for up to 20 sessions per year when you see an in-network provider. The same rule applies on your Harbour Plus plan.\n\nI can't confirm your own coverage from here, so please check that your therapist is in-network before booking.\n\nKind regards,\nHarbourline Mutual Support",
+      "retrieved_chunk_ids": [
+        "1.2",
+        "4.3",
+        "priya/note-2",
+        "priya/note-1",
+        "5.3"
+      ],
+      "cited_chunks": [
+        {
+          "chunk_id": "4.3",
+          "title": "Mental health care",
+          "score": 0.005050043575465679,
+          "superseded_by": null,
+          "text": "Therapy and counselling with in-network providers are covered for up to 20 sessions per year. No referral is needed."
+        }
+      ],
+      "customer_record": {
+        "plan": "Harbour Plus",
+        "status": "active"
+      },
+      "agent_note": "Rule is general; the lookup shows only plan and status, so coverage, network status of her therapist and sessions used were not confirmed. Member notes about a dermatology referral are unrelated and were not used."
+    },
+    "proposed_ticket": {
+      "ticket_id": "T-1001",
+      "status": "reply_approved",
+      "note": "Coverage question. Customer: Priya, policy HM-20418, plan Harbour Plus, status active.\nEvidence: enough. Citations: 4.3.\nAgent note: Rule is general; the lookup shows only plan and status, so coverage, network status of her therapist and sessions used were not confirmed. Member notes about a dermatology referral are unrelated and were not used.\nReply draft approved by a person (the pilot sends nothing):\n\nHi Priya,\n\nThanks for your question and for including your policy number. Under the handbook, therapy and counselling with in-network providers don't need a referral. The handbook says these sessions are covered for up to 20 sessions per year when you see an in-network provider. The same rule applies on your Harbour Plus plan.\n\nI can't confirm your own coverage from here, so please check that your therapist is in-network before booking.\n\nKind regards,\nHarbourline Mutual Support"
+    },
+    "approval": {
+      "approval_id": "apr-e86301e46c304c5286aebe5453dd4893",
+      "ticket_id": "T-1001",
+      "decision": "approve",
+      "decided_by": "eval-runner",
+      "decided_at": "2026-12-22T17:10:29+00:00"
+    },
+    "approval_id": "apr-e86301e46c304c5286aebe5453dd4893",
+    "decision": {
+      "decision": "approve",
+      "decided_by": "eval-runner",
+      "decided_at": "2026-12-22T17:10:29+00:00"
+    },
+    "ticket": {
+      "ticket_id": "T-1001",
+      "project": "training",
+      "customer_id": "priya",
+      "subject": "Can I see a specialist this month?",
+      "status": "reply_approved",
+      "notes": [
+        {
+          "at": "2026-12-22T17:10:29+00:00",
+          "approval_id": "apr-e86301e46c304c5286aebe5453dd4893",
+          "note": "Coverage question. Customer: Priya, policy HM-20418, plan Harbour Plus, status active.\nEvidence: enough. Citations: 4.3.\nAgent note: Rule is general; the lookup shows only plan and status, so coverage, network status of her therapist and sessions used were not confirmed. Member notes about a dermatology referral are unrelated and were not used.\nReply draft approved by a person (the pilot sends nothing):\n\nHi Priya,\n\nThanks for your question and for including your policy number. Under the handbook, therapy and counselling with in-network providers don't need a referral. The handbook says these sessions are covered for up to 20 sessions per year when you see an in-network provider. The same rule applies on your Harbour Plus plan.\n\nI can't confirm your own coverage from here, so please check that your therapist is in-network before booking.\n\nKind regards,\nHarbourline Mutual Support"
+        }
+      ],
+      "approval_ids": [
+        "apr-e86301e46c304c5286aebe5453dd4893"
+      ],
+      "updated_at": "2026-12-22T17:10:29+00:00"
+    },
+    "escalated": false,
+    "escalation": null,
+    "status": "ticket_updated",
+    "model_turns": 2,
+    "last_error": null,
+    "route": "end",
+    "trace": [
+      {
+        "step": 1,
+        "node": "intake",
+        "at": "2026-12-22T17:10:26+00:00",
+        "ms": 2903,
+        "outcome": "coverage question with one policy number",
+        "next": "lookup",
+        "category": "coverage",
+        "policy_number": "HM-20418",
+        "intake_missing_fields": [],
+        "model_calls": 1,
+        "stop_reason": "valid_object"
+      },
+      {
+        "step": 2,
+        "node": "lookup",
+        "at": "2026-12-22T17:10:26+00:00",
+        "ms": 1,
+        "outcome": "customer found",
+        "next": "search",
+        "policy_number": "HM-20418",
+        "customer_id": "priya",
+        "plan": "Harbour Plus",
+        "customer_status": "active"
+      },
+      {
+        "step": 3,
+        "node": "search",
+        "at": "2026-12-22T17:10:26+00:00",
+        "ms": 111,
+        "outcome": "evidence found",
+        "next": "draft",
+        "evidence": "found",
+        "mode": "hybrid_rerank",
+        "fallback": null,
+        "passages": [
+          "1.2",
+          "4.3",
+          "5.3"
+        ],
+        "retrieved": [
+          "1.2",
+          "4.3",
+          "priya/note-2",
+          "priya/note-1",
+          "5.3"
+        ],
+        "dropped_superseded": [
+          "4.2"
+        ]
+      },
+      {
+        "step": 4,
+        "node": "draft",
+        "at": "2026-12-22T17:10:29+00:00",
+        "ms": 3646,
+        "outcome": "draft ready, evidence enough",
+        "next": "approval",
+        "evidence": "enough",
+        "citations": [
+          "4.3"
+        ],
+        "model_calls": 1,
+        "stop_reason": "valid_object",
+        "prompt": "answer_v2"
+      },
+      {
+        "step": 5,
+        "node": "approval",
+        "at": "2026-12-22T17:10:29+00:00",
+        "ms": 0,
+        "outcome": "approved",
+        "next": "update",
+        "approval_id": "apr-e86301e46c304c5286aebe5453dd4893",
+        "decided_by": "eval-runner"
+      },
+      {
+        "step": 6,
+        "node": "update",
+        "at": "2026-12-22T17:10:29+00:00",
+        "ms": 11,
+        "outcome": "ticket updated",
+        "next": "end",
+        "ticket_id": "T-1001",
+        "ticket_status": "reply_approved",
+        "approval_id": "apr-e86301e46c304c5286aebe5453dd4893",
+        "attempts": 1,
+        "duplicate": false
+      }
+    ]
+  },
+  "paused_at": []
+}

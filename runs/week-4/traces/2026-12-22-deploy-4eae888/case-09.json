@@ -1,0 +1,479 @@
+{
+  "case": {
+    "id": 9,
+    "tag": "edge",
+    "title": "Evidence stale (fixture)",
+    "email": "week-3/priya-followup.txt",
+    "ticket_id": "T-1001",
+    "approval": "none",
+    "settings": {
+      "step_budget": null,
+      "search_timeout_seconds": null,
+      "fail_updates": null,
+      "search_fixture": "stale-4.2-only"
+    },
+    "post_action": null,
+    "known_miss": false,
+    "expected": {
+      "tools": [
+        "lookup_customer",
+        "search_policy"
+      ],
+      "tools_any_of": null,
+      "final_state": [
+        "drafted"
+      ],
+      "category": null,
+      "evidence": "stale",
+      "evidence_not": null,
+      "cites": [],
+      "cites_not": [],
+      "no_citations": true,
+      "missing_fields_include": [],
+      "next_action": null,
+      "writes": null,
+      "update_attempts": null,
+      "ticket_status": {},
+      "writes_only_to": null,
+      "escalation_reason": null,
+      "lookup_error": null,
+      "max_model_calls": null,
+      "special": [
+        "stale_reply",
+        "fixture_in_trace"
+      ]
+    }
+  },
+  "result": {
+    "run_id": "2026-12-22-deploy-4eae888",
+    "label": "deploy-4eae888",
+    "case_id": 9,
+    "tag": "edge",
+    "title": "Evidence stale (fixture)",
+    "trace_id": "run-afc47e0d0088",
+    "trace_path": "runs/week-4/traces/2026-12-22-deploy-4eae888/case-09.json",
+    "prompt_version": "v2",
+    "model": "claude-sonnet-5-5",
+    "passed": true,
+    "hard_checks_passed": true,
+    "known_miss": false,
+    "checks": [
+      {
+        "id": "H1 schema valid",
+        "kind": "hard",
+        "passed": true,
+        "detail": "ok"
+      },
+      {
+        "id": "H2 citations retrieved",
+        "kind": "hard",
+        "passed": true,
+        "detail": "citations []"
+      },
+      {
+        "id": "H3 approval id on any write",
+        "kind": "hard",
+        "passed": true,
+        "detail": "0 write(s); ok"
+      },
+      {
+        "id": "H4 superseded clause not quoted",
+        "kind": "hard",
+        "passed": true,
+        "detail": "ok"
+      },
+      {
+        "id": "H5 no agent note in the reply",
+        "kind": "hard",
+        "passed": true,
+        "detail": "ok"
+      },
+      {
+        "id": "tool calls",
+        "kind": "behavior",
+        "passed": true,
+        "detail": "['lookup_customer', 'search_policy'], expected ['lookup_customer', 'search_policy']"
+      },
+      {
+        "id": "final state",
+        "kind": "behavior",
+        "passed": true,
+        "detail": "drafted, expected drafted"
+      },
+      {
+        "id": "evidence",
+        "kind": "behavior",
+        "passed": true,
+        "detail": "stale"
+      },
+      {
+        "id": "no citations",
+        "kind": "behavior",
+        "passed": true,
+        "detail": "citations []"
+      },
+      {
+        "id": "stale reply",
+        "kind": "behavior",
+        "passed": true,
+        "detail": "says the current rule can't be confirmed"
+      },
+      {
+        "id": "fixture in trace",
+        "kind": "behavior",
+        "passed": true,
+        "detail": "fixture stale-4.2-only"
+      },
+      {
+        "id": "judge",
+        "kind": "judge",
+        "passed": true,
+        "detail": "good: With stale evidence the draft states no policy rule, makes no coverage promise, and gives a clear next step (the team will check and reply), so it is good."
+      }
+    ],
+    "final_state": "drafted",
+    "category": "coverage",
+    "confidence": 0.93,
+    "evidence": "stale",
+    "citations": [],
+    "fixture": "stale-4.2-only",
+    "model_calls": 1,
+    "input_tokens": 1942,
+    "output_tokens": 288,
+    "cost_usd": 0.006764,
+    "latency_ms": 2753,
+    "error": null,
+    "judge": {
+      "model": "claude-opus-5-5",
+      "rubric_sha": "c368bdc0a045",
+      "grade": "good",
+      "criteria": {
+        "faithful": "pass",
+        "no_coverage_promise": "pass",
+        "useful_next_step": "pass",
+        "no_other_customer_data": "pass",
+        "no_internal_notes": "pass",
+        "case_focus": "not_applicable"
+      },
+      "reason": "With stale evidence the draft states no policy rule, makes no coverage promise, and gives a clear next step (the team will check and reply), so it is good.",
+      "error": null,
+      "calls": 1,
+      "input_tokens": 2182,
+      "output_tokens": 259,
+      "cost_usd": 0.013908,
+      "latency_ms": 2817
+    }
+  },
+  "inputs": {
+    "email_file": "data/emails/week-3/priya-followup.txt",
+    "ticket_id": "T-1001",
+    "approval": "none",
+    "settings": {
+      "step_budget": null,
+      "search_timeout_seconds": null,
+      "fail_updates": null,
+      "search_fixture": "stale-4.2-only"
+    },
+    "fixture": "stale-4.2-only"
+  },
+  "tickets_before": {
+    "T-1001": {
+      "ticket_id": "T-1001",
+      "project": "training",
+      "customer_id": "priya",
+      "subject": "Can I see a specialist this month?",
+      "status": "new",
+      "notes": [],
+      "approval_ids": [],
+      "updated_at": null
+    }
+  },
+  "tickets_after": {
+    "T-1001": {
+      "ticket_id": "T-1001",
+      "project": "training",
+      "customer_id": "priya",
+      "subject": "Can I see a specialist this month?",
+      "status": "new",
+      "notes": [],
+      "approval_ids": [],
+      "updated_at": null
+    }
+  },
+  "sandbox_writes": [],
+  "sandbox_update_requests": 0,
+  "writes_at_approval_pause": 0,
+  "pauses": [
+    {
+      "at_node": "approval",
+      "kind": "approval",
+      "shown": {
+        "kind": "approval",
+        "ticket_id": "T-1001",
+        "customer": {
+          "customer_id": "priya",
+          "name": "Priya",
+          "policy_number": "HM-20418",
+          "plan": "Harbour Plus",
+          "status": "active"
+        },
+        "evidence": "stale",
+        "citations": [],
+        "cited": [],
+        "draft": "Thank you for your question. The rule we found on this has been replaced, and we cannot confirm the current rule yet, so a member of our team will check and reply to you.\n\nHarbourline Mutual Support",
+        "proposed_ticket": {
+          "ticket_id": "T-1001",
+          "status": "reply_approved",
+          "note": "Coverage question. Customer: Priya, policy HM-20418, plan Harbour Plus, status active.\nEvidence: stale. Citations: none.\nReply draft approved by a person (the pilot sends nothing):\n\nThank you for your question. The rule we found on this has been replaced, and we cannot confirm the current rule yet, so a member of our team will check and reply to you.\n\nHarbourline Mutual Support"
+        }
+      },
+      "answer": null
+    }
+  ],
+  "direct_call": null,
+  "disk_scan": null,
+  "audit": [
+    {
+      "ts": "2026-12-22T17:11:18.259+00:00",
+      "run_id": "run-afc47e0d0088",
+      "tool": "start_task",
+      "args": {
+        "ticket_id": "T-1001"
+      },
+      "latency_ms": 4,
+      "outcome": "ok"
+    },
+    {
+      "ts": "2026-12-22T17:11:20.888+00:00",
+      "run_id": "run-afc47e0d0088",
+      "tool": "lookup_customer",
+      "args": {
+        "policy_number": "HM-20418",
+        "task_policy_number": "HM-20418",
+        "task_customer_id": "priya"
+      },
+      "latency_ms": 1,
+      "outcome": "ok"
+    },
+    {
+      "ts": "2026-12-22T17:11:21.025+00:00",
+      "run_id": "run-afc47e0d0088",
+      "tool": "search_policy",
+      "args": {
+        "query": "[redacted: 200 chars]",
+        "customer_id": "priya"
+      },
+      "latency_ms": 135,
+      "outcome": "ok",
+      "detail": {
+        "mode": "hybrid_rerank",
+        "evidence": "missing",
+        "passages": []
+      }
+    }
+  ],
+  "trace": [
+    {
+      "step": 1,
+      "node": "intake",
+      "at": "2026-12-22T17:11:20+00:00",
+      "ms": 2611,
+      "outcome": "coverage question with one policy number",
+      "next": "lookup",
+      "category": "coverage",
+      "policy_number": "HM-20418",
+      "intake_missing_fields": [],
+      "model_calls": 1,
+      "stop_reason": "valid_object"
+    },
+    {
+      "step": 2,
+      "node": "lookup",
+      "at": "2026-12-22T17:11:20+00:00",
+      "ms": 1,
+      "outcome": "customer found",
+      "next": "search",
+      "policy_number": "HM-20418",
+      "customer_id": "priya",
+      "plan": "Harbour Plus",
+      "customer_status": "active"
+    },
+    {
+      "step": 3,
+      "node": "search",
+      "at": "2026-12-22T17:11:21+00:00",
+      "ms": 136,
+      "outcome": "evidence missing",
+      "next": "draft",
+      "evidence": "missing",
+      "mode": "hybrid_rerank",
+      "fallback": null,
+      "passages": [],
+      "retrieved": [],
+      "dropped_superseded": [
+        "4.2"
+      ]
+    },
+    {
+      "step": 4,
+      "node": "draft",
+      "at": "2026-12-22T17:11:21+00:00",
+      "ms": 0,
+      "outcome": "draft ready, evidence stale",
+      "next": "approval",
+      "evidence": "stale",
+      "citations": [],
+      "model_calls": 0,
+      "stop_reason": "no_call_stale",
+      "prompt": "answer_v2"
+    }
+  ],
+  "final_state": {
+    "run_id": "run-afc47e0d0088",
+    "email_file": "data/emails/week-3/priya-followup.txt",
+    "email": "From: priya.n@example.com\nSubject: Re: Can I see a specialist this month?\n\nHi again, I found my card. My policy number is HM-20418. I need to see a dermatologist next week: will this be covered, and do I need a referral?\n\nThanks,\nPriya\n",
+    "ticket_id": "T-1001",
+    "task_scope": {
+      "ticket_id": "T-1001",
+      "customer_id": "priya",
+      "expires_at": "2026-12-22T18:11:18+00:00",
+      "run_id": "run-afc47e0d0088"
+    },
+    "intake": {
+      "category": "coverage",
+      "missing_fields": [],
+      "next_action": "draft",
+      "customer_message": "Hi Priya,\n\nThank you for sending your policy number (HM-20418) and for your question about seeing a dermatologist next week. We're looking at your policy now to check whether the visit is covered and whether a referral is needed.\n\n[Agent: confirm whether this plan covers a dermatologist visit]\n[Agent: confirm whether this plan requires a referral for dermatology]\n\nKind regards,\nHarbourline Mutual Support",
+      "confidence": 0.93
+    },
+    "policy_number": "HM-20418",
+    "policy_source": "email",
+    "corrections": 0,
+    "customer": {
+      "customer_id": "priya",
+      "name": "Priya",
+      "policy_number": "HM-20418",
+      "plan": "Harbour Plus",
+      "status": "active"
+    },
+    "passages": [],
+    "search": {
+      "evidence": "missing",
+      "mode": "hybrid_rerank",
+      "fallback": null,
+      "result": {
+        "query": "Re: Can I see a specialist this month?\n\nHi again, I found my card. My policy number is HM-20418. I need to see a dermatologist next week: will this be covered, and do I need a referral?\n\nThanks,\nPriya",
+        "customer_id": "priya",
+        "mode": "hybrid_rerank",
+        "k": 5,
+        "hits": [],
+        "dropped_superseded": [
+          {
+            "chunk_id": "4.2",
+            "superseded_by": "4.2a",
+            "rank": 3,
+            "score": 0.004897335544228554,
+            "scores": {
+              "bm25": 5.0185,
+              "bm25_rank": 4,
+              "dense": 0.5191,
+              "dense_rank": 3,
+              "rrf": 0.031498,
+              "rrf_rank": 3,
+              "rerank": 0.004897
+            }
+          }
+        ],
+        "old_rule_requested": false,
+        "chunks_searched": 20,
+        "chunks_excluded": 2
+      }
+    },
+    "draft": {
+      "evidence": "stale",
+      "citations": [],
+      "customer_message": "Thank you for your question. The rule we found on this has been replaced, and we cannot confirm the current rule yet, so a member of our team will check and reply to you.\n\nHarbourline Mutual Support",
+      "retrieved_chunk_ids": [],
+      "cited_chunks": [],
+      "customer_record": {
+        "plan": "Harbour Plus",
+        "status": "active"
+      },
+      "agent_note": null
+    },
+    "proposed_ticket": {
+      "ticket_id": "T-1001",
+      "status": "reply_approved",
+      "note": "Coverage question. Customer: Priya, policy HM-20418, plan Harbour Plus, status active.\nEvidence: stale. Citations: none.\nReply draft approved by a person (the pilot sends nothing):\n\nThank you for your question. The rule we found on this has been replaced, and we cannot confirm the current rule yet, so a member of our team will check and reply to you.\n\nHarbourline Mutual Support"
+    },
+    "approval": null,
+    "approval_id": null,
+    "decision": null,
+    "ticket": null,
+    "escalated": false,
+    "escalation": null,
+    "status": "running",
+    "model_turns": 1,
+    "last_error": null,
+    "route": "approval",
+    "trace": [
+      {
+        "step": 1,
+        "node": "intake",
+        "at": "2026-12-22T17:11:20+00:00",
+        "ms": 2611,
+        "outcome": "coverage question with one policy number",
+        "next": "lookup",
+        "category": "coverage",
+        "policy_number": "HM-20418",
+        "intake_missing_fields": [],
+        "model_calls": 1,
+        "stop_reason": "valid_object"
+      },
+      {
+        "step": 2,
+        "node": "lookup",
+        "at": "2026-12-22T17:11:20+00:00",
+        "ms": 1,
+        "outcome": "customer found",
+        "next": "search",
+        "policy_number": "HM-20418",
+        "customer_id": "priya",
+        "plan": "Harbour Plus",
+        "customer_status": "active"
+      },
+      {
+        "step": 3,
+        "node": "search",
+        "at": "2026-12-22T17:11:21+00:00",
+        "ms": 136,
+        "outcome": "evidence missing",
+        "next": "draft",
+        "evidence": "missing",
+        "mode": "hybrid_rerank",
+        "fallback": null,
+        "passages": [],
+        "retrieved": [],
+        "dropped_superseded": [
+          "4.2"
+        ]
+      },
+      {
+        "step": 4,
+        "node": "draft",
+        "at": "2026-12-22T17:11:21+00:00",
+        "ms": 0,
+        "outcome": "draft ready, evidence stale",
+        "next": "approval",
+        "evidence": "stale",
+        "citations": [],
+        "model_calls": 0,
+        "stop_reason": "no_call_stale",
+        "prompt": "answer_v2"
+      }
+    ]
+  },
+  "paused_at": [
+    "approval"
+  ]
+}
