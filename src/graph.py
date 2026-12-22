@@ -36,6 +36,15 @@ config). The call past the budget is never sent; the run escalates instead.
 
 The checkpointer is in memory: a run pauses and resumes within one process,
 and its state is gone when the process ends (session state dies with the task).
+
+Week 4 switch (docs/week-4-spec.md, decision D2): build_graph(categories=...)
+says which intake categories the graph handles. The default is week 3's,
+coverage only; anything else escalates as not_coverage. The week 4 eval runner
+and the service pass ALL_CATEGORIES:
+  billing, claim    the same path as coverage: lookup, search, draft, approval, update
+  other             intake ─> acknowledge ─> approval (PAUSE). No lookup, no search and
+                    no extra Claude call: the draft is the week 1 intake's own reply.
+                    The acknowledge node exists only when "other" is turned on.
 """
 
 from __future__ import annotations
@@ -64,6 +73,10 @@ DEFAULT_RAW_DIR = ROOT / "runs" / "week-3" / "raw"
 NOTE_LIMIT = 4000
 
 Status = Literal["running", "ticket_updated", "rejected", "needs_policy", "escalated"]
+
+WEEK3_CATEGORIES: tuple[str, ...] = ("coverage",)
+ALL_CATEGORIES: tuple[str, ...] = ("coverage", "billing", "claim", "other")
+INTAKE_DRAFT = "intake"  # draft["source"] when the reply is the week 1 intake's own draft
 
 ASK_MESSAGES = {
     "no_policy_number": "Thank you for your message. To look into this, we need your policy number. "
@@ -177,13 +190,24 @@ def _tool_error(state: TaskState, node: str, started: float, err: ToolError, rou
                  tool=err.tool, attempts=err.attempts)
 
 
-def ticket_note(customer: dict[str, Any], draft: dict[str, Any]) -> str:
+def ticket_note(customer: dict[str, Any], draft: dict[str, Any], category: str = "coverage") -> str:
     """The note update_ticket would write. Built in code; the plan name comes from lookup only."""
     citations = ", ".join(draft["citations"]) or "none"
     note = "\n".join([
-        f"Coverage question. Customer: {customer['name']}, policy {customer['policy_number']}, "
+        f"{category.capitalize()} question. Customer: {customer['name']}, policy {customer['policy_number']}, "
         f"plan {customer['plan']}, status {customer['status']}.",
         f"Evidence: {draft['evidence']}. Citations: {citations}.",
+        "Reply draft approved by a person (the pilot sends nothing):",
+        "",
+        draft["customer_message"],
+    ])
+    return note if len(note) <= NOTE_LIMIT else note[: NOTE_LIMIT - 3] + "..."
+
+
+def acknowledgement_note(draft: dict[str, Any]) -> str:
+    """The note for an "other" email: no lookup and no policy search were run."""
+    note = "\n".join([
+        "Other message (not a coverage, billing or claim question). No customer lookup or policy search was run.",
         "Reply draft approved by a person (the pilot sends nothing):",
         "",
         draft["customer_message"],
@@ -229,8 +253,15 @@ def build_graph(
     client: Any = None,
     checkpointer: Any = None,
     raw_dir: Path | str = DEFAULT_RAW_DIR,
+    categories: tuple[str, ...] = WEEK3_CATEGORIES,
 ):
-    """The compiled graph. tools must already hold this task's token (start_task)."""
+    """The compiled graph. tools must already hold this task's token (start_task).
+
+    categories: the intake categories this graph handles (week 3: coverage only).
+    """
+    unknown = set(categories) - set(ALL_CATEGORIES)
+    if unknown or not categories:
+        raise ValueError(f"categories must be a non-empty subset of {ALL_CATEGORIES}, got {categories}")
     settings: AgentConfig = tools.config
     config = model_config or Config()
     raw_dir = Path(raw_dir)
@@ -259,10 +290,14 @@ def build_graph(
                          update={"model_turns": budget.used})
         update = {"intake": result.model_dump(), "model_turns": budget.used}
         calls = {"model_calls": trace.model_calls, "stop_reason": trace.stop_reason}
-        if result.category != "coverage":
+        if result.category not in categories:
             return _fail(state, "intake", started, "not_coverage",
-                         f"intake says this is a {result.category} email; this graph handles coverage questions",
+                         f"intake says this is a {result.category} email; this graph handles "
+                         f"{', '.join(categories)} emails",
                          update=update, category=result.category, **calls)
+        if result.category == "other":
+            return _go(state, "intake", started, "other message: no policy question", "acknowledge",
+                       update, category=result.category, **calls)
         numbers = policy_numbers_in(state["email"])
         if len(numbers) == 1:
             return _go(state, "intake", started, "coverage question with one policy number", "lookup",
@@ -274,6 +309,18 @@ def build_graph(
                      "no policy number in the email" if not numbers else "more than one policy number in the email",
                      route="ask_for_policy", update=update, category=result.category,
                      policy_numbers_found=len(numbers), intake_missing_fields=result.missing_fields, **calls)
+
+    # ------------------------------------------------------------- acknowledge
+    def acknowledge_node(state: TaskState) -> dict[str, Any]:
+        """An "other" email: the reply is the week 1 intake's own draft. No tool, no Claude call."""
+        started = time.perf_counter()
+        draft = {"source": INTAKE_DRAFT, "evidence": None, "citations": [],
+                 "customer_message": state["intake"]["customer_message"],
+                 "retrieved_chunk_ids": [], "cited_chunks": []}
+        proposed = {"ticket_id": state["ticket_id"], "status": "reply_approved",
+                    "note": acknowledgement_note(draft)}
+        return _go(state, "acknowledge", started, "intake draft kept as the reply", "approval",
+                   {"draft": draft, "proposed_ticket": proposed})
 
     # ---------------------------------------------------------- ask_for_policy
     def ask_for_policy_node(state: TaskState) -> dict[str, Any]:
@@ -358,8 +405,9 @@ def build_graph(
             return _fail(state, "draft", started, "draft_failed", str(exc)[:300],
                          update={"model_turns": budget.used})
         draft = drafted.model_dump()
+        category = (state.get("intake") or {}).get("category") or "coverage"
         proposed = {"ticket_id": state["ticket_id"], "status": "reply_approved",
-                    "note": ticket_note(state["customer"], draft)}
+                    "note": ticket_note(state["customer"], draft, category)}
         return _go(state, "draft", started, f"draft ready, evidence {drafted.evidence}", "approval",
                    {"draft": draft, "proposed_ticket": proposed, "model_turns": budget.used},
                    evidence=drafted.evidence, citations=drafted.citations,
@@ -456,13 +504,15 @@ def build_graph(
     graph.add_node("approval", approval_node)
     graph.add_node("update", update_node)
     graph.add_node("escalate", escalate_node)
+    if "other" in categories:
+        graph.add_node("acknowledge", acknowledge_node)
 
     def by_route(state: TaskState) -> str:
         return state["route"]
 
     graph.add_edge(START, "intake")
     edges = {
-        "intake": ("lookup", "ask_for_policy", "escalate"),
+        "intake": ("lookup", "ask_for_policy", "escalate", *(("acknowledge",) if "other" in categories else ())),
         "ask_for_policy": ("lookup", "end"),
         "lookup": ("search", "ask_for_policy", "escalate"),
         "search": ("draft", "escalate"),
@@ -470,6 +520,8 @@ def build_graph(
         "approval": ("update", "end", "escalate"),
         "update": ("end", "escalate"),
     }
+    if "other" in categories:
+        edges["acknowledge"] = ("approval",)
     for node, targets in edges.items():
         graph.add_conditional_edges(node, by_route, {t: END if t == "end" else t for t in targets})
     graph.add_edge("escalate", END)

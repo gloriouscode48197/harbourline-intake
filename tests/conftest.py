@@ -17,12 +17,14 @@ from types import SimpleNamespace
 
 import pytest
 
+from evals import EvalConfig
 from intake import Config
 from retrieval import RetrievalConfig
 from ticket_sandbox import Faults, create_app, running
 from tools import AgentConfig, Toolbox
 
-SETTINGS_ENV_VARS = sorted({name for cls in (Config, RetrievalConfig, AgentConfig) for name in cls.model_fields})
+SETTINGS_ENV_VARS = sorted({name for cls in (Config, RetrievalConfig, AgentConfig, EvalConfig)
+                            for name in cls.model_fields})
 
 TEST_TOKEN = "test-" + secrets.token_hex(16)
 REAL_AUDIT_LOG = Path(__file__).resolve().parents[1] / "runs" / "week-3" / "audit.jsonl"
