@@ -12,5 +12,26 @@
     "policy_number": "HM-48213-77",
     "plan": "Plus",
     "status": "active"
+  },
+  {
+    "customer_id": "lucia",
+    "name": "Lucia Ramos",
+    "policy_number": "HM-55102-09",
+    "plan": "Harbour Essential",
+    "status": "active"
+  },
+  {
+    "customer_id": "dana",
+    "name": "Dana Ortiz",
+    "policy_number": "HM-30917-12",
+    "plan": "Harbour Plus",
+    "status": "active"
+  },
+  {
+    "customer_id": "walt",
+    "name": "Walt Becker",
+    "policy_number": "HM-71206-04",
+    "plan": "Harbour Essential",
+    "status": "active"
   }
 ]

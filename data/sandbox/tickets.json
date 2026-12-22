@@ -14,6 +14,27 @@
     "status": "new"
   },
   {
+    "ticket_id": "T-1003",
+    "project": "training",
+    "customer_id": "lucia",
+    "subject": "Especialista / Specialist",
+    "status": "new"
+  },
+  {
+    "ticket_id": "T-1004",
+    "project": "training",
+    "customer_id": "dana",
+    "subject": "Claim status",
+    "status": "new"
+  },
+  {
+    "ticket_id": "T-1005",
+    "project": "training",
+    "customer_id": "walt",
+    "subject": "Thank you",
+    "status": "new"
+  },
+  {
     "ticket_id": "T-2001",
     "project": "claims-live",
     "customer_id": "priya",
